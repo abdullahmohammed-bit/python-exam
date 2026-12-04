@@ -4,8 +4,15 @@
 //  What it does
 //    - doPost: saves one student result row in the "Results" sheet, then makes
 //      ONE attempt to email the student their score. A mail problem never
-//      stops the save, and nothing is retried.
-//    - doGet:  returns all results as JSON for the teacher page.
+//      stops the save, and nothing is retried. No key needed: students post
+//      from the exam page.
+//    - doGet:  returns all results as JSON for the teacher page, but only when
+//      the request carries the read key. Without it, nothing is returned, so
+//      the results (names, emails, scores, activity) are not public.
+//
+//  READ_KEY below is the key. Pick your own text, keep it private, and type the
+//  same text once in the teacher page. Until you replace the placeholder the
+//  script refuses to return results at all, so nothing leaks by accident.
 //
 //  Updating the live deployment (keeps the same /exec link):
 //    1. Select all the code in the editor, paste this file over it, Save.
@@ -20,6 +27,10 @@
 const SHEET_NAME = "Results";
 const TIME_ZONE = "Africa/Cairo";
 const SENDER_NAME = "امتحان بايثون";
+
+// Change this to your own secret text (letters and numbers, no spaces), then
+// type the same text in the teacher page once per device.
+const READ_KEY = "PUT-YOUR-OWN-SECRET-HERE";
 
 // Columns in the order they are created on a brand new sheet. On a sheet that
 // already has a header row, any missing column is added at the end and the
@@ -71,6 +82,12 @@ function columnMap_(sh) {
     if (lastRow === 0) sh.setFrozenRows(1);
   }
   return map;
+}
+
+function json_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
@@ -175,7 +192,15 @@ function scoreEmailBody_(r) {
   return lines.join("\n");
 }
 
-function doGet() {
+function doGet(e) {
+  const key = String((e && e.parameter && e.parameter.key) || "");
+  if (!READ_KEY || READ_KEY === "PUT-YOUR-OWN-SECRET-HERE") {
+    return json_({ error: "read key not set in the script" });
+  }
+  if (key !== READ_KEY) {
+    return json_({ error: "wrong key" });
+  }
+
   const sh = getSheet_();
   const map = columnMap_(sh);
   const lastRow = sh.getLastRow();
