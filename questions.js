@@ -4,6 +4,10 @@
 //  EXAM_CONFIG - change these numbers, nothing else:
 //    durationMinutes       -> exam time limit (teacher decided: 50)
 //    numQuestions          -> how many questions each student draws (40)
+//    difficultyMix         -> target share of easy / medium / hard questions in
+//                             every draw (0.5 / 0.4 / 0.1 = 20 / 16 / 4 of 40).
+//                             Set it to null to drop difficulty and spread the
+//                             draw over the course sections only.
 //    showScore             -> true: student sees their score on the done
 //                             screen right after submitting; false hides it
 //    idleThresholdSeconds  -> no-activity time that counts as idle
@@ -27,6 +31,7 @@ const EXAM_CONFIG = {
   titleEn: "Python Exam",
   durationMinutes: 50,
   numQuestions: 40,
+  difficultyMix: { easy: 0.5, medium: 0.4, hard: 0.1 },
   showScore: true,
   idleThresholdSeconds: 30,
   endpointUrl: "https://script.google.com/macros/s/AKfycbx2e3FXlJRG3fodZeLU_KT1IG0FUQRBJfOPLqK4jGl-Ue2aleRmpTLmTrKGgk1rPTkmaA/exec",
