@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #f0f2f5; color: #1c1e21; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 16px;
+  }
+  .card {
+    background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    width: 100%; max-width: 720px; padding: 24px; margin-top: 16px;
+  }
+  h1 { font-size: 1.35rem; margin-bottom: 6px; }
+  .sub { color: #65676b; font-size: .9rem; margin-bottom: 18px; }
+  label { display: block; font-size: .9rem; margin: 12px 0 4px; font-weight: 600; }
+  input[type=text] {
+    width: 100%; padding: 10px 12px; border: 1px solid #ccd0d5; border-radius: 8px;
+    font-size: 1rem; font-family: inherit;
+  }
+  button {
+    background: #1877f2; color: #fff; border: none; border-radius: 8px;
+    padding: 12px 22px; font-size: 1rem; font-family: inherit; cursor: pointer;
+    margin-top: 18px;
+  }
+  button:hover { background: #166fe5; }
+  button.ghost { background: #e4e6eb; color: #1c1e21; }
+  .topbar {
+    position: sticky; top: 0; z-index: 5; background: #f0f2f5; padding: 6px 0;
+    width: 100%; max-width: 720px; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .pill {
+    background: #fff; border-radius: 999px; padding: 6px 14px; font-size: .85rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08); font-weight: 600;
+  }
+  .pill.warn { background: #ffe8e6; color: #b32d1f; }
+  .q { margin: 18px 0; padding: 16px; border: 1px solid #e4e6eb; border-radius: 10px; }
+  .q h3 { font-size: 1rem; margin-bottom: 4px; font-weight: 600; direction: ltr; text-align: left; overflow-wrap: anywhere; }
+  .q .qmeta { color: #9a9ea3; font-size: .72rem; direction: ltr; text-align: left; margin-bottom: 8px; }
+  pre.code {
+    direction: ltr; text-align: left; background: #282c34; color: #e6e6e6;
+    padding: 12px 14px; border-radius: 8px; margin: 10px 0 4px;
+    font-family: Consolas, Menlo, "Courier New", monospace; font-size: .85rem;
+    line-height: 1.45; overflow-x: auto; white-space: pre;
+  }
+  .opt {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    border: 1px solid #e4e6eb; border-radius: 8px; margin: 8px 0; cursor: pointer;
+    direction: ltr; text-align: left;
+  }
+  .opt:hover { background: #f0f7ff; }
+  .opt.sel { background: #e7f3ff; border-color: #1877f2; }
+  .opt input { accent-color: #1877f2; flex-shrink: 0; }
+  .opt span.code { font-family: Consolas, Menlo, monospace; font-size: .9rem; }
+  .done { text-align: center; padding: 40px 20px; }
+  .done .big {
+    width: 64px; height: 64px; border-radius: 50%; background: #42b72a; color: #fff;
+    font-size: 2rem; line-height: 64px; margin: 0 auto 12px; font-weight: 700;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; margin-top: 12px; }
+  th, td { border: 1px solid #ddd; padding: 7px 8px; text-align: center; white-space: nowrap; }
+  .opt span { overflow-wrap: anywhere; min-width: 0; }
+  .done h1, .done .sub, .sub, h1 { overflow-wrap: anywhere; }
+  @media (max-width: 480px) { .card { padding: 16px; } pre.code { font-size: .78rem; } }
+  th { background: #f0f2f5; }
+  .tablewrap { overflow-x: auto; }
+  .hidden { display: none !important; }
+  .rv { text-align: start; margin-top: 22px; }
+  .rv .it { border: 1px solid #e4e6eb; border-radius: 10px; padding: 12px; margin: 10px 0; direction: ltr; text-align: left; overflow-wrap: anywhere; }
+  .rv .it.ok { border-color: #42b72a; background: #f1fbef; }
+  .rv .it.bad { border-color: #d93025; background: #fff5f4; }
+  .rv .it.none { border-color: #f0a500; background: #fff9e6; }
+  .rv .tag { font-weight: 700; font-size: .85rem; margin-bottom: 4px; direction: auto; }
+  .rv .ok .tag { color: #2a7d18; } .rv .bad .tag { color: #b32d1f; } .rv .none .tag { color: #9a6b00; }
+  .rv .ans { font-size: .9rem; margin-top: 4px; } .rv .ans b { direction: auto; unicode-bidi: plaintext; }
+  .q.unans { border: 2px solid #d93025; background: #fff5f4; }
+  .q .unmark { color: #d93025; font-size: .8rem; font-weight: 700; margin-bottom: 6px; }
+  .modalbg { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal { background: #fff; border-radius: 12px; padding: 20px; max-width: 420px; width: 100%; max-height: 90vh; overflow-y: auto; }
+  .modal h2 { font-size: 1.1rem; margin-bottom: 10px; }
+  .modal .nums { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+  .modal .nums button { margin: 0; padding: 6px 12px; background: #d93025; font-size: .9rem; }
+  .modal .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .modal .actions button { margin-top: 0; }
+  #statusPills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .timer { font-variant-numeric: tabular-nums; }
+  .langbtn { background: #e4e6eb; color: #1c1e21; padding: 6px 14px; margin: 0; font-size: .85rem; }
+  .progress { color: #65676b; font-size: .8rem; margin-top: 10px; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="langbtn" id="langBtn" onclick="toggleLang()">English</button>
+  <div id="statusPills"></div>
+</div>
+
+<!-- START SCREEN -->
+<div class="card" id="startCard">
+  <h1 id="examTitle"></h1>
+  <div class="sub" id="examSub"></div>
+  <label id="lblName" for="nameInput"></label>
+  <input type="text" id="nameInput" autocomplete="name">
+  <div class="sub" id="rulesNote" style="margin-top:16px"></div>
+  <button id="startBtn" onclick="startExam()"></button>
+</div>
+
+<!-- EXAM SCREEN -->
+<div class="card hidden" id="examCard">
+  <div id="questionList"></div>
+  <div class="progress" id="progressNote"></div>
+  <button id="submitBtn" onclick="submitExam()"></button>
+</div>
+
+<div class="modalbg hidden" id="unModal"><div class="modal">
+  <h2 id="unTitle"></h2><div id="unLabel" class="sub" style="margin-bottom:0"></div>
+  <div class="nums" id="unNums"></div>
+  <div class="actions"><button id="unGo" class="ghost" onclick="closeUnModal()"></button><button id="unSubmit" onclick="submitExam(false,true)"></button></div>
+</div></div>
+
+<!-- DONE SCREEN -->
+<div class="card hidden" id="doneCard">
+  <div class="done">
+    <div class="big">&#10003;</div>
+    <h1 id="doneTitle"></h1>
+    <div class="sub" id="doneScore" style="font-size:1.1rem;margin-top:10px"></div>
+    <div class="sub" id="doneNote"></div>
+    <div class="rv" id="review"></div>
+  </div>
+</div>
+
+<!-- TEACHER SCREEN -->
+<div class="card hidden" id="teacherCard" style="max-width:1100px">
+  <h1 id="teacherTitle"></h1>
+  <div class="sub" id="teacherSub"></div>
+  <div class="tablewrap"><table id="resultsTable"></table></div>
+  <div style="margin-top:14px">
+    <button class="ghost" id="refreshBtn" onclick="loadTeacher()"></button>
+    <button class="ghost" id="demoBtn" onclick="seedDemo()"></button>
+  </div>
+</div>
+
+<script src="questions.js"></script>
+<script src="bank.js"></script>
+<script>
+/* ============================== i18n ============================== */
+const STR = {
+  ar: {
+    name: "الاسم بالكامل",
+    start: "ابدأ الامتحان",
+    rules: "تنبيه: أثناء الامتحان يتم تسجيل أي خروج من الصفحة (تبديل تبويب أو تصغير النافذة) وأي فترة توقف عن الكتابة أو تحريك الماوس. هذه المعلومات تظهر للمعلم في التقرير.",
+    submit: "تسليم الإجابات", timeLeft: "الوقت المتبقي",
+    leaves: "خروج من الصفحة", idle: "توقف عن النشاط",
+    done: "تم تسليم إجاباتك", score: "نتيجتك",
+    doneNote: "تم إرسال إجاباتك للمعلم. يمكنك إغلاق الصفحة الآن.",
+    needName: "من فضلك اكتب اسمك أولًا",
+    q: "س", of: "من", questionsWord: "سؤال", minutes: "دقيقة",
+    teacher: "نتائج الطلاب", refresh: "تحديث", demo: "بيانات تجريبية",
+    noData: "لا توجد نتائج بعد.",
+    cols: ["الاسم","البداية","النهاية","الدرجة","مرات الخروج","مدة الغياب الكلية","فترات التوقف","مدة التوقف الكلية"],
+    seconds: "ث", unanswered: "لسه في أسئلة بدون إجابة. متأكد إنك عايز تسلم؟", rvCorrect: "إجابتك صح", rvWrong: "إجابتك غلط", rvNone: "ما اتحلش", rvYours: "إجابتك:", rvRight: "الإجابة الصح:", rvTitle: "مراجعة الإجابات", rvAuto: "انتهى الوقت وتم تسليم إجاباتك تلقائيًا.", unansweredTitle: "لسه فيه أسئلة ما اتحلتش", unansweredList: "الأسئلة اللي ما اتحلتش (رقمها):", submitAnyway: "سلّم زي ما هو", goBack: "ارجع كمّل حل",
+    answered: "أجبت"
+  },
+  en: {
+    name: "Full name",
+    start: "Start exam",
+    rules: "Note: during the exam, every time you leave this page (tab switch or minimizing) and every idle stretch (no typing or mouse movement) is recorded. The teacher sees this in the report.",
+    submit: "Submit answers", timeLeft: "Time left",
+    leaves: "page leaves", idle: "idle stretches",
+    done: "Answers submitted", score: "Your score",
+    doneNote: "Your answers were sent to the teacher. You can close this page now.",
+    needName: "Please enter your name first",
+    q: "Q", of: "of", questionsWord: "questions", minutes: "minutes",
+    teacher: "Student results", refresh: "Refresh", demo: "Demo data",
+    noData: "No results yet.",
+    cols: ["Name","Start","End","Score","Leaves","Total away","Idle stretches","Total idle"],
+    seconds: "s", unanswered: "Some questions are unanswered. Submit anyway?", rvCorrect: "Correct", rvWrong: "Wrong", rvNone: "Not answered", rvYours: "Your answer:", rvRight: "Correct answer:", rvTitle: "Answer review", rvAuto: "Time ran out and your answers were submitted automatically.", unansweredTitle: "You have not answered all the questions", unansweredList: "Unanswered question numbers:", submitAnyway: "Submit as is", goBack: "Go back and continue",
+    answered: "answered"
+  }
+};
+let lang = "ar";
+const t = () => STR[lang];
+
+function toggleLang() {
+  lang = lang === "ar" ? "en" : "ar";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.getElementById("langBtn").textContent = lang === "ar" ? "English" : "عربي";
+  renderStatic(); renderQuestions(); renderStatus();
+  if (!document.getElementById("teacherCard").classList.contains("hidden")) loadTeacher();
+}
+
+/* bank.js (PLAYLIST_BANK, the converted real bank) wins over the sample BANK */
+const BANKALL = (typeof PLAYLIST_BANK !== "undefined" && PLAYLIST_BANK.length) ? PLAYLIST_BANK : BANK;
+
+/* ============================== question selection ==============================
+   Each student draws EXAM_CONFIG.numQuestions questions at random, stratified
+   two ways:
+
+   1. Difficulty - EXAM_CONFIG.difficultyMix sets the target share of each
+      difficulty (0.5 / 0.4 / 0.1 by default, so 20 easy, 16 medium and 4 hard
+      out of 40 questions). Every draw lands exactly on those counts.
+   2. Course sections - the bank is split into sections (equal video ranges, or
+      EXAM_CONFIG.sections if set). Every non-empty section contributes at least
+      one question, and the rest of each difficulty's quota is spread over the
+      sections in proportion to how many questions of that difficulty each
+      section holds.
+
+   No question appears twice in one draw, and MCQ option order is shuffled per
+   student. The drawn question IDs go into the student's record.
+============================================================================= */
+function computeSections(bank) {
+  if (EXAM_CONFIG.sections && EXAM_CONFIG.sections.length) return EXAM_CONFIG.sections;
+  const vids = bank.map(q => q.video_number);
+  const lo = Math.min(...vids), hi = Math.max(...vids);
+  const n = 8, step = (hi - lo + 1) / n, out = [];
+  for (let i = 0; i < n; i++) {
+    out.push({ from: Math.floor(lo + i * step), to: i === n - 1 ? hi : Math.floor(lo + (i + 1) * step) - 1 });
+  }
+  return out;
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const DIFFICULTIES = ["easy", "medium", "hard"];
+
+/* How many questions of each difficulty one draw holds, e.g. {easy:20,
+   medium:16, hard:4} for 40 questions at 0.5 / 0.4 / 0.1. Returns null when
+   difficultyMix is off, and then the draw spreads by section only. */
+function difficultyQuota(mix, target) {
+  const keys = DIFFICULTIES.filter(d => mix && Number(mix[d]) > 0);
+  if (!keys.length) return null;
+  const total = keys.reduce((a, d) => a + Number(mix[d]), 0);
+  const exact = keys.map(d => ({ d, n: target * Number(mix[d]) / total }));
+  const quota = {};
+  let given = 0;
+  exact.forEach(e => { quota[e.d] = Math.floor(e.n); given += quota[e.d]; });
+  exact.slice()
+    .sort((a, b) => (b.n - Math.floor(b.n)) - (a.n - Math.floor(a.n)))
+    .forEach(e => { if (given < target) { quota[e.d]++; given++; } });
+  return quota;
+}
+
+/* Spread each group's quota over the sections: at least one question in every
+   non-empty section, the rest in proportion to the room left in each section.
+   Sections are visited in random order and the guaranteed question of a section
+   is drawn in proportion to the quota still unplaced, so the split between
+   sections moves from student to student instead of freezing. */
+function spreadOverSections(quota, capacity, target) {
+  const groups = Object.keys(quota);
+  const counts = {}, left = {};
+  groups.forEach(g => { counts[g] = capacity[g].map(() => 0); left[g] = quota[g]; });
+  const sectionCount = groups.length ? capacity[groups[0]].length : 0;
+  const order = shuffle(Array.from({ length: sectionCount }, (_, i) => i));
+
+  let remaining = groups.reduce((a, g) => a + left[g], 0);
+  for (const s of order) {
+    if (remaining <= 0) break;
+    const pickable = groups.filter(g => left[g] > 0 && capacity[g][s] > 0);
+    if (!pickable.length) continue;
+    let roll = Math.random() * pickable.reduce((a, g) => a + left[g], 0);
+    let pick = pickable[pickable.length - 1];
+    for (const g of pickable) { roll -= left[g]; if (roll <= 0) { pick = g; break; } }
+    counts[pick][s]++; left[pick]--; remaining--;
+  }
+
+  groups.forEach(g => {
+    let r = left[g];
+    while (r > 0) {
+      const room = counts[g].map((c, s) => capacity[g][s] - c);
+      const free = shuffle(room.map((v, s) => v > 0 ? s : -1).filter(s => s >= 0));
+      if (!free.length) break;
+      const roomTotal = free.reduce((a, s) => a + room[s], 0);
+      const shares = free.map(s => ({ s, exact: r * room[s] / roomTotal }));
+      let gave = 0;
+      shares.forEach(sh => {
+        const add = Math.min(Math.floor(sh.exact), room[sh.s]);
+        counts[g][sh.s] += add; gave += add; r -= add;
+      });
+      if (r > 0) {
+        shares.sort((a, b) => (b.exact - Math.floor(b.exact)) - (a.exact - Math.floor(a.exact)));
+        for (const sh of shares) {
+          if (r <= 0) break;
+          if (counts[g][sh.s] < capacity[g][sh.s]) { counts[g][sh.s]++; gave++; r--; }
+        }
+      }
+      if (!gave) break;
+    }
+  });
+
+  // 3) a mix that cannot be met (a difficulty missing or too small for its
+  //    quota) must not shorten the draw: top it back up from the room left
+  let placed = groups.reduce((a, g) => a + counts[g].reduce((x, y) => x + y, 0), 0);
+  while (placed < target) {
+    let added = false;
+    for (const g of groups) {
+      const room = counts[g].map((c, s) => capacity[g][s] - c);
+      for (const s of shuffle(room.map((v, i) => v > 0 ? i : -1).filter(i => i >= 0))) {
+        if (placed >= target) break;
+        counts[g][s]++; placed++; added = true;
+      }
+    }
+    if (!added) break;
+  }
+  return counts;
+}
+
+function stratifiedDraw(bank, target, sections) {
+  const pools = sections.map(s => bank.filter(q => q.video_number >= s.from && q.video_number <= s.to));
+  target = Math.min(target, bank.length);
+
+  const quota = difficultyQuota(EXAM_CONFIG.difficultyMix, target);
+  const groups = quota ? Object.keys(quota) : ["all"];
+  const cellPool = {}, capacity = {};
+  groups.forEach(g => {
+    cellPool[g] = pools.map(p => g === "all" ? p : p.filter(q => q.difficulty === g));
+    capacity[g] = cellPool[g].map(p => p.length);
+  });
+  const counts = spreadOverSections(quota || { all: target }, capacity, target);
+
+  let drawn = [];
+  groups.forEach(g => {
+    cellPool[g].forEach((p, s) => {
+      drawn.push(...shuffle(p).slice(0, counts[g][s]).map(q => ({ q, section: s })));
+    });
+  });
+
+  const seen = new Set();
+  drawn = drawn.filter(({ q }) => seen.has(q.id) ? false : (seen.add(q.id), true));
+
+  return shuffle(drawn).map(({ q, section }) => {
+    let options = q.options.slice(), correctIndex = q.correct_index;
+    if (q.type === "multiple_choice") {
+      const order = shuffle(options.map((_, i) => i));
+      options = order.map(i => q.options[i]);
+      correctIndex = order.indexOf(q.correct_index);
+    }
+    return {
+      id: q.id, text: q.question, code: q.code || null, type: q.type,
+      options, correctIndex, video: q.video_number, title: q.video_title,
+      difficulty: q.difficulty, section
+    };
+  });
+}
+
+/* ============================== state ============================== */
+const S = {
+  name: "", sid: "", startTs: null, endTs: null, drawn: [],
+  answers: {}, leaves: [], idles: [],
+  awaySince: null, idleSince: null, lastActivity: null,
+  timerHandle: null, idleHandle: null, submitted: false
+};
+const DEBUG = new URLSearchParams(location.search).has("debug");
+
+function renderStatic() {
+  const s = t();
+  document.getElementById("examTitle").textContent = lang === "ar" ? EXAM_CONFIG.titleAr : EXAM_CONFIG.titleEn;
+  document.getElementById("examSub").textContent =
+    Math.min(EXAM_CONFIG.numQuestions, BANKALL.length) + " " + s.questionsWord + " · " +
+    EXAM_CONFIG.durationMinutes + " " + s.minutes;
+  document.getElementById("lblName").textContent = s.name;
+  document.getElementById("rulesNote").textContent = s.rules;
+  document.getElementById("startBtn").textContent = s.start;
+  document.getElementById("submitBtn").textContent = s.submit;
+  document.getElementById("doneTitle").textContent = s.done;
+  document.getElementById("doneNote").textContent = s.doneNote;
+  document.getElementById("teacherTitle").textContent = s.teacher;
+  document.getElementById("refreshBtn").textContent = s.refresh;
+  document.getElementById("demoBtn").textContent = s.demo;
+}
+
+/* ============================== monitoring ============================== */
+function nowSec() { return Math.floor(Date.now() / 1000); }
+
+function markAway() {
+  if (S.awaySince || S.submitted || !S.startTs) return;
+  S.awaySince = nowSec();
+  renderStatus();
+}
+function markBack() {
+  if (!S.awaySince) return;
+  const back = nowSec();
+  S.leaves.push({ out: S.awaySince, in: back, secs: back - S.awaySince });
+  S.awaySince = null;
+  renderStatus();
+}
+document.addEventListener("visibilitychange", () => document.hidden ? markAway() : markBack());
+window.addEventListener("blur", markAway);
+window.addEventListener("focus", markBack);
+
+function bumpActivity() {
+  if (S.submitted || !S.startTs) return;
+  const n = nowSec();
+  if (S.idleSince) {
+    S.idles.push({ from: S.idleSince, to: n, secs: n - S.idleSince });
+    S.idleSince = null;
+    renderStatus();
+  }
+  S.lastActivity = n;
+}
+["mousemove","mousedown","keydown","touchstart","scroll"].forEach(ev =>
+  document.addEventListener(ev, bumpActivity, { passive: true }));
+
+function idleLoop() {
+  const n = nowSec();
+  if (!S.idleSince && S.lastActivity && n - S.lastActivity >= EXAM_CONFIG.idleThresholdSeconds) {
+    S.idleSince = S.lastActivity + EXAM_CONFIG.idleThresholdSeconds;
+    renderStatus();
+  }
+}
+
+function totals() {
+  const away = S.leaves.reduce((a, l) => a + l.secs, 0) + (S.awaySince ? nowSec() - S.awaySince : 0);
+  const idle = S.idles.reduce((a, i) => a + i.secs, 0) + (S.idleSince ? nowSec() - S.idleSince : 0);
+  return { away, idle, leaves: S.leaves.length + (S.awaySince ? 1 : 0), idles: S.idles.length + (S.idleSince ? 1 : 0) };
+}
+
+function renderStatus() {
+  if (!S.startTs || S.submitted) return;
+  const s = t(), g = totals();
+  const left = Math.max(0, EXAM_CONFIG.durationMinutes * 60 - (nowSec() - S.startTs));
+  const mm = String(Math.floor(left / 60)).padStart(2, "0"), ss = String(left % 60).padStart(2, "0");
+  document.getElementById("statusPills").innerHTML =
+    `<span class="pill timer">${s.timeLeft}: <bdi dir="ltr">${mm}:${ss}</bdi></span>` +
+    `<span class="pill ${g.leaves ? "warn" : ""}"><bdi>${g.leaves}</bdi> ${s.leaves} (<bdi>${g.away} ${s.seconds}</bdi>)</span>` +
+    `<span class="pill ${g.idles ? "warn" : ""}"><bdi>${g.idles}</bdi> ${s.idle} (<bdi>${g.idle} ${s.seconds}</bdi>)</span>`;
+  const ans = Object.keys(S.answers).length;
+  document.getElementById("progressNote").innerHTML = s.answered + " <bdi>" + ans + "</bdi> " + s.of + " <bdi>" + S.drawn.length + "</bdi>";
+  if (left <= 0) submitExam(true);
+}
+
+/* ============================== exam flow ============================== */
+function looksLikeCode(str) { return /[+\-*/%=<>\[\]{}()`]|\b\d+\b|^\w+\(|Exception|Error/.test(str) && str.length < 40; }
+
+function renderQuestions() {
+  const wrap = document.getElementById("questionList");
+  wrap.innerHTML = "";
+  S.drawn.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "q" + (S.showUn && S.answers[i] === undefined ? " unans" : "");
+    div.id = "q" + i;
+    let html = (S.showUn && S.answers[i] === undefined ? `<div class="unmark">&#9888; ${t().unansweredTitle}</div>` : "") + `<h3>${i + 1}. ${esc(q.text)}</h3>` +
+      `<div class="qmeta">${esc(q.title)} · #${q.video}</div>`;
+    if (q.code) html += `<pre class="code">${esc(q.code)}</pre>`;
+    html += q.options.map((c, j) =>
+      `<label class="opt ${S.answers[i] === j ? "sel" : ""}">
+         <input type="radio" name="q${i}" value="${j}" ${S.answers[i] === j ? "checked" : ""}>
+         <span class="${looksLikeCode(c) ? "code" : ""}">${esc(c)}</span>
+       </label>`).join("");
+    div.innerHTML = html;
+    div.querySelectorAll("input").forEach(inp =>
+      inp.addEventListener("change", () => { S.answers[i] = +inp.value; renderQuestions(); renderStatus(); bumpActivity(); }));
+    wrap.appendChild(div);
+  });
+}
+
+function startExam() {
+  const name = document.getElementById("nameInput").value.trim();
+  if (!name) { alert(t().needName); return; }
+  S.name = name;
+  S.drawn = stratifiedDraw(BANKALL, EXAM_CONFIG.numQuestions, computeSections(BANKALL));
+  S.startTs = nowSec();
+  S.lastActivity = S.startTs;
+  document.getElementById("startCard").classList.add("hidden");
+  document.getElementById("examCard").classList.remove("hidden");
+  renderQuestions(); renderStatus();
+  S.timerHandle = setInterval(renderStatus, 1000);
+  S.idleHandle = setInterval(idleLoop, 3000);
+}
+
+function unansweredList() { const r = []; S.drawn.forEach((q, i) => { if (S.answers[i] === undefined) r.push(i); }); return r; }
+function closeUnModal() {
+  document.getElementById("unModal").classList.add("hidden");
+  const un = unansweredList();
+  if (un.length) { const el = document.getElementById("q" + un[0]); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+}
+function showUnModal(un) {
+  const s = t();
+  S.showUn = true; renderQuestions();
+  document.getElementById("unTitle").textContent = s.unansweredTitle;
+  document.getElementById("unLabel").textContent = s.unansweredList;
+  document.getElementById("unNums").innerHTML = un.map(i => `<button onclick="document.getElementById('unModal').classList.add('hidden');document.getElementById('q${i}').scrollIntoView({behavior:'smooth',block:'center'})">${i + 1}</button>`).join("");
+  document.getElementById("unGo").textContent = s.goBack;
+  document.getElementById("unSubmit").textContent = s.submitAnyway;
+  document.getElementById("unModal").classList.remove("hidden");
+}
+
+async function submitExam(auto, confirmed) {
+  if (S.submitted) return;
+  if (!auto && !confirmed) {
+    const un = unansweredList();
+    if (un.length > 0) { showUnModal(un); return; }
+  }
+  document.getElementById("unModal").classList.add("hidden");
+  S.submitted = true;
+  clearInterval(S.timerHandle); clearInterval(S.idleHandle);
+  markBack(); bumpActivity();
+  S.endTs = nowSec();
+  let score = 0;
+  S.drawn.forEach((q, i) => { if (S.answers[i] === q.correctIndex) score++; });
+  const g = totals();
+  const record = {
+    name: S.name, sid: "",
+    start: new Date(S.startTs * 1000).toISOString(),
+    end: new Date(S.endTs * 1000).toISOString(),
+    score: score, totalQuestions: S.drawn.length,
+    drawnIds: S.drawn.map(q => q.id),
+    leaves: g.leaves, awaySeconds: g.away,
+    idleStretches: g.idles, idleSeconds: g.idle,
+    leaveEvents: S.leaves, idleEvents: S.idles
+  };
+  saveRecord(record);
+  await sendRecord(record);
+  document.getElementById("examCard").classList.add("hidden");
+  document.getElementById("doneCard").classList.remove("hidden");
+  document.getElementById("statusPills").innerHTML = "";
+  document.getElementById("doneScore").dir = "auto"; document.getElementById("doneScore").textContent =
+    EXAM_CONFIG.showScore === false ? "" :
+    t().score + ": " + score + " " + t().of + " " + S.drawn.length;
+  renderReview(auto);
+}
+
+function renderReview(auto) {
+  const s = t(), box = document.getElementById("review");
+  let h = (auto ? `<div class="sub" style="font-weight:700">${s.rvAuto}</div>` : "") + `<h2 style="font-size:1.1rem">${s.rvTitle}</h2>`;
+  S.drawn.forEach((q, i) => {
+    const a = S.answers[i], ok = a === q.correctIndex, none = a === undefined;
+    const cls = none ? "none" : ok ? "ok" : "bad";
+    h += `<div class="it ${cls}"><div class="tag">${i + 1}. ${none ? "&#9888; " + s.rvNone : ok ? "&#10003; " + s.rvCorrect : "&#10007; " + s.rvWrong}</div>` +
+      `<div>${esc(q.text)}</div>` + (q.code ? `<pre class="code">${esc(q.code)}</pre>` : "") +
+      (ok ? "" : (none ? "" : `<div class="ans">${s.rvYours} <b>${esc(q.options[a])}</b></div>`) + `<div class="ans">${s.rvRight} <b>${esc(q.options[q.correctIndex])}</b></div>`) + `</div>`;
+  });
+  box.innerHTML = h;
+}
+
+/* ============================== storage ============================== */
+function saveRecord(r) {
+  const all = JSON.parse(localStorage.getItem("examResults") || "[]");
+  all.push(r);
+  localStorage.setItem("examResults", JSON.stringify(all));
+}
+async function sendRecord(r) {
+  if (!EXAM_CONFIG.endpointUrl) return;
+  try {
+    await fetch(EXAM_CONFIG.endpointUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(r)
+    });
+  } catch (e) { /* result stays in localStorage */ }
+}
+
+/* ============================== teacher view ============================== */
+function fmtSecs(s) {
+  const m = lang === "ar" ? "د" : "m", x = lang === "ar" ? "ث" : "s";
+  const v = s >= 60 ? Math.floor(s / 60) + m + " " + (s % 60) + x : s + x;
+  return `<bdi dir="ltr">${v}</bdi>`;
+}
+function fmtTime(iso) {
+  const d = new Date(iso);
+  return d.toLocaleTimeString(lang === "ar" ? "ar-EG" : "en-GB", { hour: "2-digit", minute: "2-digit" }) +
+         " " + d.toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { day: "2-digit", month: "2-digit" });
+}
+
+async function loadTeacher() {
+  const s = t();
+  let rows = [];
+  if (EXAM_CONFIG.endpointUrl) {
+    try {
+      const res = await fetch(EXAM_CONFIG.endpointUrl);
+      rows = await res.json();
+    } catch (e) { rows = []; }
+  }
+  const local = JSON.parse(localStorage.getItem("examResults") || "[]");
+  const demo = JSON.parse(sessionStorage.getItem("demoResults") || "[]");
+  rows = rows.concat(local, demo);
+  // dedupe: the same submission can arrive from both the Sheet and this
+  // browser's local storage (the device the student submitted on)
+  const seen = new Set();
+  rows = rows.filter(r => {
+    const k = r.name + "|" + r.start + "|" + r.score;
+    if (seen.has(k)) return false;
+    seen.add(k); return true;
+  });
+  const tbl = document.getElementById("resultsTable");
+  if (!rows.length) {
+    tbl.innerHTML = `<tr><td>${s.noData}</td></tr>`;
+    document.getElementById("teacherSub").textContent = "";
+    return;
+  }
+  document.getElementById("teacherSub").textContent = rows.length + " " + (lang === "ar" ? "طالب" : "students");
+  tbl.innerHTML = "<tr>" + s.cols.map(c => `<th>${c}</th>`).join("") + "</tr>" +
+    rows.map(r =>
+      `<tr><td><bdi>${esc(r.name)}</bdi></td>` +
+      `<td><bdi dir="ltr">${fmtTime(r.start)}</bdi></td><td><bdi dir="ltr">${fmtTime(r.end)}</bdi></td>` +
+      `<td><b dir="ltr" style="unicode-bidi:isolate">${r.score}/${r.totalQuestions}</b></td>` +
+      `<td>${r.leaves}</td><td>${fmtSecs(r.awaySeconds)}</td>` +
+      `<td>${r.idleStretches}</td><td>${fmtSecs(r.idleSeconds)}</td></tr>`).join("");
+}
+function esc(s) { const d = document.createElement("div"); d.textContent = String(s); return d.innerHTML; }
+
+function seedDemo() {
+  const base = Math.floor(Date.now() / 1000) - 3600;
+  const mk = (name, sid, score, leaves, away, idles, idle, ids) => ({
+    name, sid, score, totalQuestions: EXAM_CONFIG.numQuestions, drawnIds: ids,
+    start: new Date(base * 1000).toISOString(),
+    end: new Date((base + 2400) * 1000).toISOString(),
+    leaves, awaySeconds: away, idleStretches: idles, idleSeconds: idle,
+    leaveEvents: [], idleEvents: []
+  });
+  sessionStorage.setItem("demoResults", JSON.stringify([
+    mk("أحمد سامي", "ST-01", 36, 0, 0, 1, 42, []),
+    mk("Mona Adel", "ST-02", 31, 3, 96, 2, 78, []),
+    mk("يوسف كريم", "ST-03", 18, 7, 310, 4, 205, [])
+  ]));
+  loadTeacher();
+}
+
+/* ============================== debug hooks (only with ?debug=1) ============================== */
+if (DEBUG) {
+  window.__exam = S;
+  window.__debugLeave = (secs) => { const n = nowSec(); S.leaves.push({ out: n - secs, in: n, secs }); renderStatus(); };
+  window.__debugIdle = (secs) => { const n = nowSec(); S.idles.push({ from: n - secs, to: n, secs }); renderStatus(); };
+}
+
+/* ============================== boot ============================== */
+renderStatic();
+const PARAMS = new URLSearchParams(location.search);
+if (PARAMS.get("lang") === "en") toggleLang();
+if (PARAMS.has("teacher")) {
+  document.getElementById("startCard").classList.add("hidden");
+  document.getElementById("teacherCard").classList.remove("hidden");
+  if (PARAMS.has("autotest")) seedDemo();
+  loadTeacher();
+}
+
+/* automated smoke-test driver: ?autotest=exam | ?autotest=done */
+if (PARAMS.get("autotest") === "exam" || PARAMS.get("autotest") === "done") {
+  document.getElementById("nameInput").value = "طالب تجريبي";
+  startExam();
+  S.drawn.forEach((q, i) => { S.answers[i] = q.correctIndex; });
+  renderQuestions(); renderStatus();
+  const n = nowSec();
+  S.leaves.push({ out: n - 95, in: n - 40, secs: 55 }, { out: n - 35, in: n, secs: 35 });
+  S.idles.push({ from: n - 180, to: n - 110, secs: 70 });
+  renderStatus();
+  if (PARAMS.get("autotest") === "done") submitExam(true);
+}
+
+/* automated draw-quality check: ?autotest=drawcheck[&n=1000] - prints to console and title */
+if (PARAMS.get("autotest") === "drawcheck") {
+  const secs = computeSections(BANKALL);
+  const N = Math.max(1, Math.min(5000, parseInt(PARAMS.get("n") || "200", 10) || 200));
+  const per = Math.min(EXAM_CONFIG.numQuestions, BANKALL.length);
+  const want = difficultyQuota(EXAM_CONFIG.difficultyMix, per);
+  const stat = a => ({ min: Math.min(...a), max: Math.max(...a), avg: +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(2) });
+  const byDiff = {}, bySection = {}, sizes = [], uniques = [], overlaps = [];
+  const seenIds = new Set();
+  let exactMix = 0, coveredAll = 0, correctOk = 0, correctBad = 0, prev = null;
+  for (let r = 0; r < N; r++) {
+    const d = stratifiedDraw(BANKALL, EXAM_CONFIG.numQuestions, secs);
+    const ids = d.map(q => q.id);
+    sizes.push(d.length);
+    uniques.push(new Set(ids).size);
+    ids.forEach(id => seenIds.add(id));
+    if (prev) overlaps.push(ids.filter(id => prev.includes(id)).length);
+    prev = ids;
+    DIFFICULTIES.forEach(k => (byDiff[k] = byDiff[k] || []).push(d.filter(q => q.difficulty === k).length));
+    secs.forEach((_, i) => (bySection[i] = bySection[i] || []).push(d.filter(q => q.section === i).length));
+    if (want && DIFFICULTIES.every(k => !want[k] || d.filter(q => q.difficulty === k).length === want[k])) exactMix++;
+    if (secs.every((_, i) => d.some(q => q.section === i))) coveredAll++;
+    d.forEach(q => {
+      const src = BANKALL.find(b => b.id === q.id);
+      if (q.type !== "multiple_choice" || !src) return;
+      if (q.options[q.correctIndex] === src.options[src.correct_index]) correctOk++; else correctBad++;
+    });
+  }
+  const report = {
+    draws: N, bankSize: BANKALL.length, perStudent: per,
+    mix: EXAM_CONFIG.difficultyMix, quota: want,
+    difficultyPerDraw: Object.fromEntries(DIFFICULTIES.map(k => [k, stat(byDiff[k] || [0])])),
+    sections: secs.map((s, i) => ({ n: i + 1, videos: s.from + "-" + s.to, ...stat(bySection[i] || [0]) })),
+    questionsPerDraw: stat(sizes),
+    uniquePerDraw: stat(uniques),
+    allDrawsExactMix: exactMix === N,
+    allDrawsCoverEverySection: coveredAll === N,
+    avgSharedBetweenTwoDraws: +(overlaps.reduce((x, y) => x + y, 0) / Math.max(1, overlaps.length)).toFixed(2),
+    distinctQuestionsSeen: seenIds.size,
+    optionShuffleKeepsAnswer: { ok: correctOk, wrong: correctBad }
+  };
+  document.title = "DRAWCHECK " + JSON.stringify(report);
+  console.log(report);
+}
+</script>
+</body>
+</html>
