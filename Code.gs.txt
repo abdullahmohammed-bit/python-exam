@@ -1,0 +1,211 @@
+// ============================================================================
+//  Code.gs - Google Apps Script backend for the proctored exam.
+//
+//  What it does
+//    - doPost: saves one student result row in the "Results" sheet, then makes
+//      ONE attempt to email the student their score. A mail problem never
+//      stops the save, and nothing is retried.
+//    - doGet:  returns all results as JSON for the teacher page.
+//
+//  Updating the live deployment (keeps the same /exec link):
+//    1. Select all the code in the editor, paste this file over it, Save.
+//    2. Deploy -> Manage deployments -> pencil icon on the current web app ->
+//       Version: New version -> Deploy.
+//    3. Google will ask for permission the first time the script sends email.
+//       Sign in with the same account and press Allow.
+//  Do NOT use Deploy -> New deployment: that makes a NEW /exec URL and the
+//  exam site would stop reaching the sheet.
+// ============================================================================
+
+const SHEET_NAME = "Results";
+const TIME_ZONE = "Africa/Cairo";
+const SENDER_NAME = "امتحان بايثون";
+
+// Columns in the order they are created on a brand new sheet. On a sheet that
+// already has a header row, any missing column is added at the end and the
+// existing columns are never moved.
+const COLUMNS = [
+  { key: "receivedAt",     header: "Received At" },
+  { key: "name",           header: "Name" },
+  { key: "sid",            header: "Student ID" },
+  { key: "email",          header: "Email" },
+  { key: "start",          header: "Start" },
+  { key: "end",            header: "End" },
+  { key: "score",          header: "Score" },
+  { key: "totalQuestions", header: "Total Questions" },
+  { key: "leaves",         header: "Leaves" },
+  { key: "awaySeconds",    header: "Away Seconds" },
+  { key: "idleStretches",  header: "Idle Stretches" },
+  { key: "idleSeconds",    header: "Idle Seconds" },
+  { key: "leaveEvents",    header: "Leave Events JSON" },
+  { key: "idleEvents",     header: "Idle Events JSON" },
+  { key: "emailStatus",    header: "Email Status" },
+  { key: "emailError",     header: "Email Error" }
+];
+
+function getSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) sh = ss.insertSheet(SHEET_NAME);
+  return sh;
+}
+
+// header (lower case) -> 0-based column index, adding any missing header
+function columnMap_(sh) {
+  const lastRow = sh.getLastRow();
+  const lastCol = Math.max(sh.getLastColumn(), 1);
+  const headers = lastRow === 0 ? [] : sh.getRange(1, 1, 1, lastCol).getValues()[0];
+  const map = {};
+  headers.forEach(function (h, i) {
+    const k = String(h).trim().toLowerCase();
+    if (k) map[k] = i;
+  });
+  const missing = COLUMNS.filter(function (c) {
+    return !(c.header.toLowerCase() in map);
+  });
+  if (missing.length) {
+    const startCol = headers.length + 1;
+    sh.getRange(1, startCol, 1, missing.length)
+      .setValues([missing.map(function (c) { return c.header; })]);
+    missing.forEach(function (c, i) { map[c.header.toLowerCase()] = startCol - 1 + i; });
+    if (lastRow === 0) sh.setFrozenRows(1);
+  }
+  return map;
+}
+
+function doPost(e) {
+  let r = {};
+  try {
+    r = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+  } catch (err) {
+    r = {};
+  }
+
+  const sh = getSheet_();
+  const map = columnMap_(sh);
+  const email = String(r.email || "").trim();
+
+  const values = {
+    receivedAt: new Date(),
+    name: r.name || "",
+    sid: r.sid || "",
+    email: email,
+    start: r.start || "",
+    end: r.end || "",
+    score: r.score,
+    totalQuestions: r.totalQuestions,
+    leaves: r.leaves,
+    awaySeconds: r.awaySeconds,
+    idleStretches: r.idleStretches,
+    idleSeconds: r.idleSeconds,
+    leaveEvents: JSON.stringify(r.leaveEvents || []),
+    idleEvents: JSON.stringify(r.idleEvents || []),
+    emailStatus: "",
+    emailError: ""
+  };
+
+  const width = Math.max(sh.getLastColumn(), 1);
+  const row = new Array(width);
+  for (let i = 0; i < width; i++) row[i] = "";
+  COLUMNS.forEach(function (c) {
+    const idx = map[c.header.toLowerCase()];
+    if (idx !== undefined && idx < width) row[idx] = values[c.key];
+  });
+
+  // 1) save first, so nothing about the email can lose the result
+  sh.appendRow(row);
+  const rowIndex = sh.getLastRow();
+
+  // 2) exactly one email attempt, errors caught, never retried
+  const result = sendScoreEmailOnce_(email, r);
+  const setCell = function (header, value) {
+    const idx = map[header.toLowerCase()];
+    if (idx !== undefined) sh.getRange(rowIndex, idx + 1).setValue(value);
+  };
+  setCell("Email Status", result.status);
+  if (result.error) setCell("Email Error", result.error);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true, emailStatus: result.status }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function sendScoreEmailOnce_(email, r) {
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return { status: "skipped: no valid email", error: "" };
+  }
+  try {
+    if (MailApp.getRemainingDailyQuota() < 1) {
+      return { status: "skipped: daily quota used up", error: "" };
+    }
+    MailApp.sendEmail({
+      to: email,
+      subject: "درجتك في امتحان بايثون: " + r.score + "/" + r.totalQuestions,
+      body: scoreEmailBody_(r),
+      name: SENDER_NAME
+    });
+    return { status: "sent", error: "" };
+  } catch (err) {
+    const msg = String((err && err.message) || err || "");
+    return { status: "failed", error: msg.slice(0, 250) };
+  }
+}
+
+function scoreEmailBody_(r) {
+  const total = Number(r.totalQuestions) || 0;
+  const score = Number(r.score) || 0;
+  const pct = total ? Math.round((score / total) * 1000) / 10 : 0;
+  const when = function (iso) {
+    try {
+      return Utilities.formatDate(new Date(iso), TIME_ZONE, "dd/MM/yyyy HH:mm");
+    } catch (e) {
+      return "";
+    }
+  };
+  const lines = [
+    "أهلاً " + (r.name || "") + "،",
+    "",
+    "تم تصحيح امتحانك.",
+    "",
+    "الدرجة: " + score + " من " + total + " (" + pct + "%)"
+  ];
+  if (when(r.start)) lines.push("بدأت: " + when(r.start));
+  if (when(r.end)) lines.push("سلّمت: " + when(r.end));
+  lines.push("", "الرسالة دي اتبعتت تلقائيًا من نظام الامتحان.");
+  return lines.join("\n");
+}
+
+function doGet() {
+  const sh = getSheet_();
+  const map = columnMap_(sh);
+  const lastRow = sh.getLastRow();
+  const lastCol = Math.max(sh.getLastColumn(), 1);
+  const values = lastRow < 2 ? [] : sh.getRange(2, 1, lastRow - 1, lastCol).getValues();
+
+  const rows = values
+    .filter(function (v) { return v.some(function (c) { return c !== "" && c !== null; }); })
+    .map(function (v) {
+      const g = function (header) {
+        const idx = map[header.toLowerCase()];
+        return idx === undefined || idx >= v.length ? "" : v[idx];
+      };
+      return {
+        name: g("Name"),
+        sid: String(g("Student ID") || ""),
+        email: String(g("Email") || ""),
+        start: g("Start"),
+        end: g("End"),
+        score: g("Score"),
+        totalQuestions: g("Total Questions"),
+        leaves: g("Leaves"),
+        awaySeconds: g("Away Seconds"),
+        idleStretches: g("Idle Stretches"),
+        idleSeconds: g("Idle Seconds"),
+        emailStatus: String(g("Email Status") || "")
+      };
+    });
+
+  return ContentService
+    .createTextOutput(JSON.stringify(rows))
+    .setMimeType(ContentService.MimeType.JSON);
+}
