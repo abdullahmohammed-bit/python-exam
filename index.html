@@ -498,6 +498,9 @@ function showUnModal(un) {
   document.getElementById("unModal").classList.remove("hidden");
 }
 
+/* warn before reload/close while the exam is running (not on the done screen) */
+window.addEventListener("beforeunload", function (e) { if (S.startTs && !S.submitted) { e.preventDefault(); e.returnValue = ""; return ""; } });
+
 async function submitExam(auto, confirmed) {
   if (S.submitted) return;
   if (!auto && !confirmed) {
