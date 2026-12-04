@@ -19,7 +19,7 @@
   h1 { font-size: 1.35rem; margin-bottom: 6px; }
   .sub { color: #65676b; font-size: .9rem; margin-bottom: 18px; }
   label { display: block; font-size: .9rem; margin: 12px 0 4px; font-weight: 600; }
-  input[type=text] {
+  input[type=text], input[type=email], input[type=password] {
     width: 100%; padding: 10px 12px; border: 1px solid #ccd0d5; border-radius: 8px;
     font-size: 1rem; font-family: inherit;
   }
@@ -107,6 +107,8 @@
   <div class="sub" id="examSub"></div>
   <label id="lblName" for="nameInput"></label>
   <input type="text" id="nameInput" autocomplete="name">
+  <label id="lblEmail" for="emailInput"></label>
+  <input type="email" id="emailInput" autocomplete="email" inputmode="email" dir="ltr" style="text-align:left">
   <div class="sub" id="rulesNote" style="margin-top:16px"></div>
   <button id="startBtn" onclick="startExam()"></button>
 </div>
@@ -135,6 +137,16 @@
   </div>
 </div>
 
+<!-- TEACHER KEY SCREEN -->
+<div class="card hidden" id="keyCard">
+  <h1 id="keyTitle"></h1>
+  <div class="sub" id="keyNote"></div>
+  <label id="lblKey" for="keyInput"></label>
+  <input type="password" id="keyInput" dir="ltr" style="text-align:left" autocomplete="current-password">
+  <div class="sub" id="keyErr" style="color:#b32d1f;margin-top:10px"></div>
+  <button id="keyBtn" onclick="saveKey()"></button>
+</div>
+
 <!-- TEACHER SCREEN -->
 <div class="card hidden" id="teacherCard" style="max-width:1100px">
   <h1 id="teacherTitle"></h1>
@@ -153,35 +165,53 @@
 const STR = {
   ar: {
     name: "الاسم بالكامل",
+    email: "البريد الإلكتروني (هتوصلك الدرجة عليه)",
     start: "ابدأ الامتحان",
     rules: "تنبيه: أثناء الامتحان يتم تسجيل أي خروج من الصفحة (تبديل تبويب أو تصغير النافذة) وأي فترة توقف عن الكتابة أو تحريك الماوس. هذه المعلومات تظهر للمعلم في التقرير.",
     submit: "تسليم الإجابات", timeLeft: "الوقت المتبقي",
     leaves: "خروج من الصفحة", idle: "توقف عن النشاط",
     done: "تم تسليم إجاباتك", score: "نتيجتك",
-    doneNote: "تم إرسال إجاباتك للمعلم. يمكنك إغلاق الصفحة الآن.",
+    doneNote: "تم إرسال إجاباتك للمعلم. لو الإيميل اللي كتبته صح، درجتك هتوصلك عليه. تقدر تقفل الصفحة دلوقتي.",
     needName: "من فضلك اكتب اسمك أولًا",
+    needEmail: "من فضلك اكتب بريدك الإلكتروني الأول",
+    badEmail: "البريد الإلكتروني مش مظبوط. اكتبه بالشكل ده: name@example.com",
     q: "س", of: "من", questionsWord: "سؤال", minutes: "دقيقة",
     teacher: "نتائج الطلاب", refresh: "تحديث", demo: "بيانات تجريبية",
     noData: "لا توجد نتائج بعد.",
-    cols: ["الاسم","البداية","النهاية","الدرجة","مرات الخروج","مدة الغياب الكلية","فترات التوقف","مدة التوقف الكلية"],
+    cols: ["الاسم","الإيميل","البداية","النهاية","الدرجة","مرات الخروج","مدة الغياب الكلية","فترات التوقف","مدة التوقف الكلية"],
     seconds: "ث", unanswered: "لسه في أسئلة بدون إجابة. متأكد إنك عايز تسلم؟", rvCorrect: "إجابتك صح", rvWrong: "إجابتك غلط", rvNone: "ما اتحلش", rvYours: "إجابتك:", rvRight: "الإجابة الصح:", rvTitle: "مراجعة الإجابات", rvAuto: "انتهى الوقت وتم تسليم إجاباتك تلقائيًا.", unansweredTitle: "لسه فيه أسئلة ما اتحلتش", unansweredList: "الأسئلة اللي ما اتحلتش (رقمها):", submitAnyway: "سلّم زي ما هو", goBack: "ارجع كمّل حل",
-    answered: "أجبت"
+    answered: "أجبت",
+    keyTitle: "نتائج الطلاب",
+    keyNote: "النتائج محمية بمفتاح. اكتب نفس المفتاح اللي حطيته في Apps Script في سطر READ_KEY.",
+    keyLabel: "المفتاح",
+    keyBtn: "اعرض النتائج",
+    keyWrong: "المفتاح غلط. جرب تاني.",
+    keyMissing: "اكتب المفتاح الأول."
   },
   en: {
     name: "Full name",
+    email: "Email (your score is sent here)",
     start: "Start exam",
     rules: "Note: during the exam, every time you leave this page (tab switch or minimizing) and every idle stretch (no typing or mouse movement) is recorded. The teacher sees this in the report.",
     submit: "Submit answers", timeLeft: "Time left",
     leaves: "page leaves", idle: "idle stretches",
     done: "Answers submitted", score: "Your score",
-    doneNote: "Your answers were sent to the teacher. You can close this page now.",
+    doneNote: "Your answers were sent to the teacher. If the email you typed is correct, your score will arrive there. You can close this page now.",
     needName: "Please enter your name first",
+    needEmail: "Please enter your email first",
+    badEmail: "That email doesn't look right. Use the form name@example.com",
     q: "Q", of: "of", questionsWord: "questions", minutes: "minutes",
     teacher: "Student results", refresh: "Refresh", demo: "Demo data",
     noData: "No results yet.",
-    cols: ["Name","Start","End","Score","Leaves","Total away","Idle stretches","Total idle"],
+    cols: ["Name","Email","Start","End","Score","Leaves","Total away","Idle stretches","Total idle"],
     seconds: "s", unanswered: "Some questions are unanswered. Submit anyway?", rvCorrect: "Correct", rvWrong: "Wrong", rvNone: "Not answered", rvYours: "Your answer:", rvRight: "Correct answer:", rvTitle: "Answer review", rvAuto: "Time ran out and your answers were submitted automatically.", unansweredTitle: "You have not answered all the questions", unansweredList: "Unanswered question numbers:", submitAnyway: "Submit as is", goBack: "Go back and continue",
-    answered: "answered"
+    answered: "answered",
+    keyTitle: "Student results",
+    keyNote: "Results are protected by a key. Enter the same key you put in Apps Script on the READ_KEY line.",
+    keyLabel: "Key",
+    keyBtn: "Show results",
+    keyWrong: "Wrong key. Try again.",
+    keyMissing: "Enter the key first."
   }
 };
 let lang = "ar";
@@ -358,7 +388,7 @@ function stratifiedDraw(bank, target, sections) {
 
 /* ============================== state ============================== */
 const S = {
-  name: "", sid: "", startTs: null, endTs: null, drawn: [],
+  name: "", email: "", sid: "", startTs: null, endTs: null, drawn: [],
   answers: {}, leaves: [], idles: [],
   awaySince: null, idleSince: null, lastActivity: null,
   timerHandle: null, idleHandle: null, submitted: false
@@ -372,6 +402,11 @@ function renderStatic() {
     Math.min(EXAM_CONFIG.numQuestions, BANKALL.length) + " " + s.questionsWord + " · " +
     EXAM_CONFIG.durationMinutes + " " + s.minutes;
   document.getElementById("lblName").textContent = s.name;
+  document.getElementById("lblEmail").textContent = s.email;
+  document.getElementById("keyTitle").textContent = s.keyTitle;
+  document.getElementById("keyNote").textContent = s.keyNote;
+  document.getElementById("lblKey").textContent = s.keyLabel;
+  document.getElementById("keyBtn").textContent = s.keyBtn;
   document.getElementById("rulesNote").textContent = s.rules;
   document.getElementById("startBtn").textContent = s.start;
   document.getElementById("submitBtn").textContent = s.submit;
@@ -467,10 +502,16 @@ function renderQuestions() {
   });
 }
 
+function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+
 function startExam() {
   const name = document.getElementById("nameInput").value.trim();
   if (!name) { alert(t().needName); return; }
+  const email = document.getElementById("emailInput").value.trim().toLowerCase();
+  if (!email) { alert(t().needEmail); return; }
+  if (!validEmail(email)) { alert(t().badEmail); return; }
   S.name = name;
+  S.email = email;
   S.drawn = stratifiedDraw(BANKALL, EXAM_CONFIG.numQuestions, computeSections(BANKALL));
   S.startTs = nowSec();
   S.lastActivity = S.startTs;
@@ -516,7 +557,7 @@ async function submitExam(auto, confirmed) {
   S.drawn.forEach((q, i) => { if (S.answers[i] === q.correctIndex) score++; });
   const g = totals();
   const record = {
-    name: S.name, sid: "",
+    name: S.name, email: S.email, sid: "",
     start: new Date(S.startTs * 1000).toISOString(),
     end: new Date(S.endTs * 1000).toISOString(),
     score: score, totalQuestions: S.drawn.length,
@@ -578,13 +619,38 @@ function fmtTime(iso) {
          " " + d.toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { day: "2-digit", month: "2-digit" });
 }
 
+/* ============================== teacher key ============================== */
+const KEY_STORE = "examTeacherKey";
+function teacherKey() { return localStorage.getItem(KEY_STORE) || ""; }
+function showTeacher() {
+  const has = !!teacherKey();
+  document.getElementById("keyCard").classList.toggle("hidden", has);
+  document.getElementById("teacherCard").classList.toggle("hidden", !has);
+  if (has) loadTeacher();
+}
+function saveKey() {
+  const v = document.getElementById("keyInput").value.trim();
+  if (!v) { document.getElementById("keyErr").textContent = t().keyMissing; return; }
+  localStorage.setItem(KEY_STORE, v);
+  document.getElementById("keyErr").textContent = "";
+  showTeacher();
+}
+
 async function loadTeacher() {
   const s = t();
   let rows = [];
-  if (EXAM_CONFIG.endpointUrl) {
+  const key = teacherKey();
+  if (EXAM_CONFIG.endpointUrl && key) {
     try {
-      const res = await fetch(EXAM_CONFIG.endpointUrl);
-      rows = await res.json();
+      const res = await fetch(EXAM_CONFIG.endpointUrl + "?key=" + encodeURIComponent(key));
+      const data = await res.json();
+      if (!Array.isArray(data)) {
+        localStorage.removeItem(KEY_STORE);
+        document.getElementById("keyErr").textContent = s.keyWrong;
+        showTeacher();
+        return;
+      }
+      rows = data;
     } catch (e) { rows = []; }
   }
   const local = JSON.parse(localStorage.getItem("examResults") || "[]");
@@ -608,6 +674,7 @@ async function loadTeacher() {
   tbl.innerHTML = "<tr>" + s.cols.map(c => `<th>${c}</th>`).join("") + "</tr>" +
     rows.map(r =>
       `<tr><td><bdi>${esc(r.name)}</bdi></td>` +
+      `<td><bdi dir="ltr">${esc(r.email || "")}</bdi></td>` +
       `<td><bdi dir="ltr">${fmtTime(r.start)}</bdi></td><td><bdi dir="ltr">${fmtTime(r.end)}</bdi></td>` +
       `<td><b dir="ltr" style="unicode-bidi:isolate">${r.score}/${r.totalQuestions}</b></td>` +
       `<td>${r.leaves}</td><td>${fmtSecs(r.awaySeconds)}</td>` +
@@ -645,14 +712,14 @@ const PARAMS = new URLSearchParams(location.search);
 if (PARAMS.get("lang") === "en") toggleLang();
 if (PARAMS.has("teacher")) {
   document.getElementById("startCard").classList.add("hidden");
-  document.getElementById("teacherCard").classList.remove("hidden");
+  showTeacher();
   if (PARAMS.has("autotest")) seedDemo();
-  loadTeacher();
 }
 
 /* automated smoke-test driver: ?autotest=exam | ?autotest=done */
 if (PARAMS.get("autotest") === "exam" || PARAMS.get("autotest") === "done") {
   document.getElementById("nameInput").value = "طالب تجريبي";
+  document.getElementById("emailInput").value = "test@example.com";
   startExam();
   S.drawn.forEach((q, i) => { S.answers[i] = q.correctIndex; });
   renderQuestions(); renderStatus();
