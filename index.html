@@ -31,6 +31,7 @@
   button:hover { background: #166fe5; }
   button.ghost { background: #e4e6eb; color: #1c1e21; }
   .topbar {
+    position: sticky; top: 0; z-index: 5; background: #f0f2f5; padding: 6px 0;
     width: 100%; max-width: 720px; display: flex; justify-content: space-between;
     align-items: center; gap: 8px; flex-wrap: wrap;
   }
@@ -40,7 +41,7 @@
   }
   .pill.warn { background: #ffe8e6; color: #b32d1f; }
   .q { margin: 18px 0; padding: 16px; border: 1px solid #e4e6eb; border-radius: 10px; }
-  .q h3 { font-size: 1rem; margin-bottom: 4px; font-weight: 600; direction: ltr; text-align: left; }
+  .q h3 { font-size: 1rem; margin-bottom: 4px; font-weight: 600; direction: ltr; text-align: left; overflow-wrap: anywhere; }
   .q .qmeta { color: #9a9ea3; font-size: .72rem; direction: ltr; text-align: left; margin-bottom: 8px; }
   pre.code {
     direction: ltr; text-align: left; background: #282c34; color: #e6e6e6;
@@ -64,9 +65,13 @@
   }
   table { width: 100%; border-collapse: collapse; font-size: .82rem; margin-top: 12px; }
   th, td { border: 1px solid #ddd; padding: 7px 8px; text-align: center; white-space: nowrap; }
+  .opt span { overflow-wrap: anywhere; min-width: 0; }
+  .done h1, .done .sub, .sub, h1 { overflow-wrap: anywhere; }
+  @media (max-width: 480px) { .card { padding: 16px; } pre.code { font-size: .78rem; } }
   th { background: #f0f2f5; }
   .tablewrap { overflow-x: auto; }
   .hidden { display: none !important; }
+  #statusPills { display: flex; flex-wrap: wrap; gap: 6px; }
   .timer { font-variant-numeric: tabular-nums; }
   .langbtn { background: #e4e6eb; color: #1c1e21; padding: 6px 14px; margin: 0; font-size: .85rem; }
   .progress { color: #65676b; font-size: .8rem; margin-top: 10px; text-align: center; }
@@ -85,8 +90,6 @@
   <div class="sub" id="examSub"></div>
   <label id="lblName" for="nameInput"></label>
   <input type="text" id="nameInput" autocomplete="name">
-  <label id="lblId" for="idInput"></label>
-  <input type="text" id="idInput">
   <div class="sub" id="rulesNote" style="margin-top:16px"></div>
   <button id="startBtn" onclick="startExam()"></button>
 </div>
@@ -125,7 +128,7 @@
 /* ============================== i18n ============================== */
 const STR = {
   ar: {
-    name: "الاسم بالكامل", sid: "الرقم القومي / كود الطالب (اختياري)",
+    name: "الاسم بالكامل",
     start: "ابدأ الامتحان",
     rules: "تنبيه: أثناء الامتحان يتم تسجيل أي خروج من الصفحة (تبديل تبويب أو تصغير النافذة) وأي فترة توقف عن الكتابة أو تحريك الماوس. هذه المعلومات تظهر للمعلم في التقرير.",
     submit: "تسليم الإجابات", timeLeft: "الوقت المتبقي",
@@ -136,12 +139,12 @@ const STR = {
     q: "س", of: "من", questionsWord: "سؤال", minutes: "دقيقة",
     teacher: "نتائج الطلاب", refresh: "تحديث", demo: "بيانات تجريبية",
     noData: "لا توجد نتائج بعد.",
-    cols: ["الاسم","الكود","البداية","النهاية","الدرجة","مرات الخروج","مدة الغياب الكلية","فترات التوقف","مدة التوقف الكلية"],
-    seconds: "ثانية", unanswered: "لسه في أسئلة بدون إجابة. متأكد إنك عايز تسلم؟",
+    cols: ["الاسم","البداية","النهاية","الدرجة","مرات الخروج","مدة الغياب الكلية","فترات التوقف","مدة التوقف الكلية"],
+    seconds: "ث", unanswered: "لسه في أسئلة بدون إجابة. متأكد إنك عايز تسلم؟",
     answered: "أجبت"
   },
   en: {
-    name: "Full name", sid: "Student ID (optional)",
+    name: "Full name",
     start: "Start exam",
     rules: "Note: during the exam, every time you leave this page (tab switch or minimizing) and every idle stretch (no typing or mouse movement) is recorded. The teacher sees this in the report.",
     submit: "Submit answers", timeLeft: "Time left",
@@ -152,7 +155,7 @@ const STR = {
     q: "Q", of: "of", questionsWord: "questions", minutes: "minutes",
     teacher: "Student results", refresh: "Refresh", demo: "Demo data",
     noData: "No results yet.",
-    cols: ["Name","ID","Start","End","Score","Leaves","Total away","Idle stretches","Total idle"],
+    cols: ["Name","Start","End","Score","Leaves","Total away","Idle stretches","Total idle"],
     seconds: "s", unanswered: "Some questions are unanswered. Submit anyway?",
     answered: "answered"
   }
@@ -261,7 +264,6 @@ function renderStatic() {
     Math.min(EXAM_CONFIG.numQuestions, BANKALL.length) + " " + s.questionsWord + " · " +
     EXAM_CONFIG.durationMinutes + " " + s.minutes;
   document.getElementById("lblName").textContent = s.name;
-  document.getElementById("lblId").textContent = s.sid;
   document.getElementById("rulesNote").textContent = s.rules;
   document.getElementById("startBtn").textContent = s.start;
   document.getElementById("submitBtn").textContent = s.submit;
@@ -324,11 +326,11 @@ function renderStatus() {
   const left = Math.max(0, EXAM_CONFIG.durationMinutes * 60 - (nowSec() - S.startTs));
   const mm = String(Math.floor(left / 60)).padStart(2, "0"), ss = String(left % 60).padStart(2, "0");
   document.getElementById("statusPills").innerHTML =
-    `<span class="pill timer">${s.timeLeft}: ${mm}:${ss}</span>` +
-    `<span class="pill ${g.leaves ? "warn" : ""}">${g.leaves} ${s.leaves} (${g.away}${s.seconds})</span>` +
-    `<span class="pill ${g.idles ? "warn" : ""}">${g.idles} ${s.idle} (${g.idle}${s.seconds})</span>`;
+    `<span class="pill timer">${s.timeLeft}: <bdi dir="ltr">${mm}:${ss}</bdi></span>` +
+    `<span class="pill ${g.leaves ? "warn" : ""}"><bdi>${g.leaves}</bdi> ${s.leaves} (<bdi>${g.away} ${s.seconds}</bdi>)</span>` +
+    `<span class="pill ${g.idles ? "warn" : ""}"><bdi>${g.idles}</bdi> ${s.idle} (<bdi>${g.idle} ${s.seconds}</bdi>)</span>`;
   const ans = Object.keys(S.answers).length;
-  document.getElementById("progressNote").textContent = s.answered + " " + ans + " " + s.of + " " + S.drawn.length;
+  document.getElementById("progressNote").innerHTML = s.answered + " <bdi>" + ans + "</bdi> " + s.of + " <bdi>" + S.drawn.length + "</bdi>";
   if (left <= 0) submitExam(true);
 }
 
@@ -360,7 +362,6 @@ function startExam() {
   const name = document.getElementById("nameInput").value.trim();
   if (!name) { alert(t().needName); return; }
   S.name = name;
-  S.sid = document.getElementById("idInput").value.trim();
   S.drawn = stratifiedDraw(BANKALL, EXAM_CONFIG.numQuestions, computeSections(BANKALL));
   S.startTs = nowSec();
   S.lastActivity = S.startTs;
@@ -385,7 +386,7 @@ async function submitExam(auto) {
   S.drawn.forEach((q, i) => { if (S.answers[i] === q.correctIndex) score++; });
   const g = totals();
   const record = {
-    name: S.name, sid: S.sid,
+    name: S.name, sid: "",
     start: new Date(S.startTs * 1000).toISOString(),
     end: new Date(S.endTs * 1000).toISOString(),
     score: score, totalQuestions: S.drawn.length,
@@ -399,7 +400,7 @@ async function submitExam(auto) {
   document.getElementById("examCard").classList.add("hidden");
   document.getElementById("doneCard").classList.remove("hidden");
   document.getElementById("statusPills").innerHTML = "";
-  document.getElementById("doneScore").textContent =
+  document.getElementById("doneScore").dir = "auto"; document.getElementById("doneScore").textContent =
     EXAM_CONFIG.showScore === false ? "" :
     t().score + ": " + score + " " + t().of + " " + S.drawn.length;
 }
@@ -423,8 +424,9 @@ async function sendRecord(r) {
 
 /* ============================== teacher view ============================== */
 function fmtSecs(s) {
-  if (s >= 60) return Math.floor(s / 60) + "m " + (s % 60) + "s";
-  return s + "s";
+  const m = lang === "ar" ? "د" : "m", x = lang === "ar" ? "ث" : "s";
+  const v = s >= 60 ? Math.floor(s / 60) + m + " " + (s % 60) + x : s + x;
+  return `<bdi dir="ltr">${v}</bdi>`;
 }
 function fmtTime(iso) {
   const d = new Date(iso);
@@ -461,9 +463,9 @@ async function loadTeacher() {
   document.getElementById("teacherSub").textContent = rows.length + " " + (lang === "ar" ? "طالب" : "students");
   tbl.innerHTML = "<tr>" + s.cols.map(c => `<th>${c}</th>`).join("") + "</tr>" +
     rows.map(r =>
-      `<tr><td>${esc(r.name)}</td><td>${esc(r.sid || "-")}</td>` +
-      `<td>${fmtTime(r.start)}</td><td>${fmtTime(r.end)}</td>` +
-      `<td><b>${r.score}/${r.totalQuestions}</b></td>` +
+      `<tr><td><bdi>${esc(r.name)}</bdi></td>` +
+      `<td><bdi dir="ltr">${fmtTime(r.start)}</bdi></td><td><bdi dir="ltr">${fmtTime(r.end)}</bdi></td>` +
+      `<td><b dir="ltr" style="unicode-bidi:isolate">${r.score}/${r.totalQuestions}</b></td>` +
       `<td>${r.leaves}</td><td>${fmtSecs(r.awaySeconds)}</td>` +
       `<td>${r.idleStretches}</td><td>${fmtSecs(r.idleSeconds)}</td></tr>`).join("");
 }
@@ -507,7 +509,6 @@ if (PARAMS.has("teacher")) {
 /* automated smoke-test driver: ?autotest=exam | ?autotest=done */
 if (PARAMS.get("autotest") === "exam" || PARAMS.get("autotest") === "done") {
   document.getElementById("nameInput").value = "طالب تجريبي";
-  document.getElementById("idInput").value = "ST-99";
   startExam();
   S.drawn.forEach((q, i) => { S.answers[i] = q.correctIndex; });
   renderQuestions(); renderStatus();
