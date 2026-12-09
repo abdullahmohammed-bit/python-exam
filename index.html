@@ -65,11 +65,22 @@
   }
   table { width: 100%; border-collapse: collapse; font-size: .82rem; margin-top: 12px; }
   th, td { border: 1px solid #ddd; padding: 7px 8px; text-align: center; white-space: nowrap; }
-  .opt span { overflow-wrap: anywhere; min-width: 0; }
+  .opt span { overflow-wrap: anywhere; min-width: 0; white-space: pre-wrap; }
   .done h1, .done .sub, .sub, h1 { overflow-wrap: anywhere; }
   @media (max-width: 480px) { .card { padding: 16px; } pre.code { font-size: .78rem; } }
   th { background: #f0f2f5; }
   .tablewrap { overflow-x: auto; }
+  /* results table on a phone: one card per student instead of a wide grid */
+  @media (max-width: 720px) {
+    .tablewrap { overflow-x: visible; }
+    #resultsTable, #resultsTable tbody, #resultsTable tr, #resultsTable td { display: block; width: 100%; }
+    #resultsTable tr.hdr { display: none; }
+    #resultsTable tr { border: 1px solid #ddd; border-radius: 10px; margin-bottom: 12px; background: #fff; padding: 2px 0; }
+    #resultsTable td { border: none; border-bottom: 1px solid #f0f2f5; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; text-align: right; white-space: normal; padding: 7px 10px; }
+    #resultsTable tr td:last-child { border-bottom: none; }
+    #resultsTable td::before { content: attr(data-label); font-weight: 700; color: #65676b; flex: 0 0 auto; }
+    #resultsTable td > bdi, #resultsTable td > b { min-width: 0; overflow-wrap: anywhere; text-align: left; }
+  }
   .hidden { display: none !important; }
   .rv { text-align: start; margin-top: 22px; }
   .rv .it { border: 1px solid #e4e6eb; border-radius: 10px; padding: 12px; margin: 10px 0; direction: ltr; text-align: left; overflow-wrap: anywhere; }
@@ -133,6 +144,8 @@
     <h1 id="doneTitle"></h1>
     <div class="sub" id="doneScore" style="font-size:1.1rem;margin-top:10px"></div>
     <div class="sub" id="doneNote"></div>
+    <div class="sub" id="sendState" style="margin-top:10px;font-weight:600"></div>
+    <button id="retryBtn" class="hidden" onclick="retrySend()"></button>
     <div class="rv" id="review"></div>
   </div>
 </div>
@@ -171,7 +184,14 @@ const STR = {
     submit: "تسليم الإجابات", timeLeft: "الوقت المتبقي",
     leaves: "خروج من الصفحة", idle: "توقف عن النشاط",
     done: "تم تسليم إجاباتك", score: "نتيجتك",
-    doneNote: "تم إرسال إجاباتك للمعلم. لو الإيميل اللي كتبته صح، درجتك هتوصلك عليه. تقدر تقفل الصفحة دلوقتي.",
+    doneNote: "إجاباتك اتحفظت على الجهاز ده. لو الإيميل اللي كتبته صح، درجتك هتوصلك عليه.",
+    sendPending: "جاري إرسال إجاباتك...",
+    sendOk: "تم إرسال إجاباتك للمعلم.",
+    sendUnconfirmed: "الإرسال خرج من جهازك بس المتصفح مش قادر يتأكد إنه وصل للمعلم.",
+    sendFailed: "الإرسال فشل. إجاباتك محفوظة على الجهاز ده بس، ولسه ما وصلتش للمعلم.",
+    sendTimeout: "الإرسال خد وقت طويل واتوقف.",
+    sendNoConfig: "الإرسال مش متظبط في الموقع، إجاباتك محفوظة على الجهاز ده بس.",
+    retry: "حاول ترسل تاني",
     needName: "من فضلك اكتب اسمك أولًا",
     needEmail: "من فضلك اكتب بريدك الإلكتروني الأول",
     badEmail: "البريد الإلكتروني مش مظبوط. اكتبه بالشكل ده: name@example.com",
@@ -196,7 +216,14 @@ const STR = {
     submit: "Submit answers", timeLeft: "Time left",
     leaves: "page leaves", idle: "idle stretches",
     done: "Answers submitted", score: "Your score",
-    doneNote: "Your answers were sent to the teacher. If the email you typed is correct, your score will arrive there. You can close this page now.",
+    doneNote: "Your answers are saved on this device. If the email you typed is correct, your score will arrive there.",
+    sendPending: "Sending your answers...",
+    sendOk: "Your answers were sent to the teacher.",
+    sendUnconfirmed: "The answers left this device, but the browser cannot confirm they reached the teacher.",
+    sendFailed: "Sending failed. Your answers are saved on this device only and have not reached the teacher.",
+    sendTimeout: "Sending took too long and was stopped.",
+    sendNoConfig: "Sending is not set up on this site, so your answers are saved on this device only.",
+    retry: "Try sending again",
     needName: "Please enter your name first",
     needEmail: "Please enter your email first",
     badEmail: "That email doesn't look right. Use the form name@example.com",
@@ -391,9 +418,9 @@ const S = {
   name: "", email: "", sid: "", startTs: null, endTs: null, drawn: [],
   answers: {}, leaves: [], idles: [],
   awaySince: null, idleSince: null, lastActivity: null,
-  timerHandle: null, idleHandle: null, submitted: false
+  timerHandle: null, idleHandle: null, submitted: false,
+  record: null, sendState: ""
 };
-const DEBUG = new URLSearchParams(location.search).has("debug");
 
 function renderStatic() {
   const s = t();
@@ -497,9 +524,25 @@ function renderQuestions() {
        </label>`).join("");
     div.innerHTML = html;
     div.querySelectorAll("input").forEach(inp =>
-      inp.addEventListener("change", () => { S.answers[i] = +inp.value; renderQuestions(); renderStatus(); bumpActivity(); }));
+      inp.addEventListener("change", () => selectOption(div, i, +inp.value)));
     wrap.appendChild(div);
   });
+}
+
+/* Choosing an answer only repaints that one question. Rebuilding the whole
+   list (as the old code did) threw the student back up the page mid-exam. */
+function selectOption(div, i, value) {
+  S.answers[i] = value;
+  div.querySelectorAll(".opt").forEach(lbl => {
+    const inp = lbl.querySelector("input");
+    lbl.classList.toggle("sel", !!inp && inp.checked);
+  });
+  if (S.showUn) {
+    div.classList.remove("unans");
+    const mark = div.querySelector(".unmark");
+    if (mark) mark.remove();
+  }
+  renderStatus(); bumpActivity();
 }
 
 function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
@@ -556,8 +599,9 @@ async function submitExam(auto, confirmed) {
   let score = 0;
   S.drawn.forEach((q, i) => { if (S.answers[i] === q.correctIndex) score++; });
   const g = totals();
+  const sid = "sub-" + S.startTs.toString(36) + "-" + Math.random().toString(36).slice(2, 7);
   const record = {
-    name: S.name, email: S.email, sid: "",
+    name: S.name, email: S.email, sid: sid,
     start: new Date(S.startTs * 1000).toISOString(),
     end: new Date(S.endTs * 1000).toISOString(),
     score: score, totalQuestions: S.drawn.length,
@@ -566,8 +610,8 @@ async function submitExam(auto, confirmed) {
     idleStretches: g.idles, idleSeconds: g.idle,
     leaveEvents: S.leaves, idleEvents: S.idles
   };
+  S.record = record;
   saveRecord(record);
-  await sendRecord(record);
   document.getElementById("examCard").classList.add("hidden");
   document.getElementById("doneCard").classList.remove("hidden");
   document.getElementById("statusPills").innerHTML = "";
@@ -575,6 +619,35 @@ async function submitExam(auto, confirmed) {
     EXAM_CONFIG.showScore === false ? "" :
     t().score + ": " + score + " " + t().of + " " + S.drawn.length;
   renderReview(auto);
+  // the score and the review are already on screen: the network never blocks them
+  setSendState("pending");
+  setSendState((await sendRecord(record)).state);
+}
+
+function setSendState(state) {
+  S.sendState = state;
+  const s = t();
+  const el = document.getElementById("sendState"), btn = document.getElementById("retryBtn");
+  if (!el || !btn) return;
+  const map = {
+    pending: { text: s.sendPending, retry: false, color: "#65676b" },
+    sent: { text: s.sendOk, retry: false, color: "#2a7d18" },
+    unconfirmed: { text: s.sendUnconfirmed, retry: true, color: "#9a6b00" },
+    failed: { text: s.sendFailed, retry: true, color: "#b32d1f" },
+    timeout: { text: s.sendTimeout + " " + s.sendFailed, retry: true, color: "#b32d1f" },
+    noconfig: { text: s.sendNoConfig, retry: false, color: "#9a6b00" }
+  };
+  const m = map[state] || map.pending;
+  el.textContent = m.text;
+  el.style.color = m.color;
+  btn.textContent = s.retry;
+  btn.classList.toggle("hidden", !m.retry);
+}
+
+async function retrySend() {
+  if (!S.record || S.sendState === "pending") return;
+  setSendState("pending");
+  setSendState((await sendRecord(S.record)).state);
 }
 
 function renderReview(auto) {
@@ -596,15 +669,39 @@ function saveRecord(r) {
   all.push(r);
   localStorage.setItem("examResults", JSON.stringify(all));
 }
+const SEND_TIMEOUT_MS = 15000;
+
+/* One POST, cut off after SEND_TIMEOUT_MS so a hung request cannot leave the
+   student staring at a spinner. Resolves with what is actually known:
+   ok = the request went out, confirmed = the server answered. */
+function postRecord(body, timeoutMs) {
+  return new Promise(resolve => {
+    let done = false;
+    const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    const finish = res => { if (done) return; done = true; clearTimeout(timer); resolve(res); };
+    const timer = setTimeout(() => {
+      if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+      finish({ ok: false, reason: "timeout" });
+    }, timeoutMs);
+    fetch(EXAM_CONFIG.endpointUrl, {
+      method: "POST",
+      mode: "cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: body,
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(res => finish({ ok: true, confirmed: res.ok, status: res.status }))
+      .catch(err => finish({ ok: false, reason: (err && err.name) || "error" }));
+  });
+}
+
+/* A failed attempt is never repeated automatically: if the request did reach
+   the sheet, a silent second copy would add a duplicate row. The student gets a
+   retry button instead, and the done screen only claims what really happened. */
 async function sendRecord(r) {
-  if (!EXAM_CONFIG.endpointUrl) return;
-  try {
-    await fetch(EXAM_CONFIG.endpointUrl, {
-      method: "POST", mode: "no-cors",
-      headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify(r)
-    });
-  } catch (e) { /* result stays in localStorage */ }
+  if (!EXAM_CONFIG.endpointUrl) return { state: "noconfig" };
+  const res = await postRecord(JSON.stringify(r), SEND_TIMEOUT_MS);
+  if (res.ok) return { state: res.confirmed ? "sent" : "failed" };
+  return { state: res.reason === "timeout" ? "timeout" : "unconfirmed" };
 }
 
 /* ============================== teacher view ============================== */
@@ -666,19 +763,22 @@ async function loadTeacher() {
   });
   const tbl = document.getElementById("resultsTable");
   if (!rows.length) {
-    tbl.innerHTML = `<tr><td>${s.noData}</td></tr>`;
+    tbl.innerHTML = `<tr class="empty"><td>${s.noData}</td></tr>`;
     document.getElementById("teacherSub").textContent = "";
     return;
   }
   document.getElementById("teacherSub").textContent = rows.length + " " + (lang === "ar" ? "طالب" : "students");
-  tbl.innerHTML = "<tr>" + s.cols.map(c => `<th>${c}</th>`).join("") + "</tr>" +
+  // data-label is what the phone layout prints next to each value
+  const cell = (i, inner) => `<td data-label="${esc(s.cols[i])}">${inner}</td>`;
+  tbl.innerHTML = '<tr class="hdr">' + s.cols.map(c => `<th>${esc(c)}</th>`).join("") + "</tr>" +
     rows.map(r =>
-      `<tr><td><bdi>${esc(r.name)}</bdi></td>` +
-      `<td><bdi dir="ltr">${esc(r.email || "")}</bdi></td>` +
-      `<td><bdi dir="ltr">${fmtTime(r.start)}</bdi></td><td><bdi dir="ltr">${fmtTime(r.end)}</bdi></td>` +
-      `<td><b dir="ltr" style="unicode-bidi:isolate">${r.score}/${r.totalQuestions}</b></td>` +
-      `<td>${r.leaves}</td><td>${fmtSecs(r.awaySeconds)}</td>` +
-      `<td>${r.idleStretches}</td><td>${fmtSecs(r.idleSeconds)}</td></tr>`).join("");
+      "<tr>" + cell(0, `<bdi>${esc(r.name)}</bdi>`) +
+      cell(1, `<bdi dir="ltr">${esc(r.email || "")}</bdi>`) +
+      cell(2, `<bdi dir="ltr">${fmtTime(r.start)}</bdi>`) +
+      cell(3, `<bdi dir="ltr">${fmtTime(r.end)}</bdi>`) +
+      cell(4, `<b dir="ltr" style="unicode-bidi:isolate">${r.score}/${r.totalQuestions}</b>`) +
+      cell(5, r.leaves) + cell(6, fmtSecs(r.awaySeconds)) +
+      cell(7, r.idleStretches) + cell(8, fmtSecs(r.idleSeconds)) + "</tr>").join("");
 }
 function esc(s) { const d = document.createElement("div"); d.textContent = String(s); return d.innerHTML; }
 
@@ -699,13 +799,6 @@ function seedDemo() {
   loadTeacher();
 }
 
-/* ============================== debug hooks (only with ?debug=1) ============================== */
-if (DEBUG) {
-  window.__exam = S;
-  window.__debugLeave = (secs) => { const n = nowSec(); S.leaves.push({ out: n - secs, in: n, secs }); renderStatus(); };
-  window.__debugIdle = (secs) => { const n = nowSec(); S.idles.push({ from: n - secs, to: n, secs }); renderStatus(); };
-}
-
 /* ============================== boot ============================== */
 renderStatic();
 const PARAMS = new URLSearchParams(location.search);
@@ -713,67 +806,8 @@ if (PARAMS.get("lang") === "en") toggleLang();
 if (PARAMS.has("teacher")) {
   document.getElementById("startCard").classList.add("hidden");
   showTeacher();
-  if (PARAMS.has("autotest")) seedDemo();
 }
 
-/* automated smoke-test driver: ?autotest=exam | ?autotest=done */
-if (PARAMS.get("autotest") === "exam" || PARAMS.get("autotest") === "done") {
-  document.getElementById("nameInput").value = "طالب تجريبي";
-  document.getElementById("emailInput").value = "test@example.com";
-  startExam();
-  S.drawn.forEach((q, i) => { S.answers[i] = q.correctIndex; });
-  renderQuestions(); renderStatus();
-  const n = nowSec();
-  S.leaves.push({ out: n - 95, in: n - 40, secs: 55 }, { out: n - 35, in: n, secs: 35 });
-  S.idles.push({ from: n - 180, to: n - 110, secs: 70 });
-  renderStatus();
-  if (PARAMS.get("autotest") === "done") submitExam(true);
-}
-
-/* automated draw-quality check: ?autotest=drawcheck[&n=1000] - prints to console and title */
-if (PARAMS.get("autotest") === "drawcheck") {
-  const secs = computeSections(BANKALL);
-  const N = Math.max(1, Math.min(5000, parseInt(PARAMS.get("n") || "200", 10) || 200));
-  const per = Math.min(EXAM_CONFIG.numQuestions, BANKALL.length);
-  const want = difficultyQuota(EXAM_CONFIG.difficultyMix, per);
-  const stat = a => ({ min: Math.min(...a), max: Math.max(...a), avg: +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(2) });
-  const byDiff = {}, bySection = {}, sizes = [], uniques = [], overlaps = [];
-  const seenIds = new Set();
-  let exactMix = 0, coveredAll = 0, correctOk = 0, correctBad = 0, prev = null;
-  for (let r = 0; r < N; r++) {
-    const d = stratifiedDraw(BANKALL, EXAM_CONFIG.numQuestions, secs);
-    const ids = d.map(q => q.id);
-    sizes.push(d.length);
-    uniques.push(new Set(ids).size);
-    ids.forEach(id => seenIds.add(id));
-    if (prev) overlaps.push(ids.filter(id => prev.includes(id)).length);
-    prev = ids;
-    DIFFICULTIES.forEach(k => (byDiff[k] = byDiff[k] || []).push(d.filter(q => q.difficulty === k).length));
-    secs.forEach((_, i) => (bySection[i] = bySection[i] || []).push(d.filter(q => q.section === i).length));
-    if (want && DIFFICULTIES.every(k => !want[k] || d.filter(q => q.difficulty === k).length === want[k])) exactMix++;
-    if (secs.every((_, i) => d.some(q => q.section === i))) coveredAll++;
-    d.forEach(q => {
-      const src = BANKALL.find(b => b.id === q.id);
-      if (q.type !== "multiple_choice" || !src) return;
-      if (q.options[q.correctIndex] === src.options[src.correct_index]) correctOk++; else correctBad++;
-    });
-  }
-  const report = {
-    draws: N, bankSize: BANKALL.length, perStudent: per,
-    mix: EXAM_CONFIG.difficultyMix, quota: want,
-    difficultyPerDraw: Object.fromEntries(DIFFICULTIES.map(k => [k, stat(byDiff[k] || [0])])),
-    sections: secs.map((s, i) => ({ n: i + 1, videos: s.from + "-" + s.to, ...stat(bySection[i] || [0]) })),
-    questionsPerDraw: stat(sizes),
-    uniquePerDraw: stat(uniques),
-    allDrawsExactMix: exactMix === N,
-    allDrawsCoverEverySection: coveredAll === N,
-    avgSharedBetweenTwoDraws: +(overlaps.reduce((x, y) => x + y, 0) / Math.max(1, overlaps.length)).toFixed(2),
-    distinctQuestionsSeen: seenIds.size,
-    optionShuffleKeepsAnswer: { ok: correctOk, wrong: correctBad }
-  };
-  document.title = "DRAWCHECK " + JSON.stringify(report);
-  console.log(report);
-}
 </script>
 </body>
 </html>
