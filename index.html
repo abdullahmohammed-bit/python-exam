@@ -191,6 +191,13 @@ const STR = {
     sendFailed: "الإرسال فشل. إجاباتك محفوظة على الجهاز ده بس، ولسه ما وصلتش للمعلم.",
     sendTimeout: "الإرسال خد وقت طويل واتوقف.",
     sendNoConfig: "الإرسال مش متظبط في الموقع، إجاباتك محفوظة على الجهاز ده بس.",
+    sendRejected: "السيرفر رفض التسليم ده:",
+    errBadToken: "التسليم مش جاي من صفحة الامتحان.",
+    errBadAnswers: "الإجابات ما وصلتش صح.",
+    errBadCount: "عدد الأسئلة مش مطابق.",
+    errBadName: "الاسم ناقص.",
+    errOther: "جرب ترسل تاني، ولو فضل كده قول للمعلم.",
+    scoreAtTeacher: "الدرجة المسجلة عند المعلم:",
     retry: "حاول ترسل تاني",
     needName: "من فضلك اكتب اسمك أولًا",
     needEmail: "من فضلك اكتب بريدك الإلكتروني الأول",
@@ -223,6 +230,13 @@ const STR = {
     sendFailed: "Sending failed. Your answers are saved on this device only and have not reached the teacher.",
     sendTimeout: "Sending took too long and was stopped.",
     sendNoConfig: "Sending is not set up on this site, so your answers are saved on this device only.",
+    sendRejected: "The server rejected this submission:",
+    errBadToken: "It did not come from the exam page.",
+    errBadAnswers: "The answers did not arrive correctly.",
+    errBadCount: "The question count did not match.",
+    errBadName: "The name is missing.",
+    errOther: "Try sending again, and tell the teacher if it keeps failing.",
+    scoreAtTeacher: "Score recorded with the teacher:",
     retry: "Try sending again",
     needName: "Please enter your name first",
     needEmail: "Please enter your email first",
@@ -400,14 +414,17 @@ function stratifiedDraw(bank, target, sections) {
 
   return shuffle(drawn).map(({ q, section }) => {
     let options = q.options.slice(), correctIndex = q.correct_index;
+    // order[j] is the original index of the option shown at position j; the
+    // server needs it to grade the answers itself (see Code.gs.txt)
+    let order = options.map((_, i) => i);
     if (q.type === "multiple_choice") {
-      const order = shuffle(options.map((_, i) => i));
+      order = shuffle(order);
       options = order.map(i => q.options[i]);
       correctIndex = order.indexOf(q.correct_index);
     }
     return {
       id: q.id, text: q.question, code: q.code || null, type: q.type,
-      options, correctIndex, video: q.video_number, title: q.video_title,
+      options, order, correctIndex, video: q.video_number, title: q.video_title,
       difficulty: q.difficulty, section
     };
   });
@@ -600,12 +617,18 @@ async function submitExam(auto, confirmed) {
   S.drawn.forEach((q, i) => { if (S.answers[i] === q.correctIndex) score++; });
   const g = totals();
   const sid = "sub-" + S.startTs.toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+  // the server grades these answers itself; the score below is only what this
+  // page computed, and it is sent as a claim the teacher can compare
+  const items = S.drawn.map((q, i) => ({
+    id: q.id, order: q.order, choice: S.answers[i] === undefined ? null : S.answers[i]
+  }));
   const record = {
-    name: S.name, email: S.email, sid: sid,
+    v: 2, token: EXAM_CONFIG.submitToken, sid: sid,
+    name: S.name, email: S.email,
     start: new Date(S.startTs * 1000).toISOString(),
     end: new Date(S.endTs * 1000).toISOString(),
     score: score, totalQuestions: S.drawn.length,
-    drawnIds: S.drawn.map(q => q.id),
+    drawnIds: S.drawn.map(q => q.id), items: items,
     leaves: g.leaves, awaySeconds: g.away,
     idleStretches: g.idles, idleSeconds: g.idle,
     leaveEvents: S.leaves, idleEvents: S.idles
@@ -621,24 +644,38 @@ async function submitExam(auto, confirmed) {
   renderReview(auto);
   // the score and the review are already on screen: the network never blocks them
   setSendState("pending");
-  setSendState((await sendRecord(record)).state);
+  const out = await sendRecord(record);
+  setSendState(out.state, out.detail);
 }
 
-function setSendState(state) {
+/* the server answers with an error code when it refuses a submission */
+function sendErrorText(code) {
+  const s = t();
+  const map = {
+    bad_token: s.errBadToken, token_not_set: s.errBadToken,
+    bad_answers: s.errBadAnswers, bad_count: s.errBadCount,
+    bad_name: s.errBadName
+  };
+  return map[code] || s.errOther;
+}
+
+function setSendState(state, detail) {
   S.sendState = state;
+  S.sendDetail = detail || "";
   const s = t();
   const el = document.getElementById("sendState"), btn = document.getElementById("retryBtn");
   if (!el || !btn) return;
   const map = {
     pending: { text: s.sendPending, retry: false, color: "#65676b" },
     sent: { text: s.sendOk, retry: false, color: "#2a7d18" },
+    rejected: { text: s.sendRejected, retry: true, color: "#b32d1f" },
     unconfirmed: { text: s.sendUnconfirmed, retry: true, color: "#9a6b00" },
     failed: { text: s.sendFailed, retry: true, color: "#b32d1f" },
     timeout: { text: s.sendTimeout + " " + s.sendFailed, retry: true, color: "#b32d1f" },
     noconfig: { text: s.sendNoConfig, retry: false, color: "#9a6b00" }
   };
   const m = map[state] || map.pending;
-  el.textContent = m.text;
+  el.textContent = m.text + (S.sendDetail ? " " + S.sendDetail : "");
   el.style.color = m.color;
   btn.textContent = s.retry;
   btn.classList.toggle("hidden", !m.retry);
@@ -689,7 +726,13 @@ function postRecord(body, timeoutMs) {
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: body,
       signal: ctrl ? ctrl.signal : undefined
-    }).then(res => finish({ ok: true, confirmed: res.ok, status: res.status }))
+    }).then(res => res.text().then(txt => {
+      // a 200 with an error body is not a success, and a body we cannot read
+      // is not a success either
+      let data = null;
+      try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
+      finish({ ok: true, confirmed: res.ok, status: res.status, data: data });
+    }).catch(() => finish({ ok: true, confirmed: res.ok, status: res.status, data: null })))
       .catch(err => finish({ ok: false, reason: (err && err.name) || "error" }));
   });
 }
@@ -700,8 +743,20 @@ function postRecord(body, timeoutMs) {
 async function sendRecord(r) {
   if (!EXAM_CONFIG.endpointUrl) return { state: "noconfig" };
   const res = await postRecord(JSON.stringify(r), SEND_TIMEOUT_MS);
-  if (res.ok) return { state: res.confirmed ? "sent" : "failed" };
-  return { state: res.reason === "timeout" ? "timeout" : "unconfirmed" };
+  if (!res.ok) return { state: res.reason === "timeout" ? "timeout" : "unconfirmed" };
+  if (!res.confirmed) return { state: "failed" };
+  const data = res.data;
+  if (data && data.ok === true) {
+    if (typeof data.score === "number") { r.serverScore = data.score; r.serverTotal = data.totalQuestions; }
+    // the server grades the answers itself; if its score differs from the one
+    // on screen, say so instead of showing two different numbers silently
+    const detail = (typeof data.score === "number" && data.score !== r.score)
+      ? t().scoreAtTeacher + " " + data.score + " " + t().of + " " + data.totalQuestions
+      : "";
+    return { state: "sent", detail: detail };
+  }
+  if (data && data.ok === false) return { state: "rejected", detail: sendErrorText(data.error) };
+  return { state: "unconfirmed" };
 }
 
 /* ============================== teacher view ============================== */
