@@ -5,7 +5,7 @@ const PLAYLIST_BANK = [
   "id": "q0001",
   "video_number": 1,
   "video_title": "#001 - Introduction And What's Python",
-  "question": "According to the lesson notes, Python is always the best choice for building Android games, better than Java.",
+  "question": "The notes say Python is always the best choice for Android games. They say it is better than Java.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -21,7 +21,7 @@ const PLAYLIST_BANK = [
   "id": "q0002",
   "video_number": 1,
   "video_title": "#001 - Introduction And What's Python",
-  "question": "According to the lesson notes, a company that uses Python usually relies on Python alone for everything.",
+  "question": "The notes say a company that uses Python usually relies on Python alone for everything.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -37,7 +37,7 @@ const PLAYLIST_BANK = [
   "id": "q0003",
   "video_number": 1,
   "video_title": "#001 - Introduction And What's Python",
-  "question": "The lesson notes say Python can be combined with other languages. Which language is given as an example?",
+  "question": "The notes say Python can be used with other languages. Which language do they name as an example?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -55,7 +55,7 @@ const PLAYLIST_BANK = [
   "id": "q0004",
   "video_number": 2,
   "video_title": "#002 - What I Need To Learn ?",
-  "question": "The course uses Visual Studio Code as the code editor, and PyCharm is mentioned as another good option.",
+  "question": "The course uses Visual Studio Code. It also says PyCharm is a good option.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -71,7 +71,7 @@ const PLAYLIST_BANK = [
   "id": "q0005",
   "video_number": 2,
   "video_title": "#002 - What I Need To Learn ?",
-  "question": "Knowing only Python is enough to build web apps with Flask or Django, with no need for HTML, CSS or JavaScript.",
+  "question": "You do not need HTML, CSS or JavaScript to build web apps with Flask or Django if you know only Python.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -87,7 +87,7 @@ const PLAYLIST_BANK = [
   "id": "q0006",
   "video_number": 2,
   "video_title": "#002 - What I Need To Learn ?",
-  "question": "Which web frameworks does the lesson name as examples that need web languages too?",
+  "question": "Which web frameworks does the lesson name as examples that also need web languages?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -247,7 +247,7 @@ const PLAYLIST_BANK = [
   "id": "q0015",
   "video_number": 4,
   "video_title": "#004 - Comments And How To Use It",
-  "question": "According to the lesson notes, text inside triple double quotes (\"\"\" \"\"\") is officially a comment.",
+  "question": "The notes say text inside triple double quotes (\"\"\" \"\"\") counts as a comment.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -281,7 +281,7 @@ const PLAYLIST_BANK = [
   "id": "q0017",
   "video_number": 5,
   "video_title": "#005 - Dealing With Data in Python",
-  "question": "According to the lesson notes, a phone number is usually stored in a database as VarChar because it can contain symbols like ( ) and +.",
+  "question": "The notes say a phone number is usually stored in a database as VarChar. That is because it can hold symbols like ( ) and +.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -315,7 +315,7 @@ const PLAYLIST_BANK = [
   "id": "q0019",
   "video_number": 5,
   "video_title": "#005 - Dealing With Data in Python",
-  "question": "This lesson is about handling data in computer science in general, not only in Python.",
+  "question": "This lesson is about handling data in computer science in general. It is not only about Python.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -3696,7 +3696,7 @@ const PLAYLIST_BANK = [
   "id": "q0208",
   "video_number": 30,
   "video_title": "#030 - Dictionary",
-  "question": "In a dictionary, you access values by their key, not by a numeric position.",
+  "question": "In a dictionary, you look up values by their key. You do not use a numeric position.",
   "code": "d = {\"a\": 1, \"b\": 2}\n",
   "type": "true_false",
   "options": [
@@ -9484,7 +9484,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Any .py file on the import path is a module and can be imported by its file name without .py.",
+  "explanation": "A .py file on the import path is a module. You can import it by its file name, without .py.",
   "source": "old"
  },
  {
@@ -9572,7 +9572,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Installing makes the package available; import loads it into your script.",
+  "explanation": "Installing a package makes it available. import loads it into your script.",
   "source": "old"
  },
  {
@@ -10539,7 +10539,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "easy",
-  "explanation": "Pillow is the maintained fork of PIL for opening and editing images (pillow.readthedocs.io).",
+  "explanation": "Pillow is the maintained fork of PIL. It opens and edits images (pillow.readthedocs.io).",
   "source": "old"
  },
  {
@@ -10593,7 +10593,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Image.resize takes a (width, height) tuple and returns a new image.",
+  "explanation": "Image.resize takes a (width, height) tuple. It returns a new image.",
   "source": "old"
  },
  {
@@ -11200,7 +11200,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Debuggers pause execution at breakpoints so you can inspect variables (docs.python.org/3/library/pdb).",
+  "explanation": "Debuggers pause the code at breakpoints so you can inspect variables (docs.python.org/3/library/pdb).",
   "source": "old"
  },
  {
@@ -11218,7 +11218,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 3,
   "difficulty": "medium",
-  "explanation": "breakpoint() calls the debugger (pdb by default), documented in the built-in functions page.",
+  "explanation": "breakpoint() starts the debugger (pdb by default). It is documented in the built-in functions page.",
   "source": "old"
  },
  {
@@ -11236,14 +11236,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "c (continue) resumes; n goes to the next line, q quits, p prints a value.",
+  "explanation": "c (continue) resumes. n goes to the next line, q quits, p prints a value.",
   "source": "old"
  },
  {
   "id": "q0629",
   "video_number": 93,
   "video_title": "#093 - Debugging Code",
-  "question": "A debugger lets you run code one line at a time and watch variable values change.",
+  "question": "A debugger lets you run code one line at a time. You can watch variable values change.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -11252,7 +11252,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Stepping and inspecting variables is the main purpose of a debugger.",
+  "explanation": "A debugger is mainly for stepping through code and inspecting variables.",
   "source": "old"
  },
  {
@@ -11367,7 +11367,7 @@ const PLAYLIST_BANK = [
   "id": "q0636",
   "video_number": 94,
   "video_title": "#094 - Type Hinting",
-  "question": "Python enforces type hints at runtime and raises an error when the wrong type is passed.",
+  "question": "Python enforces type hints at runtime. It raises an error when the wrong type is passed.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -11376,7 +11376,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Type hints are not enforced by Python itself; tools such as mypy check them (docs.python.org/3/library/typing).",
+  "explanation": "Python itself does not enforce type hints. Tools such as mypy check them (docs.python.org/3/library/typing).",
   "source": "old"
  },
  {
@@ -12514,7 +12514,7 @@ const PLAYLIST_BANK = [
   "id": "q0700",
   "video_number": 103,
   "video_title": "#103 - OOP Part 1 - Intro",
-  "question": "A class is a blueprint, and an object is one instance created from it.",
+  "question": "A class is a blueprint. An object is one instance created from it.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -13616,7 +13616,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Python does not block access to _x; it is a convention (PEP 8).",
+  "explanation": "Python does not block access to _x. It is only a convention (PEP 8).",
   "source": "old"
  },
  {
@@ -13940,7 +13940,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "SQLite is a serverless, file-based database; Python includes it as the sqlite3 module (docs.python.org/3/library/sqlite3).",
+  "explanation": "SQLite is a serverless, file-based database. Python includes it as the sqlite3 module (docs.python.org/3/library/sqlite3).",
   "source": "old"
  },
  {
@@ -13958,7 +13958,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "medium",
-  "explanation": "SELECT reads rows; INSERT adds, DELETE removes, CREATE creates a table.",
+  "explanation": "SELECT reads rows. INSERT adds, DELETE removes, and CREATE creates a table.",
   "source": "old"
  },
  {
@@ -14953,7 +14953,7 @@ const PLAYLIST_BANK = [
   "id": "q0836",
   "video_number": 127,
   "video_title": "#127 - Databases - SQLite Very Important Information",
-  "question": "Why should you pass values to SQL with ? placeholders instead of building the string with f-strings?",
+  "question": "Why pass values to SQL with ? placeholders instead of building the string with f-strings?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -15382,7 +15382,7 @@ const PLAYLIST_BANK = [
   "id": "q0860",
   "video_number": 131,
   "video_title": "#131 - Advanced Lessons - Unit Testing With Unittest",
-  "question": "Test methods in a unittest.TestCase class must start with which prefix to be found automatically?",
+  "question": "Which prefix must test methods in a unittest.TestCase class start with, so they are found automatically?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -15616,7 +15616,7 @@ const PLAYLIST_BANK = [
   "id": "q0873",
   "video_number": 133,
   "video_title": "#133 - Flask - Intro And Your First Page",
-  "question": "A Flask view function can return a string, which becomes the page body.",
+  "question": "A Flask view function can return a string. That string becomes the page body.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -15792,7 +15792,7 @@ const PLAYLIST_BANK = [
   "id": "q0883",
   "video_number": 135,
   "video_title": "#135 - Flask - Create And Extends HTML Templates",
-  "question": "Base templates help avoid repeating the same HTML (such as a navbar) in every page.",
+  "question": "Base templates help you avoid repeating the same HTML (such as a navbar) on every page.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -15819,7 +15819,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "hard",
-  "explanation": "Jinja docs: the extends tag should be the first tag in the template.",
+  "explanation": "The Jinja docs say the extends tag should be the first tag in the template.",
   "source": "old"
  },
  {
@@ -15880,7 +15880,7 @@ const PLAYLIST_BANK = [
   "id": "q0888",
   "video_number": 136,
   "video_title": "#136 - Flask - Jinja Template",
-  "question": "Which tag writes a comment in Jinja that does not appear in the output?",
+  "question": "Which tag writes a Jinja comment that does not appear in the output?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -16006,7 +16006,7 @@ const PLAYLIST_BANK = [
   "id": "q0895",
   "video_number": 137,
   "video_title": "#137 - Flask - Advanced Css Task Using Jinja",
-  "question": "Jinja loops can generate repeated HTML elements, such as a list of items.",
+  "question": "Jinja loops can repeat HTML elements. They can build a list of items.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -16166,7 +16166,7 @@ const PLAYLIST_BANK = [
   "id": "q0904",
   "video_number": 139,
   "video_title": "#139 - Flask - Customizing App With Css",
-  "question": "A browser still shows old CSS after you change the file. What is the most likely reason?",
+  "question": "The browser still shows old CSS after you change the file. What is the most likely reason?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -16184,7 +16184,7 @@ const PLAYLIST_BANK = [
   "id": "q0905",
   "video_number": 139,
   "video_title": "#139 - Flask - Customizing App With Css",
-  "question": "CSS changes the look of the page, while Flask decides which page to send for a URL.",
+  "question": "CSS changes the look of the page. Flask decides which page to send for a URL.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -16281,14 +16281,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Static files and templates are both served by the same app.",
+  "explanation": "The same app serves both static files and templates.",
   "source": "old"
  },
  {
   "id": "q0911",
   "video_number": 140,
   "video_title": "#140 - Flask - Adding The JS Files",
-  "question": "Where is the best place for a script tag so the page loads first?",
+  "question": "Where is the best place for a script tag, so the page loads first?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -16855,7 +16855,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "medium",
-  "explanation": "NumPy arrays hold one dtype in contiguous memory and use vectorized C code (numpy.org/doc/stable/user/absolute_beginners).",
+  "explanation": "NumPy arrays hold one dtype in one block of memory. They use fast C code (numpy.org/doc/stable/user/absolute_beginners).",
   "source": "old"
  },
  {
@@ -17428,7 +17428,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "On Windows the script is in Scripts; Linux and macOS use bin/activate.",
+  "explanation": "On Windows the script is in Scripts. Linux and macOS use bin/activate.",
   "source": "old"
  },
  {
@@ -17471,7 +17471,7 @@ const PLAYLIST_BANK = [
   "id": "q0977",
   "video_number": 150,
   "video_title": "#150 - Virtual Environment Part 1",
-  "question": "Packages installed with pip while a venv is active are installed inside that venv only.",
+  "question": "Packages installed with pip while a venv is active go inside that venv only.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -17568,7 +17568,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "It can be recreated from requirements.txt, so it is normally ignored.",
+  "explanation": "You can recreate it from requirements.txt, so it is normally ignored.",
   "source": "old"
  },
  {
@@ -17611,7 +17611,7 @@ const PLAYLIST_BANK = [
   "id": "q0985",
   "video_number": 1,
   "video_title": "#001 - Introduction And What's Python",
-  "question": "Which characteristic of Python is highlighted in the introduction as making code execution immediate without a separate manual compilation step?",
+  "question": "Which feature of Python does the introduction highlight as making code run at once, with no separate compile step?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -17622,7 +17622,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Python is an interpreted language, processing and running code directly rather than requiring manual compilation first.",
+  "explanation": "Python is an interpreted language. It runs code directly, with no manual compile step first.",
   "source": "gemini"
  },
  {
@@ -17640,7 +17640,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Python relies on indentation to define blocks and newlines rather than braces or mandatory semicolons.",
+  "explanation": "Python uses indentation to mark blocks and newlines to end statements. It does not need braces or mandatory semicolons.",
   "source": "gemini"
  },
  {
@@ -17658,14 +17658,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Python includes memory management with garbage collection to reclaim unused memory automatically.",
+  "explanation": "Python manages memory itself. Garbage collection frees unused objects automatically.",
   "source": "gemini"
  },
  {
   "id": "q0988",
   "video_number": 1,
   "video_title": "#001 - Introduction And What's Python",
-  "question": "If someone writes a multi-line script in Python without proper indentation under a block header, what happens when Python runs it?",
+  "question": "A multi-line script has no indentation under a block header. What happens when Python runs it?",
   "code": "if True:\nprint(\"Hello\")",
   "type": "multiple_choice",
   "options": [
@@ -17676,14 +17676,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "hard",
-  "explanation": "Because Python relies on indentation for block structure, missing indentation inside an if block causes an IndentationError.",
+  "explanation": "Python needs indentation to see a block, so a missing indent inside an if block causes an IndentationError.",
   "source": "gemini"
  },
  {
   "id": "q0989",
   "video_number": 1,
   "video_title": "#001 - Introduction And What's Python",
-  "question": "Python is open-source and free to use, allowing developers to inspect or contribute to it.",
+  "question": "Python is open-source and free. Developers can inspect it or contribute to it.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -17708,7 +17708,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Python is multi-paradigm and multi-purpose, used in web, automation, data science, AI, desktop apps, and more.",
+  "explanation": "Python is multi-paradigm and multi-purpose. It is used in web, automation, data science, AI, desktop apps and more.",
   "source": "gemini"
  },
  {
@@ -17724,7 +17724,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Python supports object-oriented programming as well as procedural and functional styles.",
+  "explanation": "Python supports object-oriented programming, and also procedural and functional styles.",
   "source": "gemini"
  },
  {
@@ -17742,14 +17742,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "IDE stands for Integrated Development Environment, a tool that helps write, edit, and run code.",
+  "explanation": "IDE stands for Integrated Development Environment. It is a tool that helps you write, edit and run code.",
   "source": "gemini"
  },
  {
   "id": "q0993",
   "video_number": 2,
   "video_title": "#002 - What I Need To Learn ?",
-  "question": "Which code editor is chosen in the lesson to write and run Python code?",
+  "question": "Which code editor does the lesson choose to write and run Python code?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -17778,14 +17778,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Learning the command line (Terminal / CMD / PowerShell) helps navigate folders and run scripts efficiently.",
+  "explanation": "Learning the command line (Terminal / CMD / PowerShell) helps you move between folders and run scripts.",
   "source": "gemini"
  },
  {
   "id": "q0995",
   "video_number": 2,
   "video_title": "#002 - What I Need To Learn ?",
-  "question": "When installing Python on Windows from the official installer, why is checking 'Add Python to PATH' important?",
+  "question": "When you install Python on Windows from the official installer, why check 'Add Python to PATH'?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -17796,7 +17796,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Adding Python to PATH allows running the Python interpreter and scripts from the terminal/command prompt.",
+  "explanation": "Adding Python to PATH lets you run the Python interpreter and your scripts from the terminal.",
   "source": "gemini"
  },
  {
@@ -17812,14 +17812,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "The Python extension in VS Code provides essential support for running, formatting, and working with Python.",
+  "explanation": "The Python extension in VS Code gives you support for running, formatting and working with Python.",
   "source": "gemini"
  },
  {
   "id": "q0997",
   "video_number": 2,
   "video_title": "#002 - What I Need To Learn ?",
-  "question": "Understanding basic programming fundamentals and algorithms is helpful when starting a programming language.",
+  "question": "Basic programming fundamentals and algorithms help you when you start a programming language.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -17828,14 +17828,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Grasping basic programming concepts and problem-solving helps you adapt across languages and topics.",
+  "explanation": "Knowing basic programming concepts and problem-solving helps you move between languages and topics.",
   "source": "gemini"
  },
  {
   "id": "q0998",
   "video_number": 2,
   "video_title": "#002 - What I Need To Learn ?",
-  "question": "Choosing a specialization track like web development means you only ever need Python and never learn related track tools.",
+  "question": "Choosing a track like web development means you only need Python. You never learn the related track tools.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -17862,14 +17862,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "print(\"I Love Python\") outputs the text I Love Python without surrounding quote characters.",
+  "explanation": "print(\"I Love Python\") shows the text I Love Python, without the quote characters.",
   "source": "gemini"
  },
  {
   "id": "q1000",
   "video_number": 3,
   "video_title": "#003 - Syntax And Your First App",
-  "question": "What character is shown for separating two statements placed on the same line in Python?",
+  "question": "Which character separates two statements placed on the same line in Python?",
   "code": "print(\"One\"); print(\"Two\")",
   "type": "multiple_choice",
   "options": [
@@ -17880,14 +17880,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "A semicolon (;) can separate multiple statements on a single line in Python.",
+  "explanation": "A semicolon (;) separates several statements on one line in Python.",
   "source": "gemini"
  },
  {
   "id": "q1001",
   "video_number": 3,
   "video_title": "#003 - Syntax And Your First App",
-  "question": "What happens when two statements inside the same indented block have different indentation levels?",
+  "question": "Two statements in the same indented block have different indentation levels. What happens?",
   "code": "if True:\n    print(\"First\")\n      print(\"Second\")",
   "type": "multiple_choice",
   "options": [
@@ -17898,14 +17898,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "medium",
-  "explanation": "Statements within the same block must share the same indentation level, or Python raises an IndentationError.",
+  "explanation": "All statements in one block must have the same indentation, or Python raises an IndentationError.",
   "source": "gemini"
  },
  {
   "id": "q1002",
   "video_number": 3,
   "video_title": "#003 - Syntax And Your First App",
-  "question": "What happens when a line is indented unexpectedly where no new block was started?",
+  "question": "A line is indented where no new block was started. What happens?",
   "code": "print(\"Line 1\")\n    print(\"Line 2\")",
   "type": "multiple_choice",
   "options": [
@@ -17916,7 +17916,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "An unexpected indent without a block opener triggers an IndentationError in Python.",
+  "explanation": "An unexpected indent, with no block opener before it, raises an IndentationError in Python.",
   "source": "gemini"
  },
  {
@@ -17948,7 +17948,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Python is case-sensitive, and built-in print is lowercase; Print raises a NameError.",
+  "explanation": "Python is case-sensitive. The built-in print is lowercase, so Print raises a NameError.",
   "source": "gemini"
  },
  {
@@ -17984,14 +17984,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Comments are ignored by Python during execution and serve as notes for humans.",
+  "explanation": "Python ignores comments when it runs. They are notes for humans.",
   "source": "gemini"
  },
  {
   "id": "q1007",
   "video_number": 4,
   "video_title": "#004 - Comments And How To Use It",
-  "question": "What is this style of comment called when placed at the end of a code statement?",
+  "question": "What is a comment called when it sits at the end of a code statement?",
   "code": "print(\"Hello\")  # Inline note",
   "type": "multiple_choice",
   "options": [
@@ -18020,14 +18020,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 3,
   "difficulty": "hard",
-  "explanation": "Inside string quotes, # is part of the text rather than starting a comment.",
+  "explanation": "Inside quotes, # is part of the text, not the start of a comment.",
   "source": "gemini"
  },
  {
   "id": "q1009",
   "video_number": 4,
   "video_title": "#004 - Comments And How To Use It",
-  "question": "Comments can be used to temporarily prevent a line of code from running while testing.",
+  "question": "Comments can stop a line of code from running while you test.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -18036,14 +18036,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Commenting out code is commonly used to disable lines temporarily during development or debugging.",
+  "explanation": "Commenting out a line is a common way to turn it off while you test.",
   "source": "gemini"
  },
  {
   "id": "q1010",
   "video_number": 4,
   "video_title": "#004 - Comments And How To Use It",
-  "question": "Writing obvious comments on every trivial line is considered best practice for clean code.",
+  "question": "Writing obvious comments on every trivial line is best practice for clean code.",
   "code": "x = 5  # Assign 5 to x",
   "type": "true_false",
   "options": [
@@ -18052,14 +18052,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Comments should add useful context or explain why something is done rather than stating the obvious.",
+  "explanation": "A comment should add useful context or say why something is done. It should not state the obvious.",
   "source": "gemini"
  },
  {
   "id": "q1011",
   "video_number": 4,
   "video_title": "#004 - Comments And How To Use It",
-  "question": "In VS Code, toggling comments on selected lines can be done with a keyboard shortcut.",
+  "question": "In VS Code, a keyboard shortcut toggles comments on the selected lines.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -18068,14 +18068,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Editors like VS Code provide a shortcut to toggle comments on single or multiple selected lines.",
+  "explanation": "Editors like VS Code have a shortcut that toggles comments on one line or several selected lines.",
   "source": "gemini"
  },
  {
   "id": "q1012",
   "video_number": 5,
   "video_title": "#005 - Dealing With Data in Python",
-  "question": "In the lesson's model of how programs work, what are the two main things an application involves?",
+  "question": "In the lesson's model of how programs work, what two main things does an application involve?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -18086,7 +18086,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Programs consist of the code you write and the data your application processes and stores.",
+  "explanation": "A program is the code you write plus the data your app processes and stores.",
   "source": "gemini"
  },
  {
@@ -18104,7 +18104,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Data is stored in computer memory, and variables provide a way to reference/access that data.",
+  "explanation": "Data lives in computer memory. Variables give you a way to reach that data.",
   "source": "gemini"
  },
  {
@@ -18122,7 +18122,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Different kinds of data (names, counts, prices, true/false states) behave differently and need appropriate data types.",
+  "explanation": "Different kinds of data (names, counts, prices, true/false states) behave differently. Each needs the right data type.",
   "source": "gemini"
  },
  {
@@ -18140,14 +18140,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "A variable acts as a name/reference that points to data stored in memory.",
+  "explanation": "A variable is a name that points to data in memory.",
   "source": "gemini"
  },
  {
   "id": "q1016",
   "video_number": 5,
   "video_title": "#005 - Dealing With Data in Python",
-  "question": "Names, phone numbers, prices, and true/false flags are examples of different kinds of data in an app.",
+  "question": "Names, phone numbers, prices and true/false flags are examples of different kinds of data in an app.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -18156,7 +18156,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Applications handle varied data such as text names, numbers, decimals, and boolean states.",
+  "explanation": "Apps handle many kinds of data, such as text names, numbers, decimals and boolean states.",
   "source": "gemini"
  },
  {
@@ -18242,14 +18242,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "The comparison 2 == 2 evaluates to True, whose type is bool.",
+  "explanation": "2 == 2 evaluates to True. Its type is bool.",
   "source": "gemini"
  },
  {
   "id": "q1022",
   "video_number": 6,
   "video_title": "#006 - Some Data Types Overview",
-  "question": "Both positive and negative whole numbers like 10 and -50 belong to the int type.",
+  "question": "Whole numbers, positive and negative, like 10 and -50, belong to the int type.",
   "code": "print(type(-50))",
   "type": "true_false",
   "options": [
@@ -18274,7 +18274,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Dictionaries (dict) map keys to values using key: value pairs inside braces.",
+  "explanation": "A dictionary (dict) maps keys to values. The pairs sit inside braces as key: value.",
   "source": "gemini"
  },
  {
@@ -18290,7 +18290,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Parentheses (1, 2, 3) create a tuple, whereas square brackets create a list.",
+  "explanation": "Parentheses (1, 2, 3) make a tuple. Square brackets make a list.",
   "source": "gemini"
  },
  {
@@ -18308,14 +18308,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "easy",
-  "explanation": "Variable names can start with a letter or an underscore (), not a digit, hyphen, or space.",
+  "explanation": "A variable name can start with a letter or an underscore (_). It cannot start with a digit, hyphen or space.",
   "source": "gemini"
  },
  {
   "id": "q1026",
   "video_number": 7,
   "video_title": "#007 - Variables Part One",
-  "question": "What happens if you reference a variable before assigning a value to it?",
+  "question": "What happens if you use a variable before you assign a value to it?",
   "code": "print(score)\nscore = 10",
   "type": "multiple_choice",
   "options": [
@@ -18326,7 +18326,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "medium",
-  "explanation": "A variable must be assigned before it is read; referencing it earlier raises a NameError.",
+  "explanation": "A variable must be assigned before you read it. Reading it earlier raises a NameError.",
   "source": "gemini"
  },
  {
@@ -18360,7 +18360,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "age and Age are distinct variable names because Python is case-sensitive.",
+  "explanation": "age and Age are different variable names, because Python is case-sensitive.",
   "source": "gemini"
  },
  {
@@ -18376,7 +18376,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Identifiers cannot begin with a number; starting with a digit causes a SyntaxError.",
+  "explanation": "An identifier cannot begin with a number. Starting with a digit causes a SyntaxError.",
   "source": "gemini"
  },
  {
@@ -18392,7 +18392,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "After starting with a letter or underscore, variable names can include letters, digits, and underscores.",
+  "explanation": "After the first letter or underscore, a variable name can hold letters, digits and underscores.",
   "source": "gemini"
  },
  {
@@ -18410,7 +18410,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Unpacking assigns 1 to a, 2 to b, and 3 to c, so b is 2.",
+  "explanation": "Unpacking puts 1 in a, 2 in b and 3 in c, so b is 2.",
   "source": "gemini"
  },
  {
@@ -18428,14 +18428,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Chained assignment sets x, y, and z to \"Python\", so x == z is True.",
+  "explanation": "Chained assignment sets x, y and z to \"Python\", so x == z is True.",
   "source": "gemini"
  },
  {
   "id": "q1033",
   "video_number": 8,
   "video_title": "#008 - Variables Part Two",
-  "question": "What happens when the number of variables on the left does not match the number of values on the right in tuple/sequence unpacking?",
+  "question": "The number of variables on the left does not match the number of values on the right in unpacking. What happens?",
   "code": "a, b = 10, 20, 30",
   "type": "multiple_choice",
   "options": [
@@ -18446,7 +18446,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "medium",
-  "explanation": "Unpacking 3 values into 2 variables without a starred target raises a ValueError.",
+  "explanation": "Unpacking 3 values into 2 variables, with no starred target, raises a ValueError.",
   "source": "gemini"
  },
  {
@@ -18464,7 +18464,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Reassigning x = 10 overwrites the previous reference so x now refers to 10.",
+  "explanation": "x = 10 replaces the old reference, so x now points to 10.",
   "source": "gemini"
  },
  {
@@ -18496,7 +18496,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Reserved keywords have special syntax meaning and cannot be used as variable names.",
+  "explanation": "Reserved keywords have a special meaning in the syntax. You cannot use them as variable names.",
   "source": "gemini"
  },
  {
@@ -18512,7 +18512,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Variables in Python are dynamically typed and can be rebound to values of different types.",
+  "explanation": "Variables in Python are dynamically typed. You can rebind one to a value of a different type.",
   "source": "gemini"
  },
  {
@@ -18530,7 +18530,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "\b is a backspace escape sequence that steps back one character position.",
+  "explanation": "The backspace escape sequence steps back one character position.",
   "source": "gemini"
  },
  {
@@ -18578,7 +18578,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "\\xhh specifies a character using two hexadecimal digits (0x41 is 'A').",
+  "explanation": "\\xhh gives a character by two hexadecimal digits (0x41 is 'A').",
   "source": "gemini"
  },
  {
@@ -18596,7 +18596,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Concatenating \"I Love\", \" \", and \"Python\" produces I Love Python.",
+  "explanation": "Joining \"I Love\", \" \" and \"Python\" gives I Love Python.",
   "source": "gemini"
  },
  {
@@ -18614,7 +18614,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Python cannot concatenate str and int directly with +, raising a TypeError.",
+  "explanation": "Python cannot join str and int directly with +. It raises a TypeError.",
   "source": "gemini"
  },
  {
@@ -18632,7 +18632,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "The + operator joins \"Hello\" and \"World\" directly with no space between them.",
+  "explanation": "The + operator joins \"Hello\" and \"World\" with no space between them.",
   "source": "gemini"
  },
  {
@@ -18666,14 +18666,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Spaces inside string literals are real characters and are preserved in the concatenated result.",
+  "explanation": "Spaces inside a string literal are real characters. They are kept in the joined result.",
   "source": "gemini"
  },
  {
   "id": "q1047",
   "video_number": 10,
   "video_title": "#010 - Concatenation And Training",
-  "question": "Passing comma-separated arguments to print() automatically separates them with a space by default.",
+  "question": "print() puts a space between comma-separated arguments by default.",
   "code": "print(\"Osama\", \"Elzero\")",
   "type": "true_false",
   "options": [
@@ -18700,7 +18700,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Triple single quotes ('''...''') or triple double quotes (\"\"\"...\"\"\") create multi-line strings.",
+  "explanation": "Triple single quotes ('''...''') or triple double quotes (\"\"\"...\"\"\") make a multi-line string.",
   "source": "gemini"
  },
  {
@@ -18718,14 +18718,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Using double quotes around text containing an apostrophe (') avoids prematurely ending the string.",
+  "explanation": "Double quotes around text with an apostrophe (') stop the string ending too early.",
   "source": "gemini"
  },
  {
   "id": "q1050",
   "video_number": 11,
   "video_title": "#011 - Strings",
-  "question": "What happens when you write a normal single-line string literal across two lines without line continuation or triple quotes?",
+  "question": "A normal single-line string literal is written across two lines, with no line continuation or triple quotes. What happens?",
   "code": "s = \"Hello\nWorld\"",
   "type": "multiple_choice",
   "options": [
@@ -18736,7 +18736,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Single- or double-quoted string literals cannot contain an unescaped raw newline without raising a SyntaxError.",
+  "explanation": "A single- or double-quoted string cannot hold a raw newline unless it is escaped. It raises a SyntaxError.",
   "source": "gemini"
  },
  {
@@ -18754,7 +18754,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Wrapping with single quotes lets double quotes appear inside without escaping, printing Say \"Hi\".",
+  "explanation": "Single quotes let double quotes sit inside without escaping, so it prints Say \"Hi\".",
   "source": "gemini"
  },
  {
@@ -18793,7 +18793,7 @@ const PLAYLIST_BANK = [
   "id": "q1054",
   "video_number": 11,
   "video_title": "#011 - Strings",
-  "question": "Strings in Python are mutable, meaning you can change a character in place via s[0] = 'X'.",
+  "question": "Strings in Python are mutable, so you can change a character in place via s[0] = 'X'.",
   "code": "s = \"abc\"\ns[0] = \"X\"",
   "type": "true_false",
   "options": [
@@ -18802,7 +18802,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Strings are immutable in Python; item assignment like s[0] = \"X\" raises a TypeError.",
+  "explanation": "Strings are immutable in Python. Item assignment like s[0] = \"X\" raises a TypeError.",
   "source": "gemini"
  },
  {
@@ -18820,7 +18820,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Slicing [1:4] starts at index 1 ('B') and stops before index 4, yielding 'BCD'.",
+  "explanation": "Slicing [1:4] starts at index 1 ('B') and stops before index 4, giving 'BCD'.",
   "source": "gemini"
  },
  {
@@ -18838,7 +18838,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "With start and stop omitted and step 2, s[::2] takes indices 0, 2, 4 -> 'ACE'.",
+  "explanation": "With start and stop left out and step 2, s[::2] takes indices 0, 2, 4 -> 'ACE'.",
   "source": "gemini"
  },
  {
@@ -18854,7 +18854,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "The end index in slicing is exclusive, so s[0:2] returns 'Py' (indices 0 and 1).",
+  "explanation": "The end index in a slice is exclusive, so s[0:2] returns 'Py' (indices 0 and 1).",
   "source": "gemini"
  },
  {
@@ -18877,7 +18877,7 @@ const PLAYLIST_BANK = [
   "id": "q1059",
   "video_number": 12,
   "video_title": "#012 - Strings - Indexing And Slicing",
-  "question": "Accessing a single index beyond the string length like s[100] raises an IndexError.",
+  "question": "Reading a single index past the string length, like s[100], raises an IndexError.",
   "code": "s = \"Hi\"\nprint(s[100])",
   "type": "true_false",
   "options": [
@@ -18904,7 +18904,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "len() returns the total count of characters in the string (6 for \"Elzero\").",
+  "explanation": "len() returns how many characters the string has (6 for \"Elzero\").",
   "source": "gemini"
  },
  {
@@ -18940,7 +18940,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "title() capitalizes the first character of each word (and after non-letters).",
+  "explanation": "title() capitalizes the first character of each word (and of the character after a non-letter).",
   "source": "gemini"
  },
  {
@@ -18958,7 +18958,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "zfill(4) pads the left side with zeros until the total length reaches 4, producing \"0007\".",
+  "explanation": "zfill(4) adds zeros on the left until the length reaches 4, giving \"0007\".",
   "source": "gemini"
  },
  {
@@ -18990,7 +18990,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "lstrip() strips from the left (leading) end, while rstrip() strips from the right (trailing) end.",
+  "explanation": "lstrip() strips the left (leading) end. rstrip() strips the right (trailing) end.",
   "source": "gemini"
  },
  {
@@ -19024,7 +19024,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "split() returns a list of strings; with no arguments it splits on whitespace.",
+  "explanation": "split() returns a list of strings. With no argument it splits on whitespace.",
   "source": "gemini"
  },
  {
@@ -19060,7 +19060,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Passing maxsplit=1 performs only one split on \"-\", producing [\"a\", \"b-c-d\"].",
+  "explanation": "maxsplit=1 does a single split on \"-\", giving [\"a\", \"b-c-d\"].",
   "source": "gemini"
  },
  {
@@ -19085,7 +19085,7 @@ const PLAYLIST_BANK = [
   "id": "q1071",
   "video_number": 14,
   "video_title": "#014 - Strings Methods Part Two",
-  "question": "endswith() returns a boolean (True or False) indicating whether a string ends with the given suffix.",
+  "question": "endswith() returns True or False. It says whether a string ends with the given suffix.",
   "code": "print(\"hello.py\".endswith(\".py\"))",
   "type": "true_false",
   "options": [
@@ -19130,7 +19130,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "isalpha() returns True when all characters in a non-empty string are alphabetic.",
+  "explanation": "isalpha() returns True when every character in a non-empty string is a letter.",
   "source": "gemini"
  },
  {
@@ -19148,7 +19148,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "splitlines() splits a string at line boundaries into a list of lines.",
+  "explanation": "splitlines() cuts a string at line breaks and returns a list of lines.",
   "source": "gemini"
  },
  {
@@ -19166,7 +19166,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "hard",
-  "explanation": "\"user_2\" is a valid identifier (True), whereas starting with a digit (\"2_user\") is not (False).",
+  "explanation": "\"user_2\" is a valid identifier (True). Starting with a digit, like \"2_user\", is not (False).",
   "source": "gemini"
  },
  {
@@ -19198,7 +19198,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "\"hi\".rjust(5, \"-\") adds three '-' characters on the left to produce \"---hi\".",
+  "explanation": "\"hi\".rjust(5, \"-\") adds three '-' on the left, giving \"---hi\".",
   "source": "gemini"
  },
  {
@@ -19234,7 +19234,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "join() joins elements of an iterable using the string separator between them, yielding \"A-B-C\".",
+  "explanation": "join() puts the separator string between the items of an iterable, giving \"A-B-C\".",
   "source": "gemini"
  },
  {
@@ -19252,14 +19252,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Passing count=1 replaces only the first occurrence of \"One\", giving \"1 Two One\".",
+  "explanation": "count=1 replaces only the first \"One\", giving \"1 Two One\".",
   "source": "gemini"
  },
  {
   "id": "q1081",
   "video_number": 16,
   "video_title": "#016 - Strings Methods Part Four",
-  "question": "What happens when join() is given a list containing a non-string element such as an integer?",
+  "question": "join() gets a list with a non-string element such as an integer. What happens?",
   "code": "print(\",\".join([\"a\", 2]))",
   "type": "multiple_choice",
   "options": [
@@ -19270,14 +19270,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "hard",
-  "explanation": "str.join() requires every element in the iterable to be a string; an int raises a TypeError.",
+  "explanation": "str.join() needs every item in the iterable to be a string. An int raises a TypeError.",
   "source": "gemini"
  },
  {
   "id": "q1082",
   "video_number": 16,
   "video_title": "#016 - Strings Methods Part Four",
-  "question": "String methods like replace() modify the original string in place instead of returning a new string.",
+  "question": "String methods like replace() change the original string in place. They do not return a new string.",
   "code": "s = \"cat\"\ns.replace(\"c\", \"b\")\nprint(s)",
   "type": "true_false",
   "options": [
@@ -19293,7 +19293,7 @@ const PLAYLIST_BANK = [
   "id": "q1083",
   "video_number": 16,
   "video_title": "#016 - Strings Methods Part Four",
-  "question": "join() is called on the separator string with the iterable passed inside parentheses.",
+  "question": "join() is called on the separator string, with the iterable passed inside the parentheses.",
   "code": "print(\" \".join([\"Hello\", \"Python\"]))",
   "type": "true_false",
   "options": [
@@ -19318,7 +19318,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Joining with an empty string inserts nothing between elements, giving \"Py\".",
+  "explanation": "Joining with an empty string puts nothing between the items, giving \"Py\".",
   "source": "gemini"
  },
  {
@@ -19372,7 +19372,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "%.2f formats the floating-point number rounded to 2 decimal places (12.35).",
+  "explanation": "%.2f rounds the float to 2 decimal places (12.35).",
   "source": "gemini"
  },
  {
@@ -19390,14 +19390,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "%d formats as a decimal integer, truncating the fractional part of 9.87 to 9.",
+  "explanation": "%d formats a decimal integer, so the fraction of 9.87 is dropped and the result is 9.",
   "source": "gemini"
  },
  {
   "id": "q1089",
   "video_number": 17,
   "video_title": "#017 - Strings Formatting The Old Way",
-  "question": "When formatting multiple values with %, a tuple is used on the right side of %.",
+  "question": "When you format several values with %, a tuple goes on the right side of %.",
   "code": "print(\"%s is %d\" % (\"Sam\", 15))",
   "type": "true_false",
   "options": [
@@ -19406,7 +19406,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Multiple values are passed as a tuple after % to fill the placeholders in order.",
+  "explanation": "Several values go in a tuple after % and fill the placeholders in order.",
   "source": "gemini"
  },
  {
@@ -19422,14 +19422,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "%f formats floating-point numbers with six decimal places by default (5.000000).",
+  "explanation": "%f shows six decimal places by default (5.000000).",
   "source": "gemini"
  },
  {
   "id": "q1091",
   "video_number": 17,
   "video_title": "#017 - Strings Formatting The Old Way",
-  "question": "If the number of values in the tuple after % does not match the number of placeholders, Python raises a TypeError.",
+  "question": "The values in the tuple after % do not match the number of placeholders. Python raises a TypeError.",
   "code": "print(\"%s %d\" % (\"OnlyOne\",))",
   "type": "true_false",
   "options": [
@@ -19438,7 +19438,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "A mismatch between placeholders and arguments in % formatting raises a TypeError.",
+  "explanation": "If the placeholders and the arguments do not match, % formatting raises a TypeError.",
   "source": "gemini"
  },
  {
@@ -19474,7 +19474,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Leading with f or F creates an f-string that evaluates expressions inside {}.",
+  "explanation": "A leading f or F makes an f-string, which evaluates expressions inside {}.",
   "source": "gemini"
  },
  {
@@ -19492,7 +19492,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "{1} refers to \"second\" and {0} refers to \"first\", printing \"second before first\".",
+  "explanation": "{1} is \"second\" and {0} is \"first\", so it prints \"second before first\".",
   "source": "gemini"
  },
  {
@@ -19510,7 +19510,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Inside an f-string, {a * b} evaluates the multiplication to 20.",
+  "explanation": "Inside an f-string, {a * b} multiplies and gives 20.",
   "source": "gemini"
  },
  {
@@ -19526,7 +19526,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Named placeholders like {name} can be matched to keyword arguments in .format().",
+  "explanation": "Named placeholders like {name} match keyword arguments in .format().",
   "source": "gemini"
  },
  {
@@ -19583,7 +19583,7 @@ const PLAYLIST_BANK = [
   "id": "q1100",
   "video_number": 19,
   "video_title": "#019 - Numbers",
-  "question": "Which letter is used for the imaginary part of a complex number literal in Python?",
+  "question": "Which letter marks the imaginary part of a complex number literal in Python?",
   "code": "c = 3 + 4j\nprint(type(c))",
   "type": "multiple_choice",
   "options": [
@@ -19594,7 +19594,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Python uses j (or J) for the imaginary unit in complex number literals.",
+  "explanation": "Python uses j (or J) for the imaginary part of a complex literal.",
   "source": "gemini"
  },
  {
@@ -19662,7 +19662,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "int() on a string expects an integer literal; \"12.5\" raises a ValueError.",
+  "explanation": "int() on a string needs an integer literal, so \"12.5\" raises a ValueError.",
   "source": "gemini"
  },
  {
@@ -19680,7 +19680,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "easy",
-  "explanation": "The % operator returns the remainder after division (10 % 3 is 1).",
+  "explanation": "The % operator gives the remainder after division (10 % 3 is 1).",
   "source": "gemini"
  },
  {
@@ -19698,7 +19698,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Floor division // divides and rounds down to an integer/floored quotient (10 // 3 is 3).",
+  "explanation": "Floor division // divides and rounds down (10 // 3 is 3).",
   "source": "gemini"
  },
  {
@@ -19716,14 +19716,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Multiplication () has higher precedence than addition (+), so 3 * 4 runs first (12), then 2 + 12 = 14.",
+  "explanation": "Multiplication (*) has higher precedence than addition (+), so 3 * 4 runs first (12), then 2 + 12 = 14.",
   "source": "gemini"
  },
  {
   "id": "q1108",
   "video_number": 20,
   "video_title": "#020 - Arithmetic Operators",
-  "question": "Standard division (/) in Python always returns a float, even when dividing evenly.",
+  "question": "Standard division (/) in Python always returns a float, even when it divides evenly.",
   "code": "print(8 / 2)",
   "type": "true_false",
   "options": [
@@ -19732,7 +19732,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "True division (/) produces a float (4.0 for 8 / 2).",
+  "explanation": "True division (/) gives a float (4.0 for 8 / 2).",
   "source": "gemini"
  },
  {
@@ -19748,7 +19748,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Parentheses evaluate first, making (2 + 3) * 4 equal 20.",
+  "explanation": "Parentheses run first, so (2 + 3) * 4 is 20.",
   "source": "gemini"
  },
  {
@@ -19766,7 +19766,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Lists are written with square brackets [ ] and comma-separated elements.",
+  "explanation": "A list is written with square brackets [ ] and comma-separated items.",
   "source": "gemini"
  },
  {
@@ -19784,7 +19784,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "easy",
-  "explanation": "Negative index -1 accesses the last element of the list, which is 40.",
+  "explanation": "The negative index -1 reads the last item of the list, which is 40.",
   "source": "gemini"
  },
  {
@@ -19802,7 +19802,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Slicing a list returns a new list containing the selected slice elements ([20, 30]).",
+  "explanation": "Slicing a list returns a new list with the chosen items ([20, 30]).",
   "source": "gemini"
  },
  {
@@ -19820,7 +19820,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Assigning an iterable like \"XY\" to a list slice unpacks its characters, replacing indices 1 and 2 with \"X\" and \"Y\".",
+  "explanation": "Assigning an iterable like \"XY\" to a list slice unpacks its characters, so indices 1 and 2 become \"X\" and \"Y\".",
   "source": "gemini"
  },
  {
@@ -19836,7 +19836,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Lists in Python can store mixed data types such as strings, ints, floats, and booleans.",
+  "explanation": "A list can hold mixed types, such as strings, ints, floats and booleans.",
   "source": "gemini"
  },
  {
@@ -19852,7 +19852,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Lists are mutable, so nums[0] = 9 updates the list in place to [9, 2, 3].",
+  "explanation": "Lists are mutable, so nums[0] = 9 changes the list to [9, 2, 3] in place.",
   "source": "gemini"
  },
  {
@@ -19868,7 +19868,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Lists allow duplicate elements, so [1, 1, 2, 2] has length 4.",
+  "explanation": "Lists allow duplicates, so [1, 1, 2, 2] has length 4.",
   "source": "gemini"
  },
  {
@@ -19922,7 +19922,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "append([3, 4]) adds [3, 4] as one nested element (len 3), whereas extend([3, 4]) adds 3 and 4 individually (len 4).",
+  "explanation": "append([3, 4]) adds [3, 4] as one nested item (len 3). extend([3, 4]) adds 3 and 4 one by one (len 4).",
   "source": "gemini"
  },
  {
@@ -19940,7 +19940,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "sort(reverse=True) sorts the list in place in descending order: [30, 20, 10].",
+  "explanation": "sort(reverse=True) sorts the list in place, from high to low: [30, 20, 10].",
   "source": "gemini"
  },
  {
@@ -19956,7 +19956,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "reverse() reverses the order of elements in place to [3, 2, 1].",
+  "explanation": "reverse() flips the order in place, giving [3, 2, 1].",
   "source": "gemini"
  },
  {
@@ -19972,14 +19972,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "list.sort() sorts in place and returns None; res is None while nums is updated.",
+  "explanation": "list.sort() sorts in place and returns None, so res is None while nums is updated.",
   "source": "gemini"
  },
  {
   "id": "q1123",
   "video_number": 22,
   "video_title": "#022 - Lists Methods Part One",
-  "question": "list.sort() fails with a TypeError when comparing incompatible types like strings and integers.",
+  "question": "list.sort() fails with a TypeError when it compares types that cannot be compared, like strings and integers.",
   "code": "mixed = [\"a\", 1]\nmixed.sort()",
   "type": "true_false",
   "options": [
@@ -19988,7 +19988,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Sorting mixed str and int elements directly raises a TypeError because < is undefined between them.",
+  "explanation": "Sorting str and int together raises a TypeError, because < has no meaning between them.",
   "source": "gemini"
  },
  {
@@ -20006,7 +20006,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "clear() removes all items from the list so it becomes [].",
+  "explanation": "clear() removes every item, so the list becomes [].",
   "source": "gemini"
  },
  {
@@ -20042,7 +20042,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "insert(index, obj) inserts obj before the specified index, resulting in [\"A\", \"X\", \"B\", \"C\"].",
+  "explanation": "insert(index, obj) puts obj before that index, giving [\"A\", \"X\", \"B\", \"C\"].",
   "source": "gemini"
  },
  {
@@ -20060,7 +20060,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "pop(1) removes and returns the element at index 1 (20), leaving [10, 30] in nums.",
+  "explanation": "pop(1) removes and returns the item at index 1 (20), so nums is left as [10, 30].",
   "source": "gemini"
  },
  {
@@ -20083,7 +20083,7 @@ const PLAYLIST_BANK = [
   "id": "q1129",
   "video_number": 23,
   "video_title": "#023 - Lists Methods Part Two",
-  "question": "Calling pop() with no arguments removes and returns the first element (index 0).",
+  "question": "pop() with no arguments removes and returns the first element (index 0).",
   "code": "s = [5, 6, 7]\nprint(s.pop())",
   "type": "true_false",
   "options": [
@@ -20092,14 +20092,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "pop() without an index argument removes and returns the last element (7).",
+  "explanation": "pop() with no index removes and returns the last item (7).",
   "source": "gemini"
  },
  {
   "id": "q1130",
   "video_number": 24,
   "video_title": "#024 - Tuples And Methods Part One",
-  "question": "What happens when you try to modify an element of a tuple by index?",
+  "question": "A tuple element is modified by index. What happens?",
   "code": "t = (1, 2, 3)\nt[0] = 9",
   "type": "multiple_choice",
   "options": [
@@ -20146,7 +20146,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "A trailing comma is required for a single-element tuple; (\"only\") is just a string in parentheses.",
+  "explanation": "A single-item tuple needs a trailing comma. (\"only\") is just a string in parentheses.",
   "source": "gemini"
  },
  {
@@ -20164,14 +20164,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "(\"x\") is str while (\"x\",) is tuple, so the equality comparison is False.",
+  "explanation": "(\"x\") is a str and (\"x\",) is a tuple, so the comparison is False.",
   "source": "gemini"
  },
  {
   "id": "q1134",
   "video_number": 24,
   "video_title": "#024 - Tuples And Methods Part One",
-  "question": "Parentheses can be omitted when defining a tuple with commas, such as t = 1, 2, 3.",
+  "question": "You can leave out the parentheses when you define a tuple with commas, such as t = 1, 2, 3.",
   "code": "t = 1, 2, 3\nprint(type(t))",
   "type": "true_false",
   "options": [
@@ -20187,7 +20187,7 @@ const PLAYLIST_BANK = [
   "id": "q1135",
   "video_number": 24,
   "video_title": "#024 - Tuples And Methods Part One",
-  "question": "Tuples can be sliced in the same way lists and strings are sliced.",
+  "question": "Tuples can be sliced the same way lists and strings are.",
   "code": "t = (10, 20, 30, 40)\nprint(t[1:3])",
   "type": "true_false",
   "options": [
@@ -20212,7 +20212,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "While the tuple's references cannot be reassigned, a mutable list inside the tuple can still be mutated.",
+  "explanation": "The tuple's references cannot be reassigned, but a mutable list inside it can still change.",
   "source": "gemini"
  },
  {
@@ -20248,7 +20248,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Multiplying a tuple by 2 repeats its elements to form (\"A\", \"B\", \"A\", \"B\").",
+  "explanation": "Multiplying a tuple by 2 repeats its items, giving (\"A\", \"B\", \"A\", \"B\").",
   "source": "gemini"
  },
  {
@@ -20266,7 +20266,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "x is 10, y is 20, and z is 30, so x + z equals 40.",
+  "explanation": "x is 10, y is 20 and z is 30, so x + z is 40.",
   "source": "gemini"
  },
  {
@@ -20284,14 +20284,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Starred unpacking collects middle remaining items into a list: [2, 3, 4].",
+  "explanation": "Starred unpacking collects the remaining middle items into a list: [2, 3, 4].",
   "source": "gemini"
  },
  {
   "id": "q1141",
   "video_number": 25,
   "video_title": "#025 - Tuples And Methods Part Two",
-  "question": "Tuples can be concatenated using the + operator to form a new tuple.",
+  "question": "Tuples can be joined with the + operator to form a new tuple.",
   "code": "t = (1, 2) + (3, 4)\nprint(t)",
   "type": "true_false",
   "options": [
@@ -20300,7 +20300,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "(1, 2) + (3, 4) produces a new tuple (1, 2, 3, 4).",
+  "explanation": "(1, 2) + (3, 4) makes a new tuple (1, 2, 3, 4).",
   "source": "gemini"
  },
  {
@@ -20332,7 +20332,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Because tuples are immutable, they do not have append() or pop() methods.",
+  "explanation": "Tuples are immutable, so they have no append() or pop() methods.",
   "source": "gemini"
  },
  {
@@ -20350,7 +20350,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Sets automatically store unique elements only, so {1, 2, 2, 3, 3, 3} has 3 items.",
+  "explanation": "A set keeps only unique items, so {1, 2, 2, 3, 3, 3} has 3 items.",
   "source": "gemini"
  },
  {
@@ -20368,7 +20368,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "{} creates an empty dict, while set() creates an empty set.",
+  "explanation": "{} makes an empty dict. set() makes an empty set.",
   "source": "gemini"
  },
  {
@@ -20386,14 +20386,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Sets are unordered collections and do not support positional indexing or slicing.",
+  "explanation": "A set is unordered, so it has no positional indexing or slicing.",
   "source": "gemini"
  },
  {
   "id": "q1147",
   "video_number": 26,
   "video_title": "#026 - Set",
-  "question": "Which item type cannot be placed inside a Python set because set elements must be hashable?",
+  "question": "Which item type cannot go inside a Python set, because set elements must be hashable?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -20404,7 +20404,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "hard",
-  "explanation": "Lists are unhashable (mutable) and cannot be elements of a set, raising a TypeError.",
+  "explanation": "A list is mutable, so it cannot be hashed and cannot go inside a set. It raises a TypeError.",
   "source": "gemini"
  },
  {
@@ -20436,7 +20436,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Immutable tuples are hashable and can be stored in a set.",
+  "explanation": "Tuples are immutable, so they can be hashed and stored in a set.",
   "source": "gemini"
  },
  {
@@ -20490,7 +20490,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "medium",
-  "explanation": "union() returns a set containing all unique elements from both sets: {1, 2, 3}.",
+  "explanation": "union() returns a set with all the unique items from both sets: {1, 2, 3}.",
   "source": "gemini"
  },
  {
@@ -20508,7 +20508,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Adding an element already in the set does not duplicate it, so length stays 3.",
+  "explanation": "Adding an item the set already has does not duplicate it, so the length stays 3.",
   "source": "gemini"
  },
  {
@@ -20524,7 +20524,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "copy() creates a new set with the same elements as a.",
+  "explanation": "copy() makes a new set with the same items as a.",
   "source": "gemini"
  },
  {
@@ -20547,7 +20547,7 @@ const PLAYLIST_BANK = [
   "id": "q1156",
   "video_number": 27,
   "video_title": "#027 - Set Methods Part One",
-  "question": "Passing a list or string to set.update() adds its elements to the set.",
+  "question": "Passing a list or a string to set.update() adds its elements to the set.",
   "code": "s = {1}\ns.update([2, 3])\nprint(s)",
   "type": "true_false",
   "options": [
@@ -20574,7 +20574,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "a.difference(b) returns elements in a that are not in b: {1, 3}.",
+  "explanation": "a.difference(b) returns the items in a that are not in b: {1, 3}.",
   "source": "gemini"
  },
  {
@@ -20592,7 +20592,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "discard() removes an element if present and safely does nothing if it is missing.",
+  "explanation": "discard() removes an item if it is there, and does nothing if it is missing.",
   "source": "gemini"
  },
  {
@@ -20610,7 +20610,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "remove() raises a KeyError if the element is absent, whereas discard() ignores missing elements.",
+  "explanation": "remove() raises a KeyError when the item is missing. discard() does not.",
   "source": "gemini"
  },
  {
@@ -20628,7 +20628,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "difference_update() removes elements found in b from set a in place, leaving {1, 3}.",
+  "explanation": "difference_update() removes the items of b from set a in place, leaving {1, 3}.",
   "source": "gemini"
  },
  {
@@ -20644,7 +20644,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "set.pop() removes and returns an element from the set (raising KeyError if empty).",
+  "explanation": "set.pop() removes and returns an item from the set (KeyError if the set is empty).",
   "source": "gemini"
  },
  {
@@ -20660,7 +20660,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "a.difference(b) is {1} while b.difference(a) is {3}, so they are not equal.",
+  "explanation": "a.difference(b) is {1} and b.difference(a) is {3}, so the two are not equal.",
   "source": "gemini"
  },
  {
@@ -20676,7 +20676,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "set.remove(x) raises KeyError if x is not a member of the set.",
+  "explanation": "set.remove(x) raises KeyError when x is not in the set.",
   "source": "gemini"
  },
  {
@@ -20694,7 +20694,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "intersection() returns the common elements present in both sets: {2, 3}.",
+  "explanation": "intersection() returns the items in both sets: {2, 3}.",
   "source": "gemini"
  },
  {
@@ -20712,7 +20712,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "symmetric_difference() returns elements in either set a or set b, but not both: {1, 4}.",
+  "explanation": "symmetric_difference() returns the items in a or in b, but not in both: {1, 4}.",
   "source": "gemini"
  },
  {
@@ -20730,7 +20730,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Every element of a is in b, so a.issubset(b) is True.",
+  "explanation": "Every item of a is in b, so a.issubset(b) is True.",
   "source": "gemini"
  },
  {
@@ -20748,14 +20748,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "isdisjoint() is True only when sets have no elements in common; sharing 2 makes it False.",
+  "explanation": "isdisjoint() is True only when the sets share no items. Sharing 2 makes it False.",
   "source": "gemini"
  },
  {
   "id": "q1168",
   "video_number": 29,
   "video_title": "#029 - Set Methods Part Three",
-  "question": "issuperset() returns True if the set contains all elements of the other set.",
+  "question": "issuperset() returns True if the set holds all the elements of the other set.",
   "code": "a = {1, 2, 3}\nb = {1, 3}\nprint(a.issuperset(b))",
   "type": "true_false",
   "options": [
@@ -20796,7 +20796,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Disjoint sets share no elements, and two empty sets share none, returning True.",
+  "explanation": "Two empty sets share no items, so the result is True.",
   "source": "gemini"
  },
  {
@@ -20832,14 +20832,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Accessing scores[\"math\"] retrieves the value associated with the key \"math\", which is 95.",
+  "explanation": "scores[\"math\"] reads the value stored under the key \"math\", which is 95.",
   "source": "gemini"
  },
  {
   "id": "q1173",
   "video_number": 30,
   "video_title": "#030 - Dictionary",
-  "question": "What happens when you assign a value to an existing key in a dictionary?",
+  "question": "A value is assigned to a key that already exists in a dictionary. What happens?",
   "code": "d = {\"a\": 1}\nd[\"a\"] = 2\nprint(d[\"a\"])",
   "type": "multiple_choice",
   "options": [
@@ -20850,14 +20850,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Assigning to an existing key updates its value in place to 2.",
+  "explanation": "Assigning to an existing key changes its value to 2 in place.",
   "source": "gemini"
  },
  {
   "id": "q1174",
   "video_number": 30,
   "video_title": "#030 - Dictionary",
-  "question": "Which data type cannot be used as a dictionary key because keys must be immutable/hashable?",
+  "question": "Which data type cannot be a dictionary key, because keys must be immutable and hashable?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -20868,14 +20868,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 3,
   "difficulty": "hard",
-  "explanation": "Dictionary keys must be hashable/immutable; a list is mutable/unhashable and raises TypeError if used as a key.",
+  "explanation": "Dictionary keys must be hashable and immutable. A list is mutable, so using it as a key raises TypeError.",
   "source": "gemini"
  },
  {
   "id": "q1175",
   "video_number": 30,
   "video_title": "#030 - Dictionary",
-  "question": "Dictionary values can be of any data type, including lists or other dictionaries.",
+  "question": "Dictionary values can be any data type, including lists or other dictionaries.",
   "code": "profile = {\"skills\": [\"Python\", \"SQL\"]}",
   "type": "true_false",
   "options": [
@@ -20891,7 +20891,7 @@ const PLAYLIST_BANK = [
   "id": "q1176",
   "video_number": 30,
   "video_title": "#030 - Dictionary",
-  "question": "Accessing a missing key with square brackets d[\"missing\"] returns None without raising an error.",
+  "question": "Looking up a missing key with square brackets, d[\"missing\"], returns None without an error.",
   "code": "d = {\"a\": 1}\nprint(d[\"missing\"])",
   "type": "true_false",
   "options": [
@@ -20900,7 +20900,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Subscript lookup d[\"missing\"] raises a KeyError when the key is not found.",
+  "explanation": "d[\"missing\"] raises a KeyError when the key is not found.",
   "source": "gemini"
  },
  {
@@ -20934,14 +20934,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "The clear() method removes all items from the dictionary, leaving an empty dictionary {}.",
+  "explanation": "clear() removes every item and leaves an empty dictionary {}.",
   "source": "gemini"
  },
  {
   "id": "q1179",
   "video_number": 31,
   "video_title": "#031 - Dictionary Methods Part One",
-  "question": "Which method returns a view object containing all the keys in a dictionary?",
+  "question": "Which method returns a view object with all the keys of a dictionary?",
   "code": "user = {\"name\": \"Osama\", \"age\": 36}\nprint(user.keys())",
   "type": "multiple_choice",
   "options": [
@@ -20970,7 +20970,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "The update() method adds the \"age\": 36 pair to user, so user[\"age\"] evaluates to 36.",
+  "explanation": "update() adds the \"age\": 36 pair to user, so user[\"age\"] is 36.",
   "source": "gemini"
  },
  {
@@ -20988,7 +20988,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "copy() creates a separate dictionary object, so adding \"country\" to original does not add it to b.",
+  "explanation": "copy() makes a separate dictionary, so adding \"country\" to original does not add it to b.",
   "source": "gemini"
  },
  {
@@ -21011,7 +21011,7 @@ const PLAYLIST_BANK = [
   "id": "q1183",
   "video_number": 31,
   "video_title": "#031 - Dictionary Methods Part One",
-  "question": "Adding a new key-value pair with update() modifies the original dictionary in place.",
+  "question": "Adding a key-value pair with update() changes the original dictionary in place.",
   "code": "d = {\"a\": 1}\nd.update({\"b\": 2})\nprint(len(d) == 2)",
   "type": "true_false",
   "options": [
@@ -21020,14 +21020,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "The update() method mutates the dictionary directly by adding new key-value pairs or updating existing keys.",
+  "explanation": "update() changes the dictionary itself, adding new pairs or changing existing keys.",
   "source": "gemini"
  },
  {
   "id": "q1184",
   "video_number": 31,
   "video_title": "#031 - Dictionary Methods Part One",
-  "question": "Assigning a new variable directly with b = a creates an independent copy that ignores changes made through a.",
+  "question": "Assigning b = a directly creates an independent copy. Changes made through a do not show in b.",
   "code": "a = {\"x\": 10}\nb = a\na[\"x\"] = 20\nprint(b[\"x\"] == 10)",
   "type": "true_false",
   "options": [
@@ -21036,7 +21036,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Direct assignment binds b to the same dictionary object as a, so b[\"x\"] becomes 20 rather than 10.",
+  "explanation": "b = a points b at the same dictionary as a, so b[\"x\"] becomes 20, not 10.",
   "source": "gemini"
  },
  {
@@ -21054,7 +21054,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Because \"name\" is already present, setdefault() returns its existing value \"Ahmed\" without overwriting it.",
+  "explanation": "\"name\" already exists, so setdefault() returns its value \"Ahmed\" and does not overwrite it.",
   "source": "gemini"
  },
  {
@@ -21072,7 +21072,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "dict.fromkeys() creates a new dictionary using each item in keys as a key mapped to the given value 0.",
+  "explanation": "dict.fromkeys() makes a new dictionary with each item of keys as a key, mapped to the value 0.",
   "source": "gemini"
  },
  {
@@ -21090,14 +21090,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "popitem() removes and returns the last inserted (key, value) item from the dictionary as a tuple.",
+  "explanation": "popitem() removes and returns the last inserted (key, value) pair as a tuple.",
   "source": "gemini"
  },
  {
   "id": "q1188",
   "video_number": 32,
   "video_title": "#032 - Dictionary Methods Part Two",
-  "question": "What does this snippet output when setdefault() is called on a missing key?",
+  "question": "What does this code print when setdefault() is called on a missing key?",
   "code": "user = {\"name\": \"Osama\"}\nres = user.setdefault(\"age\", 36)\nprint(res, user[\"age\"])",
   "type": "multiple_choice",
   "options": [
@@ -21108,7 +21108,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Since \"age\" is missing, setdefault() inserts \"age\": 36 into user and returns 36.",
+  "explanation": "\"age\" is missing, so setdefault() adds \"age\": 36 to user and returns 36.",
   "source": "gemini"
  },
  {
@@ -21140,14 +21140,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "When no default value is passed to dict.fromkeys(), each key defaults to None.",
+  "explanation": "With no default value, dict.fromkeys() sets each key to None.",
   "source": "gemini"
  },
  {
   "id": "q1191",
   "video_number": 32,
   "video_title": "#032 - Dictionary Methods Part Two",
-  "question": "After popitem() removes the last item from a dictionary, that item remains in the dictionary.",
+  "question": "After popitem() removes the last item from a dictionary, that item stays in the dictionary.",
   "code": "d = {\"a\": 1, \"b\": 2}\nd.popitem()\nprint(\"b\" in d)",
   "type": "true_false",
   "options": [
@@ -21156,7 +21156,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "popitem() deletes the returned last item from the dictionary, so \"b\" is no longer in d.",
+  "explanation": "popitem() deletes the pair it returns, so \"b\" is no longer in d.",
   "source": "gemini"
  },
  {
@@ -21174,7 +21174,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "The equality operator == returns True when both sides have equal values.",
+  "explanation": "The == operator returns True when both sides have equal values.",
   "source": "gemini"
  },
  {
@@ -21192,7 +21192,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "The != operator evaluates to True when the left and right operands are not equal.",
+  "explanation": "The != operator is True when the two sides are not equal.",
   "source": "gemini"
  },
  {
@@ -21228,7 +21228,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "100 is less than 200 (True), while 100 is neither less than nor equal to 40 (False).",
+  "explanation": "100 is less than 200 (True), and 100 is neither less than nor equal to 40 (False).",
   "source": "gemini"
  },
  {
@@ -21244,7 +21244,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Comparison expressions evaluate to True or False, which are bool values.",
+  "explanation": "Comparisons give True or False, which are bool values.",
   "source": "gemini"
  },
  {
@@ -21260,14 +21260,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Since 100 equals 100, the not-equal comparison 100 != 100 is False.",
+  "explanation": "100 equals 100, so 100 != 100 is False.",
   "source": "gemini"
  },
  {
   "id": "q1198",
   "video_number": 36,
   "video_title": "#036 - Comparison Operators",
-  "question": "The operator <= is True only when the left operand is strictly less than the right operand, not when they are equal.",
+  "question": "The operator <= is True only when the left value is strictly less than the right one. It is not True when they are equal.",
   "code": "print(100 <= 100)",
   "type": "true_false",
   "options": [
@@ -21276,14 +21276,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Less-than-or-equal (<=) is True if the left value is smaller OR equal, so 100 <= 100 is True.",
+  "explanation": "<= is True when the left value is smaller or equal, so 100 <= 100 is True.",
   "source": "gemini"
  },
  {
   "id": "q1199",
   "video_number": 47,
   "video_title": "#047 - Loop - While and Else",
-  "question": "What happens in a while loop if its condition always stays True and the loop variable never changes?",
+  "question": "A while loop's condition always stays True and the loop variable never changes. What happens?",
   "code": "a = 0\nwhile a < 10:\n    print(a)",
   "type": "multiple_choice",
   "options": [
@@ -21294,7 +21294,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Because a stays 0 and 0 < 10 remains True, the loop repeats endlessly.",
+  "explanation": "a stays 0, so 0 < 10 stays True and the loop repeats forever.",
   "source": "gemini"
  },
  {
@@ -21312,7 +21312,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "The compound assignment a += 1 increments a by 1 (equivalent to a = a + 1).",
+  "explanation": "a += 1 adds 1 to a (the same as a = a + 1).",
   "source": "gemini"
  },
  {
@@ -21330,7 +21330,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "The loop runs while a < 15, printing 0 through 14 and stopping once a reaches 15.",
+  "explanation": "The loop runs while a < 15, printing 0 to 14, and stops once a reaches 15.",
   "source": "gemini"
  },
  {
@@ -21348,7 +21348,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Once the while condition a < 3 becomes False, the else block runs and prints \"Loop is Done\".",
+  "explanation": "When the while condition a < 3 turns False, the else block runs and prints \"Loop is Done\".",
   "source": "gemini"
  },
  {
@@ -21371,7 +21371,7 @@ const PLAYLIST_BANK = [
   "id": "q1204",
   "video_number": 47,
   "video_title": "#047 - Loop - While and Else",
-  "question": "In while a < 15:, when a becomes 15, the loop condition is still True.",
+  "question": "In while a < 15:, once a becomes 15 the loop condition is still True.",
   "code": "a = 15\nprint(a < 15)",
   "type": "true_false",
   "options": [
@@ -21380,14 +21380,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "15 is not strictly less than 15, so 15 < 15 is False.",
+  "explanation": "15 is not less than 15, so 15 < 15 is False.",
   "source": "gemini"
  },
  {
   "id": "q1205",
   "video_number": 47,
   "video_title": "#047 - Loop - While and Else",
-  "question": "An else block attached to a while loop runs when the loop condition becomes False.",
+  "question": "An else block on a while loop runs when the loop condition becomes False.",
   "code": "a = 5\nwhile a < 5:\n    a += 1\nelse:\n    print(\"Done\")",
   "type": "true_false",
   "options": [
@@ -21396,7 +21396,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Because the while condition is already False, the loop body is skipped and the else clause executes.",
+  "explanation": "The while condition is already False, so the loop body is skipped and the else clause runs.",
   "source": "gemini"
  },
  {
@@ -21414,7 +21414,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Python uses the for keyword along with in to iterate over an iterable.",
+  "explanation": "Python uses for with in to loop over an iterable.",
   "source": "gemini"
  },
  {
@@ -21432,7 +21432,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "A remainder of 0 when divided by 2 (n % 2 == 0) indicates an even number.",
+  "explanation": "A remainder of 0 when you divide by 2 (n % 2 == 0) means the number is even.",
   "source": "gemini"
  },
  {
@@ -21450,7 +21450,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Strings are iterable in Python, so a for loop visits each character in turn.",
+  "explanation": "Strings are iterable, so a for loop visits each character in turn.",
   "source": "gemini"
  },
  {
@@ -21468,7 +21468,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Even numbers 2 and 4 print \" Even\", and after the loop finishes, the else block prints \"Loop Is Finished\".",
+  "explanation": "The even numbers 2 and 4 print \" Even\", and after the loop the else block prints \"Loop Is Finished\".",
   "source": "gemini"
  },
  {
@@ -21484,7 +21484,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "For loops work across iterables like lists, strings, dictionaries, and more.",
+  "explanation": "A for loop works on lists, strings, dictionaries and other iterables.",
   "source": "gemini"
  },
  {
@@ -21500,7 +21500,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "In a for loop, the else block runs when the loop finishes iterating through the iterable, regardless of whether an inner if branch ran.",
+  "explanation": "In a for loop, the else block runs when the loop finishes the iterable. It runs whether or not an inner if branch ran.",
   "source": "gemini"
  },
  {
@@ -21523,7 +21523,7 @@ const PLAYLIST_BANK = [
   "id": "q1213",
   "video_number": 55,
   "video_title": "#055 - Loop Advanced Dictionary",
-  "question": "What does iterating directly over a dictionary with for skill in mySkills: yield by default?",
+  "question": "What does looping straight over a dictionary with for skill in mySkills: give you by default?",
   "code": "mySkills = {\"HTML\": \"80%\", \"CSS\": \"90%\"}\nfor skill in mySkills:\n    print(skill)",
   "type": "multiple_choice",
   "options": [
@@ -21541,7 +21541,7 @@ const PLAYLIST_BANK = [
   "id": "q1214",
   "video_number": 55,
   "video_title": "#055 - Loop Advanced Dictionary",
-  "question": "Which dictionary method is used in for skill_key, skill_progress in mySkills.items(): to unpack keys and values?",
+  "question": "Which dictionary method unpacks keys and values in for skill_key, skill_progress in mySkills.items():?",
   "code": "mySkills = {\"HTML\": \"80%\", \"CSS\": \"90%\"}\nfor k, v in mySkills.items():\n    print(k, v)",
   "type": "multiple_choice",
   "options": [
@@ -21552,14 +21552,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "easy",
-  "explanation": "The items() method provides key-value pairs that can be unpacked into two loop variables.",
+  "explanation": "items() gives key-value pairs you can unpack into two loop variables.",
   "source": "gemini"
  },
  {
   "id": "q1215",
   "video_number": 55,
   "video_title": "#055 - Loop Advanced Dictionary",
-  "question": "How is a value accessed from mySkills using the loop key variable skill?",
+  "question": "How do you read a value from mySkills using the loop key variable skill?",
   "code": "mySkills = {\"HTML\": \"80%\", \"CSS\": \"90%\"}\nfor skill in mySkills:\n    print(mySkills[skill])",
   "type": "multiple_choice",
   "options": [
@@ -21588,14 +21588,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "The outer loop unpacks each top-level key and inner dictionary, and the inner loop unpacks each inner key and value.",
+  "explanation": "The outer loop unpacks each top-level key and its inner dictionary. The inner loop unpacks each inner key and value.",
   "source": "gemini"
  },
  {
   "id": "q1217",
   "video_number": 55,
   "video_title": "#055 - Loop Advanced Dictionary",
-  "question": "In for skill_key, skill_progress in mySkills.items():, the variable names skill_key and skill_progress are fixed Python keywords.",
+  "question": "In for skill_key, skill_progress in mySkills.items():, the names skill_key and skill_progress are fixed Python keywords.",
   "code": "d = {\"JS\": \"70%\"}\nfor a, b in d.items():\n    print(a, b)",
   "type": "true_false",
   "options": [
@@ -21604,14 +21604,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "The unpacking variable names in a for loop are user-chosen identifiers, not fixed keywords.",
+  "explanation": "The unpacking variable names in a for loop are names you choose. They are not fixed keywords.",
   "source": "gemini"
  },
  {
   "id": "q1218",
   "video_number": 55,
   "video_title": "#055 - Loop Advanced Dictionary",
-  "question": "When looping with for key, val in mySkills.items():, you already have val directly without needing mySkills[key].",
+  "question": "When you loop with for key, val in mySkills.items():, val already holds the value. You do not need mySkills[key].",
   "code": "mySkills = {\"PHP\": \"80%\"}\nfor key, val in mySkills.items():\n    print(val == \"80%\")",
   "type": "true_false",
   "options": [
@@ -21620,14 +21620,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "items() yields both key and value directly, so val already holds \"80%\".",
+  "explanation": "items() gives both key and value, so val already holds \"80%\".",
   "source": "gemini"
  },
  {
   "id": "q1219",
   "video_number": 55,
   "video_title": "#055 - Loop Advanced Dictionary",
-  "question": "When a dictionary's value is itself a dictionary, calling .items() on main_value lets an inner loop iterate over its child keys and values.",
+  "question": "A dictionary value is itself a dictionary. Calling .items() on main_value lets an inner loop walk its child keys and values.",
   "code": "d = {\"HTML\": {\"Main\": \"80%\"}}\nfor _, inner in d.items():\n    for ck, cv in inner.items():\n        print(ck, cv)",
   "type": "true_false",
   "options": [
@@ -21636,7 +21636,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Since inner is a dictionary, inner.items() yields its (child_key, child_value) pairs.",
+  "explanation": "inner is a dictionary, so inner.items() gives its (child_key, child_value) pairs.",
   "source": "gemini"
  },
  {
@@ -21654,14 +21654,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Python defines functions using the def keyword followed by the function name and parentheses.",
+  "explanation": "Python defines a function with def, then the function name, then parentheses.",
   "source": "gemini"
  },
  {
   "id": "q1221",
   "video_number": 56,
   "video_title": "#056 - Function And Return",
-  "question": "What does a function return if it does not contain a return statement?",
+  "question": "What does a function return if it has no return statement?",
   "code": "def say_hello():\n    print(\"Hello\")\n\nresult = say_hello()\nprint(result)",
   "type": "multiple_choice",
   "options": [
@@ -21672,7 +21672,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "easy",
-  "explanation": "When a function finishes without an explicit return statement, it automatically returns None.",
+  "explanation": "A function with no explicit return statement returns None automatically.",
   "source": "gemini"
  },
  {
@@ -21690,14 +21690,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "medium",
-  "explanation": "The function returns the string, which is stored in dataFromFunction and then printed.",
+  "explanation": "The function returns the string. It is stored in dataFromFunction and then printed.",
   "source": "gemini"
  },
  {
   "id": "q1223",
   "video_number": 56,
   "video_title": "#056 - Function And Return",
-  "question": "What happens when code is placed immediately after a return statement inside the same block?",
+  "question": "Code sits right after a return statement in the same block. What happens?",
   "code": "def test():\n    return \"Done\"\n    print(\"After Return\")\n\nprint(test())",
   "type": "multiple_choice",
   "options": [
@@ -21708,14 +21708,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Executing return immediately exits the function, so any statements after it in that execution path do not run.",
+  "explanation": "return exits the function at once, so statements after it on that path do not run.",
   "source": "gemini"
  },
  {
   "id": "q1224",
   "video_number": 56,
   "video_title": "#056 - Function And Return",
-  "question": "Defining a function with def runs its code immediately without needing to call it.",
+  "question": "Defining a function with def runs its code at once, without calling it.",
   "code": "def greet():\n    print(\"Hi\")",
   "type": "true_false",
   "options": [
@@ -21724,7 +21724,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "A function body only executes when the function is called using parentheses, such as greet().",
+  "explanation": "A function body runs only when you call the function with parentheses, such as greet().",
   "source": "gemini"
  },
  {
@@ -21740,14 +21740,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Using return hands the value back to the caller instead of immediately printing it inside the function.",
+  "explanation": "return hands the value back to the caller. It does not print it inside the function.",
   "source": "gemini"
  },
  {
   "id": "q1226",
   "video_number": 56,
   "video_title": "#056 - Function And Return",
-  "question": "If a function uses print() instead of return, assigning the function call to a variable captures the printed text.",
+  "question": "A function uses print() instead of return. Assigning the function call to a variable captures the printed text.",
   "code": "def show():\n    print(\"Text\")\n\nx = show()\nprint(x == \"Text\")",
   "type": "true_false",
   "options": [
@@ -21756,7 +21756,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "print() writes to the console and returns None, so x is None rather than \"Text\".",
+  "explanation": "print() writes to the console and returns None, so x is None, not \"Text\".",
   "source": "gemini"
  },
  {
@@ -21774,7 +21774,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "The * operator unpacks the elements of myList so print() receives 1, 2, 3, 4 as individual arguments.",
+  "explanation": "The * operator unpacks myList, so print() gets 1, 2, 3, 4 as separate arguments.",
   "source": "gemini"
  },
  {
@@ -21792,14 +21792,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "A parameter prefixed with * collects a variable number of positional arguments into a tuple.",
+  "explanation": "A parameter with * collects any number of positional arguments into a tuple.",
   "source": "gemini"
  },
  {
   "id": "q1229",
   "video_number": 58,
   "video_title": "#058 - Function Packing, Unpacking Arguments",
-  "question": "What happens when a function defines 4 fixed parameters and is called with 5 arguments?",
+  "question": "A function defines 4 fixed parameters and is called with 5 arguments. What happens?",
   "code": "def say_hello(n1, n2, n3, n4):\n    print(n1)\n\nsay_hello(\"A\", \"B\", \"C\", \"D\", \"E\")",
   "type": "multiple_choice",
   "options": [
@@ -21810,7 +21810,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Without *args, passing more positional arguments than defined parameters raises a TypeError.",
+  "explanation": "Without *args, passing more positional arguments than the function defines raises a TypeError.",
   "source": "gemini"
  },
  {
@@ -21828,14 +21828,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "The first argument \"Ahmed\" binds to name, and the remaining 2 arguments are packed into the tuple skills.",
+  "explanation": "The first argument \"Ahmed\" goes into name. The other 2 arguments are packed into the tuple skills.",
   "source": "gemini"
  },
  {
   "id": "q1231",
   "video_number": 58,
   "video_title": "#058 - Function Packing, Unpacking Arguments",
-  "question": "Using *args allows a function to accept zero or more positional arguments without raising an argument-count error.",
+  "question": "*args lets a function take zero or more positional arguments without an argument-count error.",
   "code": "def count_items(*items):\n    print(len(items))\n\ncount_items()",
   "type": "true_false",
   "options": [
@@ -21851,7 +21851,7 @@ const PLAYLIST_BANK = [
   "id": "q1232",
   "video_number": 58,
   "video_title": "#058 - Function Packing, Unpacking Arguments",
-  "question": "The parameter name after * must always be args or Python will raise a SyntaxError.",
+  "question": "The parameter name after * must always be args, or Python raises a SyntaxError.",
   "code": "def show(*skills):\n    print(skills)\n\nshow(\"Python\")",
   "type": "true_false",
   "options": [
@@ -21876,7 +21876,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Since no extra positional arguments follow \"Osama\", skills defaults to an empty tuple ().",
+  "explanation": "No extra positional arguments follow \"Osama\", so skills is an empty tuple ().",
   "source": "gemini"
  },
  {
@@ -21894,14 +21894,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "easy",
-  "explanation": "Double asterisks  pack keyword arguments into a dictionary mapping parameter names to values.",
+  "explanation": "Double asterisks ** pack keyword arguments into a dictionary that maps parameter names to values.",
   "source": "gemini"
  },
  {
   "id": "q1235",
   "video_number": 61,
   "video_title": "#061 - Function Packing Unpacking Arguments Training's",
-  "question": "In what order must a regular parameter, *args, and **kwargs appear in a function definition?",
+  "question": "In what order must a regular parameter, *args and **kwargs appear in a function definition?",
   "code": "def show_skills(name, *skills, **skillsWithProgress):\n    pass",
   "type": "multiple_choice",
   "options": [
@@ -21912,14 +21912,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Standard positional parameters come first, followed by *args, and finally kwargs.",
+  "explanation": "Standard positional parameters come first, then *args, and finally **kwargs.",
   "source": "gemini"
  },
  {
   "id": "q1236",
   "video_number": 61,
   "video_title": "#061 - Function Packing Unpacking Arguments Training's",
-  "question": "How do you unpack a dictionary mySkills when passing it to a function expecting **skillsWithProgress?",
+  "question": "How do you unpack a dictionary mySkills when you pass it to a function that expects **skillsWithProgress?",
   "code": "def show(**skillsWithProgress):\n    print(skillsWithProgress[\"Go\"])\n\nmySkills = {\"Go\": \"80%\"}\nshow(**mySkills)",
   "type": "multiple_choice",
   "options": [
@@ -21930,14 +21930,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Prefixing a dictionary with  in a function call unpacks its key-value pairs as keyword arguments.",
+  "explanation": "A dictionary prefixed with ** in a function call unpacks its key-value pairs as keyword arguments.",
   "source": "gemini"
  },
  {
   "id": "q1237",
   "video_number": 61,
   "video_title": "#061 - Function Packing Unpacking Arguments Training's",
-  "question": "What happens if you pass a tuple myTuple WITHOUT * to def show(name, *skills):?",
+  "question": "A tuple myTuple is passed WITHOUT * to def show(name, *skills):. What happens?",
   "code": "def show(name, *skills):\n    print(len(skills))\n\nmyTuple = (\"Html\", \"CSS\", \"JS\")\nshow(\"Osama\", myTuple)",
   "type": "multiple_choice",
   "options": [
@@ -21948,7 +21948,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Without *, the entire tuple is passed as a single positional argument, so skills contains 1 element (the tuple itself).",
+  "explanation": "Without *, the whole tuple is passed as one positional argument, so skills holds 1 item (the tuple itself).",
   "source": "gemini"
  },
  {
@@ -21964,14 +21964,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "A single * unpacks only the dictionary's keys as positional arguments;  is required for keyword arguments.",
+  "explanation": "A single * unpacks only the dictionary's keys as positional arguments. ** is needed for keyword arguments.",
   "source": "gemini"
  },
  {
   "id": "q1239",
   "video_number": 61,
   "video_title": "#061 - Function Packing Unpacking Arguments Training's",
-  "question": "A function defined with (name, *skills, **skillsWithProgress) works even if no *skills or **skillsWithProgress are passed.",
+  "question": "A function defined as (name, *skills, **skillsWithProgress) still works when no *skills or **skillsWithProgress are passed.",
   "code": "def show(name, *skills, **skillsWithProgress):\n    print(name, skills, skillsWithProgress)\n\nshow(\"Osama\")",
   "type": "true_false",
   "options": [
@@ -21980,14 +21980,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Both *skills and skillsWithProgress are optional and default to () and {} respectively when omitted.",
+  "explanation": "Both *skills and **skillsWithProgress are optional. They default to () and {} when you leave them out.",
   "source": "gemini"
  },
  {
   "id": "q1240",
   "video_number": 61,
   "video_title": "#061 - Function Packing Unpacking Arguments Training's",
-  "question": "Inside a function receiving **skillsWithProgress, you can iterate through both keys and values using .items().",
+  "question": "Inside a function that receives **skillsWithProgress, you can walk both keys and values with .items().",
   "code": "def show(**kw):\n    for k, v in kw.items():\n        print(f\"{k} => {v}\")\n\nshow(Python=\"80%\")",
   "type": "true_false",
   "options": [
@@ -21996,7 +21996,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Because kw is a standard Python dictionary, kw.items() yields each key-value pair.",
+  "explanation": "kw is a normal Python dictionary, so kw.items() gives each key-value pair.",
   "source": "gemini"
  },
  {
@@ -22014,7 +22014,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Python's built-in open(filename, mode) function opens a file and returns a file object.",
+  "explanation": "Python's built-in open(filename, mode) opens a file and returns a file object.",
   "source": "gemini"
  },
  {
@@ -22032,7 +22032,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "os.getcwd() returns a string representing the current working directory.",
+  "explanation": "os.getcwd() returns a string with the current working directory.",
   "source": "gemini"
  },
  {
@@ -22050,14 +22050,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Read mode (\"r\") requires the file to already exist; otherwise Python raises FileNotFoundError.",
+  "explanation": "Read mode (\"r\") needs the file to exist already. Otherwise Python raises FileNotFoundError.",
   "source": "gemini"
  },
  {
   "id": "q1244",
   "video_number": 65,
   "video_title": "#065 - Files Handling Part One Intro",
-  "question": "In open(\"test.txt\", \"w\"), write mode creates the file if it does not already exist.",
+  "question": "In open(\"test.txt\", \"w\"), write mode creates the file if it does not exist yet.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -22066,7 +22066,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Write mode (\"w\") opens the file for writing and creates it automatically if missing.",
+  "explanation": "Write mode (\"w\") opens the file for writing and creates it if it is missing.",
   "source": "gemini"
  },
  {
@@ -22082,7 +22082,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Exclusive creation mode (\"x\") raises a FileExistsError if the target file already exists.",
+  "explanation": "Create mode (\"x\") raises a FileExistsError if the file already exists.",
   "source": "gemini"
  },
  {
@@ -22098,7 +22098,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "abspath(file) gives the script's full path, and dirname() extracts its parent folder.",
+  "explanation": "abspath(__file__) gives the script's full path. dirname() takes its parent folder.",
   "source": "gemini"
  },
  {
@@ -22116,7 +22116,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "strftime() formats a date or datetime object into a string using format directives.",
+  "explanation": "strftime() turns a date or datetime object into a string, using format directives.",
   "source": "gemini"
  },
  {
@@ -22134,7 +22134,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "easy",
-  "explanation": "%B formats the month as its full English name (October), whereas %b gives the abbreviated name (Oct).",
+  "explanation": "%B gives the full month name (October). %b gives the short name (Oct).",
   "source": "gemini"
  },
  {
@@ -22152,7 +22152,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "%a produces the short weekday name (Mon) while %A produces the full weekday name (Monday).",
+  "explanation": "%a gives the short weekday name (Mon). %A gives the full name (Monday).",
   "source": "gemini"
  },
  {
@@ -22170,14 +22170,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "%d gives the zero-padded day (25), %B gives the full month name (October), and %Y gives the 4-digit year (1982).",
+  "explanation": "%d gives the zero-padded day (25), %B the full month name (October), and %Y the 4-digit year (1982).",
   "source": "gemini"
  },
  {
   "id": "q1251",
   "video_number": 80,
   "video_title": "#080 - Date And Time Format Date",
-  "question": "In strftime(), %d represents the day of the month as a two-digit number.",
+  "question": "In strftime(), %d gives the day of the month as a two-digit number.",
   "code": "import datetime\nd = datetime.datetime(1982, 10, 25)\nprint(d.strftime(\"%d\") == \"25\")",
   "type": "true_false",
   "options": [
@@ -22186,7 +22186,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "%d formats the day of the month from 01 to 31.",
+  "explanation": "%d gives the day of the month, from 01 to 31.",
   "source": "gemini"
  },
  {
@@ -22202,14 +22202,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Lowercase %y outputs the two-digit year without century (82); uppercase %Y outputs the 4-digit year (1982).",
+  "explanation": "Lowercase %y gives the two-digit year (82). Uppercase %Y gives the 4-digit year (1982).",
   "source": "gemini"
  },
  {
   "id": "q1253",
   "video_number": 80,
   "video_title": "#080 - Date And Time Format Date",
-  "question": "You can combine multiple directives and custom separators like / or - inside a single strftime() format string.",
+  "question": "You can combine several directives and custom separators like / or - in one strftime() format string.",
   "code": "import datetime\nd = datetime.datetime(1982, 10, 25)\nprint(d.strftime(\"%d/%B/%Y\") == \"25/October/1982\")",
   "type": "true_false",
   "options": [
@@ -22218,14 +22218,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Literal characters such as slashes or dashes in the format string are preserved alongside replaced directives.",
+  "explanation": "Literal characters such as slashes or dashes in the format string are kept as they are.",
   "source": "gemini"
  },
  {
   "id": "q1254",
   "video_number": 85,
   "video_title": "#085 - Decorators - Practical Speed Test",
-  "question": "Which module is imported in the speed test decorator example to measure execution time?",
+  "question": "Which module does the speed test decorator example import to measure execution time?",
   "code": "from time import time",
   "type": "multiple_choice",
   "options": [
@@ -22236,7 +22236,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "The time function from Python's built-in time module returns timestamps used to compute elapsed duration.",
+  "explanation": "The time function in Python's built-in time module returns timestamps you use to work out elapsed time.",
   "source": "gemini"
  },
  {
@@ -22254,14 +22254,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "easy",
-  "explanation": "Python uses the @decorator_name syntax immediately above a function definition to wrap it.",
+  "explanation": "Python puts @decorator_name on the line just above a function definition to wrap it.",
   "source": "gemini"
  },
  {
   "id": "q1256",
   "video_number": 85,
   "video_title": "#085 - Decorators - Practical Speed Test",
-  "question": "Why should a decorator's nestedFunc accept *numbers (or *args) when decorating functions with varying parameter counts?",
+  "question": "Why should a decorator's nestedFunc accept *numbers (or *args) when it decorates functions with different parameter counts?",
   "code": "def myDecorator(func):\n    def nestedFunc(*numbers):\n        func(*numbers)\n    return nestedFunc",
   "type": "multiple_choice",
   "options": [
@@ -22272,7 +22272,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Using *numbers in both the wrapper definition and the inner func(*numbers) call forwards any number of positional arguments.",
+  "explanation": "Using *numbers in the wrapper definition and in the inner func(*numbers) call forwards any number of positional arguments.",
   "source": "gemini"
  },
  {
@@ -22297,7 +22297,7 @@ const PLAYLIST_BANK = [
   "id": "q1258",
   "video_number": 85,
   "video_title": "#085 - Decorators - Practical Speed Test",
-  "question": "A decorator function takes another function as its argument and returns a wrapper function.",
+  "question": "A decorator function takes another function as its argument. It returns a wrapper function.",
   "code": "def myDecorator(func):\n    def nestedFunc():\n        func()\n    return nestedFunc",
   "type": "true_false",
   "options": [
@@ -22306,14 +22306,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Decorators accept a target function and return an inner wrapper function that adds behavior around calling it.",
+  "explanation": "A decorator takes a target function and returns an inner wrapper that adds behavior around the call.",
   "source": "gemini"
  },
  {
   "id": "q1259",
   "video_number": 85,
   "video_title": "#085 - Decorators - Practical Speed Test",
-  "question": "If a decorator wrapper defines only two fixed parameters (num1, num2), calling the decorated function with three arguments succeeds.",
+  "question": "A decorator wrapper defines only two fixed parameters (num1, num2). Calling the decorated function with three arguments succeeds.",
   "code": "def dec(func):\n    def wrap(a, b):\n        func(a, b)\n    return wrap\n\n@dec\ndef add(a, b, c):\n    print(a + b + c)",
   "type": "true_false",
   "options": [
@@ -22322,14 +22322,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Calling add(1, 2, 3) invokes wrap(1, 2, 3), which raises a TypeError because wrap only accepts 2 arguments.",
+  "explanation": "add(1, 2, 3) calls wrap(1, 2, 3), which raises a TypeError because wrap takes only 2 arguments.",
   "source": "gemini"
  },
  {
   "id": "q1260",
   "video_number": 85,
   "video_title": "#085 - Decorators - Practical Speed Test",
-  "question": "Inside a decorator wrapper using *numbers, you can loop over numbers to validate every argument before calling func(*numbers).",
+  "question": "Inside a decorator wrapper using *numbers, you can loop over numbers to check every argument before calling func(*numbers).",
   "code": "def dec(func):\n    def wrap(*numbers):\n        for n in numbers:\n            if n < 0:\n                print(\"Negative Found\")\n        func(*numbers)\n    return wrap",
   "type": "true_false",
   "options": [
@@ -22338,7 +22338,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Because numbers is a tuple of all passed positional arguments, the wrapper can inspect each element before forwarding them.",
+  "explanation": "numbers is a tuple of all the positional arguments passed, so the wrapper can check each one before forwarding them.",
   "source": "gemini"
  },
  {
@@ -22356,7 +22356,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "\\d matches any decimal digit (0-9).",
+  "explanation": "\\d matches any digit from 0 to 9.",
   "source": "gemini"
  },
  {
@@ -22374,7 +22374,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "\\s matches whitespace characters such as spaces, tabs, and line breaks.",
+  "explanation": "\\s matches whitespace characters such as spaces, tabs and line breaks.",
   "source": "gemini"
  },
  {
@@ -22392,7 +22392,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Uppercase shorthand classes negate their lowercase counterparts: \\w matches word characters while \\W matches anything else.",
+  "explanation": "Uppercase shorthand classes are the opposite of lowercase ones. \\w matches word characters and \\W matches anything else.",
   "source": "gemini"
  },
  {
@@ -22410,14 +22410,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Each token matches one character in sequence: one digit (\\d), one space (\\s), and three word characters (\\w\\w\\w).",
+  "explanation": "Each token matches one character in order: one digit (\\d), one space (\\s), and three word characters (\\w\\w\\w).",
   "source": "gemini"
  },
  {
   "id": "q1265",
   "video_number": 95,
   "video_title": "#095 - Regular Expressions Part 1 Intro",
-  "question": "Regular expressions define search patterns used for tasks like validating emails, phone numbers, and IP addresses.",
+  "question": "Regular expressions define search patterns. They are used for tasks like checking emails, phone numbers and IP addresses.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -22426,7 +22426,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Regex patterns describe sequences of characters to match, search, or validate text formats.",
+  "explanation": "A regex pattern describes a sequence of characters to match, search or check in text.",
   "source": "gemini"
  },
  {
@@ -22458,7 +22458,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "\\w includes ASCII letters (a-z, A-Z), digits (0-9), and the underscore (_).",
+  "explanation": "\\w includes ASCII letters (a-z, A-Z), digits (0-9) and the underscore (_).",
   "source": "gemini"
  },
  {
@@ -22476,7 +22476,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "The + quantifier matches one or more repetitions of the preceding token.",
+  "explanation": "The + quantifier matches one or more repeats of the token before it.",
   "source": "gemini"
  },
  {
@@ -22494,7 +22494,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "easy",
-  "explanation": "The ? quantifier marks the preceding element as optional (zero or one time).",
+  "explanation": "The ? quantifier makes the element before it optional (zero or one time).",
   "source": "gemini"
  },
  {
@@ -22512,7 +22512,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "A single number in curly braces {n} requires an exact match of n repetitions (here, 3 digits).",
+  "explanation": "A single number in curly braces {n} needs exactly n repeats (here, 3 digits).",
   "source": "gemini"
  },
  {
@@ -22530,7 +22530,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "The range quantifier {min,max} matches from min (2) up to max (4) repetitions.",
+  "explanation": "The range quantifier {min,max} matches from min (2) up to max (4) repeats.",
   "source": "gemini"
  },
  {
@@ -22546,14 +22546,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": " allows 0, 1, or many occurrences of the preceding item.",
+  "explanation": "The * quantifier allows 0, 1 or many occurrences of the item before it.",
   "source": "gemini"
  },
  {
   "id": "q1273",
   "video_number": 96,
   "video_title": "#096 - Regular Expressions Part 2 Quantifiers",
-  "question": "In a regex quantifier {2,}, omitting the upper bound means at most 2 repetitions.",
+  "question": "In a regex quantifier {2,}, leaving out the upper bound means at most 2 repetitions.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -22562,14 +22562,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "{2,} means at least 2 repetitions (2 or more), with no upper limit.",
+  "explanation": "{2,} means at least 2 repeats (2 or more), with no upper limit.",
   "source": "gemini"
  },
  {
   "id": "q1274",
   "video_number": 96,
   "video_title": "#096 - Regular Expressions Part 2 Quantifiers",
-  "question": "The pattern \\d{3}\\s\\d{4}-\\d{3} matches a phone segment structured as 3 digits, a space, 4 digits, a hyphen, and 3 digits.",
+  "question": "The pattern \\d{3}\\s\\d{4}-\\d{3} matches a phone segment built as 3 digits, a space, 4 digits, a hyphen and 3 digits.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -22578,7 +22578,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Each group matches its exact count and literal separator in sequence.",
+  "explanation": "Each group matches its exact count and its literal separator, in order.",
   "source": "gemini"
  },
  {
@@ -22596,7 +22596,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Square brackets define a character set; [a-z] matches any single lowercase letter in that range.",
+  "explanation": "Square brackets define a character set. [a-z] matches any single lowercase letter in that range.",
   "source": "gemini"
  },
  {
@@ -22614,14 +22614,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "[0-9] matches any single digit character from 0 through 9.",
+  "explanation": "[0-9] matches any single digit from 0 through 9.",
   "source": "gemini"
  },
  {
   "id": "q1277",
   "video_number": 97,
   "video_title": "#097 - Regular Expressions Part 3 Characters Classes Training's",
-  "question": "What does placing ^ as the first character inside square brackets, such as [^a-z], do?",
+  "question": "What does a ^ as the first character inside square brackets, such as [^a-z], do?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -22632,7 +22632,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "A leading ^ inside [...] negates the set, matching any character outside the listed range.",
+  "explanation": "A ^ as the first character inside [...] negates the set, matching any character outside the range.",
   "source": "gemini"
  },
  {
@@ -22657,7 +22657,7 @@ const PLAYLIST_BANK = [
   "id": "q1279",
   "video_number": 97,
   "video_title": "#097 - Regular Expressions Part 3 Characters Classes Training's",
-  "question": "A character class [...] matches one character from the specified set at that position.",
+  "question": "A character class [...] matches one character from the given set at that position.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -22666,7 +22666,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Without a quantifier, square brackets match a single character belonging to the allowed set.",
+  "explanation": "With no quantifier, square brackets match a single character from the allowed set.",
   "source": "gemini"
  },
  {
@@ -22682,14 +22682,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Negating [0-9] with ^ matches any single character that is NOT a digit.",
+  "explanation": "A negated [0-9], written [^0-9], matches any single character that is NOT a digit.",
   "source": "gemini"
  },
  {
   "id": "q1281",
   "video_number": 97,
   "video_title": "#097 - Regular Expressions Part 3 Characters Classes Training's",
-  "question": "Combining [a-z0-9] with {1,6} restricts the match to 1 to 6 characters from lowercase letters and digits.",
+  "question": "[a-z0-9] combined with {1,6} limits the match to 1 to 6 characters from lowercase letters and digits.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -22698,14 +22698,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Applying {1,6} to [a-z0-9] requires between 1 and 6 characters from that set.",
+  "explanation": "{1,6} after [a-z0-9] needs between 1 and 6 characters from that set.",
   "source": "gemini"
  },
  {
   "id": "q1282",
   "video_number": 98,
   "video_title": "#098 - Regular Expressions Part 4 Assertions & Email Pattern",
-  "question": "What does the ^ anchor represent outside square brackets at the start of a pattern?",
+  "question": "What does the ^ anchor mean outside square brackets, at the start of a pattern?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -22716,14 +22716,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "Outside [...], ^ asserts the beginning position of the string or line.",
+  "explanation": "Outside [...], ^ marks the start of the string or line.",
   "source": "gemini"
  },
  {
   "id": "q1283",
   "video_number": 98,
   "video_title": "#098 - Regular Expressions Part 4 Assertions & Email Pattern",
-  "question": "What does the $ anchor represent at the end of a regular expression pattern?",
+  "question": "What does the $ anchor mean at the end of a regular expression pattern?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -22734,7 +22734,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "The $ assertion matches the end boundary of the string or line.",
+  "explanation": "$ marks the end of the string or line.",
   "source": "gemini"
  },
  {
@@ -22752,14 +22752,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Placing ? after separators like space or hyphen lets the pattern match whether that separator is present once or omitted.",
+  "explanation": "A ? after separators like a space or a hyphen lets the pattern match with or without that separator.",
   "source": "gemini"
  },
  {
   "id": "q1285",
   "video_number": 98,
   "video_title": "#098 - Regular Expressions Part 4 Assertions & Email Pattern",
-  "question": "What does wrapping a pattern with both ^ at the beginning and $ at the end enforce?",
+  "question": "What does it enforce when a pattern has both ^ at the start and $ at the end?",
   "code": null,
   "type": "multiple_choice",
   "options": [
@@ -22770,14 +22770,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Anchoring with both ^ and $ requires the match to start at the beginning and end at the very end with no extra surrounding text.",
+  "explanation": "A pattern with ^ at the start and $ at the end must match the whole line, with no extra text around it.",
   "source": "gemini"
  },
  {
   "id": "q1286",
   "video_number": 98,
   "video_title": "#098 - Regular Expressions Part 4 Assertions & Email Pattern",
-  "question": "In an email pattern, @ separates the username portion from the domain portion.",
+  "question": "In an email pattern, @ separates the username part from the domain part.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -22786,14 +22786,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Standard email addresses consist of a local username part, an @ symbol, and a domain part.",
+  "explanation": "An email address has a username part, an @ symbol and a domain part.",
   "source": "gemini"
  },
  {
   "id": "q1287",
   "video_number": 98,
   "video_title": "#098 - Regular Expressions Part 4 Assertions & Email Pattern",
-  "question": "An unescaped dot . inside a regex pattern matches only a literal period character ..",
+  "question": "An unescaped dot . in a regex pattern matches only a literal period character ..",
   "code": null,
   "type": "true_false",
   "options": [
@@ -22802,14 +22802,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "In regex, an unescaped dot . is a wildcard for characters (other than newline), whereas \\. matches a literal dot.",
+  "explanation": "In regex, an unescaped dot . is a wildcard for any character except newline. \\. matches a literal dot.",
   "source": "gemini"
  },
  {
   "id": "q1288",
   "video_number": 98,
   "video_title": "#098 - Regular Expressions Part 4 Assertions & Email Pattern",
-  "question": "Using ^ and $ around a pattern rejects a line that has extra words before or after the target pattern.",
+  "question": "Using ^ and $ around a pattern rejects a line that has extra words before or after the target.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -22818,14 +22818,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "^ and $ anchor the match to line boundaries, so leading or trailing text fails to match.",
+  "explanation": "^ and $ anchor the match to the line ends, so extra text before or after fails to match.",
   "source": "gemini"
  },
  {
   "id": "q1289",
   "video_number": 101,
   "video_title": "#101 - Regular Expressions Part 7 Re Module Split & Sub",
-  "question": "Which function from Python's re module splits a string by a regex pattern?",
+  "question": "Which function in Python's re module splits a string by a regex pattern?",
   "code": "import re\nprint(re.split(r\"-\\s?\", \"A-B- C\"))",
   "type": "multiple_choice",
   "options": [
@@ -22836,14 +22836,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "re.split(pattern, string) splits a string wherever the regex pattern matches.",
+  "explanation": "re.split(pattern, string) splits a string wherever the pattern matches.",
   "source": "gemini"
  },
  {
   "id": "q1290",
   "video_number": 101,
   "video_title": "#101 - Regular Expressions Part 7 Re Module Split & Sub",
-  "question": "Which function from Python's re module replaces pattern matches with a replacement string?",
+  "question": "Which function in Python's re module replaces pattern matches with a replacement string?",
   "code": "import re\nprint(re.sub(r\"\\s\", \"-\", \"Learn Python\"))",
   "type": "multiple_choice",
   "options": [
@@ -22854,7 +22854,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "re.sub(pattern, repl, string) substitutes matches of pattern with repl.",
+  "explanation": "re.sub(pattern, repl, string) replaces pattern matches with repl.",
   "source": "gemini"
  },
  {
@@ -22872,7 +22872,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Passing a limit (maxsplit for re.split or count for re.sub) restricts how many matches are processed.",
+  "explanation": "A limit (maxsplit for re.split, count for re.sub) caps how many matches are handled.",
   "source": "gemini"
  },
  {
@@ -22890,7 +22890,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "With count=1, re.sub replaces only the first whitespace match with an underscore, leaving the second space unchanged.",
+  "explanation": "With count=1, re.sub replaces only the first space with an underscore and leaves the second space alone.",
   "source": "gemini"
  },
  {
@@ -22906,14 +22906,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "re.split() returns a list containing the resulting string segments.",
+  "explanation": "re.split() returns a list of the string pieces it made.",
   "source": "gemini"
  },
  {
   "id": "q1294",
   "video_number": 101,
   "video_title": "#101 - Regular Expressions Part 7 Re Module Split & Sub",
-  "question": "re.sub() modifies the original string in place instead of returning a new string.",
+  "question": "re.sub() does not change the original string in place. It returns a new string.",
   "code": "import re\norig = \"a b\"\nnew_s = re.sub(r\"\\s\", \"-\", orig)\nprint(orig == \"a b\")",
   "type": "true_false",
   "options": [
@@ -22922,14 +22922,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Strings are immutable in Python; re.sub() returns a new string and leaves the original unchanged.",
+  "explanation": "Strings are immutable, so re.sub() returns a new string and leaves the original alone.",
   "source": "gemini"
  },
  {
   "id": "q1295",
   "video_number": 101,
   "video_title": "#101 - Regular Expressions Part 7 Re Module Split & Sub",
-  "question": "In re.split(r\"(-)\", \"A-B\"), capturing parentheses around the delimiter include the matched separator in the returned list.",
+  "question": "In re.split(r\"(-)\", \"A-B\"), capturing parentheses around the delimiter put the matched separator in the returned list.",
   "code": "import re\nprint(re.split(r\"(-)\", \"A-B\"))",
   "type": "true_false",
   "options": [
@@ -22938,7 +22938,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "When a splitting pattern has capturing groups (...), the matched delimiter strings are included in the output list.",
+  "explanation": "When the splitting pattern has capturing groups (...), the matched delimiters also go into the output list.",
   "source": "gemini"
  },
  {
@@ -22954,14 +22954,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Python executes top-level statements in a module when it is first imported.",
+  "explanation": "Python runs a module's top-level statements when the module is first imported.",
   "source": "gemini"
  },
  {
   "id": "q1297",
   "video_number": 128,
   "video_title": "#128 - Advanced Lessons - name And \"main\"",
-  "question": "Functions defined in a module can still be imported and called even if the module uses if __name__ == \"__main__\":.",
+  "question": "Functions defined in a module can still be imported and called, even when the module uses if __name__ == \"__main__\":",
   "code": null,
   "type": "true_false",
   "options": [
@@ -22970,7 +22970,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "The name check only controls whether the guarded block runs; module-level functions remain available on import.",
+  "explanation": "The name check only decides whether the guarded block runs. Module-level functions are still available on import.",
   "source": "gemini"
  },
  {
@@ -22988,7 +22988,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "The timeit module measures execution time of small Python code snippets.",
+  "explanation": "The timeit module measures how long small pieces of Python code take to run.",
   "source": "gemini"
  },
  {
@@ -23006,7 +23006,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "easy",
-  "explanation": "timeit.timeit() runs the snippet 1,000,000 times by default and returns the elapsed time.",
+  "explanation": "timeit.timeit() runs the code 1,000,000 times by default and returns the elapsed time.",
   "source": "gemini"
  },
  {
@@ -23024,7 +23024,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "timeit.repeat() repeats the benchmark multiple times so you can compare results across runs.",
+  "explanation": "timeit.repeat() runs the benchmark several times so you can compare the results.",
   "source": "gemini"
  },
  {
@@ -23042,7 +23042,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "timeit.repeat() returns a list containing one timing float per repeat cycle (here, 4 values).",
+  "explanation": "timeit.repeat() returns a list with one timing float per repeat (here, 4 values).",
   "source": "gemini"
  },
  {
@@ -23058,7 +23058,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "timeit measures the execution duration of Python statements or expressions.",
+  "explanation": "timeit measures how long Python statements or expressions take to run.",
   "source": "gemini"
  },
  {
@@ -23074,14 +23074,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "Passing a code string to timeit.timeit() benchmarks executing that statement.",
+  "explanation": "Passing a code string to timeit.timeit() times that statement.",
   "source": "gemini"
  },
  {
   "id": "q1304",
   "video_number": 129,
   "video_title": "#129 - Advanced Lessons - Timing Your Code With Timeit",
-  "question": "Calling timeit.repeat(..., repeat=4) runs only a single timing experiment rather than 4 separate runs.",
+  "question": "Calling timeit.repeat(..., repeat=4) runs only one timing experiment instead of 4 separate runs.",
   "code": "import timeit\nprint(len(timeit.repeat(\"pass\", repeat=4)) == 1)",
   "type": "true_false",
   "options": [
@@ -23108,7 +23108,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Python's logging module provides structured event and error logging.",
+  "explanation": "Python's logging module gives you structured logging of events and errors.",
   "source": "gemini"
  },
  {
@@ -23126,7 +23126,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "logging.basicConfig() sets up the root logger's configuration.",
+  "explanation": "logging.basicConfig() sets up the root logger.",
   "source": "gemini"
  },
  {
@@ -23144,14 +23144,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "logging.warning() records a WARNING-level log message.",
+  "explanation": "logging.warning() writes a WARNING-level log message.",
   "source": "gemini"
  },
  {
   "id": "q1308",
   "video_number": 130,
   "video_title": "#130 - Advanced Lessons - Add Logging To Your Code",
-  "question": "Which placeholders are used in logging.basicConfig(format=...) to include the logger name, level name, and message?",
+  "question": "Which placeholders in logging.basicConfig(format=...) add the logger name, the level name and the message?",
   "code": "import logging\nfmt = \"%(name)s - %(levelname)s - %(message)s\"",
   "type": "multiple_choice",
   "options": [
@@ -23162,7 +23162,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Standard logging format attributes use %(name)s, %(levelname)s, and %(message)s.",
+  "explanation": "Log format attributes use %(name)s, %(levelname)s and %(message)s.",
   "source": "gemini"
  },
  {
@@ -23178,14 +23178,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Passing filename to basicConfig directs log output to that file.",
+  "explanation": "Passing filename to basicConfig sends the log output to that file.",
   "source": "gemini"
  },
  {
   "id": "q1310",
   "video_number": 130,
   "video_title": "#130 - Advanced Lessons - Add Logging To Your Code",
-  "question": "%(asctime)s in a log format string includes the timestamp of the log event.",
+  "question": "%(asctime)s in a log format string adds the time the log event happened.",
   "code": "import logging\nfmt = \"%(asctime)s => %(message)s\"",
   "type": "true_false",
   "options": [
@@ -23194,7 +23194,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "medium",
-  "explanation": "%(asctime)s formats the human-readable time when the LogRecord was created.",
+  "explanation": "%(asctime)s gives the time when the LogRecord was created.",
   "source": "gemini"
  },
  {
@@ -23210,7 +23210,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "A logging threshold filters out lower-severity levels like DEBUG and INFO.",
+  "explanation": "A logging threshold filters out lower levels like DEBUG and INFO.",
   "source": "gemini"
  },
  {
@@ -23228,7 +23228,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Python's built-in unittest module provides test cases and assertion methods.",
+  "explanation": "Python's built-in unittest module gives you test cases and assertion methods.",
   "source": "gemini"
  },
  {
@@ -23246,7 +23246,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "easy",
-  "explanation": "An assert statement succeeds without error when its boolean expression evaluates to True.",
+  "explanation": "An assert statement passes without error when its condition is True.",
   "source": "gemini"
  },
  {
@@ -23264,14 +23264,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 2,
   "difficulty": "medium",
-  "explanation": "A failed assert statement raises AssertionError, optionally displaying the message after the comma.",
+  "explanation": "A failed assert raises AssertionError. It can also show the message you put after the comma.",
   "source": "gemini"
  },
  {
   "id": "q1315",
   "video_number": 131,
   "video_title": "#131 - Advanced Lessons - Unit Testing With Unittest",
-  "question": "Which class must a test class inherit from when writing unit tests with unittest?",
+  "question": "Which class must a test class inherit from when you write unit tests with unittest?",
   "code": "import unittest\n\nclass MyTestCase(unittest.TestCase):\n    def test_one(self):\n        self.assertTrue(100 > 90)",
   "type": "multiple_choice",
   "options": [
@@ -23282,7 +23282,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "hard",
-  "explanation": "Unit test classes subclass unittest.TestCase and define methods starting with test_.",
+  "explanation": "A unit test class subclasses unittest.TestCase and defines methods that start with test_.",
   "source": "gemini"
  },
  {
@@ -23298,7 +23298,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Syntax is assert expression, message, where message appears if expression is falsy.",
+  "explanation": "The syntax is assert expression, message. The message shows when the expression is falsy.",
   "source": "gemini"
  },
  {
@@ -23314,14 +23314,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "assertTrue() expects a truthy expression and fails when given False.",
+  "explanation": "assertTrue() wants a truthy expression. It fails when it gets False.",
   "source": "gemini"
  },
  {
   "id": "q1318",
   "video_number": 131,
   "video_title": "#131 - Advanced Lessons - Unit Testing With Unittest",
-  "question": "Unit testing verifies small individual units or functions of a program against expected behavior.",
+  "question": "Unit testing checks small units or functions of a program against the expected behavior.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -23330,7 +23330,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Unit tests check that individual components/functions produce expected outputs.",
+  "explanation": "Unit tests check that single components or functions give the output they should.",
   "source": "gemini"
  },
  {
@@ -23348,7 +23348,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Virtual environments keep packages isolated so different projects can use separate versions without conflict.",
+  "explanation": "A virtual environment keeps packages separate, so different projects can use different versions without a clash.",
   "source": "gemini"
  },
  {
@@ -23384,7 +23384,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Activating the environment points pip and python to that environment's isolated binaries and site-packages.",
+  "explanation": "Activating the environment points pip and python at that environment's own binaries and site-packages.",
   "source": "gemini"
  },
  {
@@ -23400,14 +23400,14 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "easy",
-  "explanation": "Each virtual environment has its own isolated package set.",
+  "explanation": "Each virtual environment has its own separate set of packages.",
   "source": "gemini"
  },
  {
   "id": "q1323",
   "video_number": 150,
   "video_title": "#150 - Virtual Environment Part 1",
-  "question": "Virtual environments must be stored inside your source code folder or they cannot be activated.",
+  "question": "Virtual environments must be stored inside your source code folder, or they cannot be activated.",
   "code": null,
   "type": "true_false",
   "options": [
@@ -23416,7 +23416,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 1,
   "difficulty": "medium",
-  "explanation": "Virtual environments do not have to live inside project code folders and can be stored anywhere and activated by path.",
+  "explanation": "A virtual environment does not have to sit inside your project folder. It can live anywhere and you activate it by path.",
   "source": "gemini"
  },
  {
@@ -23432,7 +23432,7 @@ const PLAYLIST_BANK = [
   ],
   "correct_index": 0,
   "difficulty": "hard",
-  "explanation": "Running deactivate leaves the active virtual environment and returns to the prior shell environment.",
+  "explanation": "deactivate leaves the active virtual environment and goes back to the previous shell environment.",
   "source": "gemini"
  }
 ];
