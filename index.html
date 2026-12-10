@@ -275,7 +275,7 @@ const BANKALL = (typeof PLAYLIST_BANK !== "undefined" && PLAYLIST_BANK.length) ?
    two ways:
 
    1. Difficulty - EXAM_CONFIG.difficultyMix sets the target share of each
-      difficulty (0.5 / 0.4 / 0.1 by default, so 20 easy, 16 medium and 4 hard
+      difficulty (0.6 / 0.35 / 0.05 by default, so 24 easy, 14 medium and 2 hard
       out of 40 questions). Every draw lands exactly on those counts.
    2. Course sections - the bank is split into sections (equal video ranges, or
       EXAM_CONFIG.sections if set). Every non-empty section contributes at least
@@ -309,7 +309,7 @@ function shuffle(arr) {
 const DIFFICULTIES = ["easy", "medium", "hard"];
 
 /* How many questions of each difficulty one draw holds, e.g. {easy:20,
-   medium:16, hard:4} for 40 questions at 0.5 / 0.4 / 0.1. Returns null when
+   medium:14, hard:2} for 40 questions at 0.6 / 0.35 / 0.05. Returns null when
    difficultyMix is off, and then the draw spreads by section only. */
 function difficultyQuota(mix, target) {
   const keys = DIFFICULTIES.filter(d => mix && Number(mix[d]) > 0);
