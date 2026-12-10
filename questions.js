@@ -35,6 +35,10 @@ const EXAM_CONFIG = {
   showScore: true,
   idleThresholdSeconds: 30,
   endpointUrl: "https://script.google.com/macros/s/AKfycbx2e3FXlJRG3fodZeLU_KT1IG0FUQRBJfOPLqK4jGl-Ue2aleRmpTLmTrKGgk1rPTkmaA/exec",
+  // Must be exactly the same text as SUBMIT_TOKEN in Code.gs.txt. The script
+  // refuses any submission that does not carry it. It is not a secret (the
+  // page is public); it only stops posts that never loaded this page.
+  submitToken: "db8726cfe6f8d1627e645c3d",
   sections: null
 };
 
