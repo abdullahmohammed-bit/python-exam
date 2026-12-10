@@ -2,17 +2,36 @@
 //  Code.gs - Google Apps Script backend for the proctored exam.
 //
 //  What it does
-//    - doPost: saves one student result row in the "Results" sheet, then makes
-//      ONE attempt to email the student their score. A mail problem never
-//      stops the save, and nothing is retried. No key needed: students post
-//      from the exam page.
+//    - doPost: takes one finished exam from the exam page, checks it, works out
+//      the score HERE from the answers, saves one row in the "Results" sheet,
+//      then makes ONE attempt to email the student their score. A mail problem
+//      never stops the save, and nothing is retried.
 //    - doGet:  returns all results as JSON for the teacher page, but only when
 //      the request carries the read key. Without it, nothing is returned, so
 //      the results (names, emails, scores, activity) are not public.
 //
-//  READ_KEY below is the key. Pick your own text, keep it private, and type the
-//  same text once in the teacher page. Until you replace the placeholder the
-//  script refuses to return results at all, so nothing leaks by accident.
+//  The page cannot be trusted, so the script does not believe anything the page
+//  says about the score:
+//    - The score is computed here from the answers, using ANSWER_KEY below.
+//      Whatever score the page sends is only recorded next to it, in the
+//      "Client Score" column, so a mismatch is easy to spot.
+//    - Every submission must carry the shared SUBMIT_TOKEN that index.html
+//      sends (EXAM_CONFIG.submitToken). A bare POST without it is refused.
+//      The token is not a secret - the page is public, so anyone who reads the
+//      page source can copy it. It only stops blind posts from scripts that
+//      never loaded the page. Real protection is the server-side score and the
+//      mail rules below.
+//    - The email address is cleaned and checked here. A submission with a bad
+//      address is still saved, but no mail is sent to it. One address can get
+//      at most MAX_EMAILS_PER_DAY score emails per 24 hours.
+//
+//  READ_KEY below is the teacher key. Pick your own text, keep it private, and
+//  type the same text once in the teacher page. Until you replace the
+//  placeholder the script refuses to return results at all, so nothing leaks.
+//
+//  ANSWER_KEY below was generated from bank.js (1324 questions). If you ever
+//  change bank.js, regenerate it with make-answer-key.js, or the scores here
+//  will not match what the page shows.
 //
 //  Updating the live deployment (keeps the same /exec link):
 //    1. Select all the code in the editor, paste this file over it, Save.
@@ -32,6 +51,16 @@ const SENDER_NAME = "امتحان بايثون";
 // type the same text in the teacher page once per device.
 const READ_KEY = "PUT-YOUR-OWN-SECRET-HERE";
 
+// Shared submission token. Must be exactly the same text as submitToken in
+// index.html (EXAM_CONFIG). Change it in both files if you want a new one.
+const SUBMIT_TOKEN = "db8726cfe6f8d1627e645c3d";
+
+// How many questions one exam has. Must match numQuestions in questions.js.
+const EXPECTED_QUESTIONS = 40;
+
+// Most score emails one address can receive in 24 hours.
+const MAX_EMAILS_PER_DAY = 3;
+
 // Columns in the order they are created on a brand new sheet. On a sheet that
 // already has a header row, any missing column is added at the end and the
 // existing columns are never moved.
@@ -44,6 +73,7 @@ const COLUMNS = [
   { key: "end",            header: "End" },
   { key: "score",          header: "Score" },
   { key: "totalQuestions", header: "Total Questions" },
+  { key: "clientScore",    header: "Client Score" },
   { key: "leaves",         header: "Leaves" },
   { key: "awaySeconds",    header: "Away Seconds" },
   { key: "idleStretches",  header: "Idle Stretches" },
@@ -53,6 +83,140 @@ const COLUMNS = [
   { key: "emailStatus",    header: "Email Status" },
   { key: "emailError",     header: "Email Error" }
 ];
+
+// ============================================================================
+//  ANSWER KEY - generated from bank.js, do not edit by hand.
+//  One entry per question:  id,correct_index,number_of_options
+// ============================================================================
+const ANSWER_KEY_TEXT =
+  "q0001,1,2|q0002,1,2|q0003,2,4|q0004,0,2|q0005,1,2|q0006,2,4|q0007,3,4|q0008,0,4|q0009,1,4|q0010,0,4|q0011,0,4|q0012,3,4|" +
+  "q0013,0,4|q0014,0,2|q0015,1,2|q0016,1,4|q0017,0,2|q0018,2,4|q0019,0,2|q0020,2,3|q0021,2,3|q0022,0,3|q0023,0,3|q0024,0,3|" +
+  "q0025,2,3|q0026,1,3|q0027,0,4|q0028,1,4|q0029,2,4|q0030,1,4|q0031,1,4|q0032,2,4|q0033,0,2|q0034,2,4|q0035,0,4|q0036,1,4|" +
+  "q0037,1,4|q0038,1,4|q0039,3,4|q0040,3,4|q0041,2,4|q0042,0,4|q0043,0,4|q0044,0,4|q0045,1,4|q0046,0,4|q0047,0,4|q0048,1,4|" +
+  "q0049,3,4|q0050,3,4|q0051,0,4|q0052,0,4|q0053,2,4|q0054,0,4|q0055,3,4|q0056,1,4|q0057,3,4|q0058,2,4|q0059,3,4|q0060,0,4|" +
+  "q0061,3,4|q0062,1,4|q0063,2,4|q0064,0,3|q0065,1,4|q0066,3,4|q0067,0,4|q0068,0,4|q0069,1,4|q0070,2,4|q0071,2,4|q0072,3,4|" +
+  "q0073,1,4|q0074,1,4|q0075,3,4|q0076,1,4|q0077,1,4|q0078,1,4|q0079,3,4|q0080,3,4|q0081,0,4|q0082,2,4|q0083,3,4|q0084,0,4|" +
+  "q0085,3,4|q0086,1,4|q0087,3,4|q0088,2,4|q0089,0,4|q0090,1,4|q0091,2,4|q0092,3,4|q0093,2,4|q0094,2,4|q0095,1,4|q0096,0,4|" +
+  "q0097,3,4|q0098,3,4|q0099,1,4|q0100,1,4|q0101,3,4|q0102,0,4|q0103,0,4|q0104,0,4|q0105,1,4|q0106,2,4|q0107,1,4|q0108,3,4|" +
+  "q0109,2,4|q0110,1,4|q0111,0,4|q0112,3,4|q0113,0,4|q0114,0,4|q0115,3,4|q0116,1,3|q0117,0,3|q0118,2,4|q0119,1,4|q0120,1,3|" +
+  "q0121,3,4|q0122,0,2|q0123,2,4|q0124,2,4|q0125,0,4|q0126,3,4|q0127,2,4|q0128,3,4|q0129,3,4|q0130,1,4|q0131,0,4|q0132,3,4|" +
+  "q0133,1,4|q0134,1,4|q0135,2,4|q0136,2,4|q0137,1,4|q0138,1,4|q0139,2,4|q0140,3,4|q0141,0,4|q0142,3,4|q0143,0,4|q0144,2,4|" +
+  "q0145,1,4|q0146,0,4|q0147,1,4|q0148,3,4|q0149,1,4|q0150,0,4|q0151,2,4|q0152,1,4|q0153,2,4|q0154,3,4|q0155,0,4|q0156,1,4|" +
+  "q0157,1,4|q0158,2,4|q0159,1,4|q0160,3,4|q0161,0,4|q0162,3,4|q0163,0,4|q0164,0,4|q0165,0,4|q0166,1,2|q0167,1,4|q0168,3,4|" +
+  "q0169,3,4|q0170,2,4|q0171,0,4|q0172,0,4|q0173,3,4|q0174,2,4|q0175,1,4|q0176,0,4|q0177,0,4|q0178,0,4|q0179,1,2|q0180,0,4|" +
+  "q0181,1,4|q0182,2,4|q0183,3,4|q0184,1,4|q0185,2,4|q0186,0,4|q0187,2,4|q0188,3,4|q0189,2,4|q0190,1,4|q0191,0,4|q0192,2,4|" +
+  "q0193,3,4|q0194,1,4|q0195,0,4|q0196,0,4|q0197,3,4|q0198,0,4|q0199,2,4|q0200,0,4|q0201,1,4|q0202,0,4|q0203,1,4|q0204,3,4|" +
+  "q0205,0,4|q0206,1,4|q0207,0,4|q0208,0,2|q0209,0,4|q0210,0,4|q0211,0,4|q0212,1,4|q0213,3,4|q0214,0,4|q0215,1,4|q0216,2,4|" +
+  "q0217,0,4|q0218,3,4|q0219,0,4|q0220,2,4|q0221,0,4|q0222,3,4|q0223,0,4|q0224,2,4|q0225,2,4|q0226,1,4|q0227,1,4|q0228,3,4|" +
+  "q0229,2,4|q0230,1,4|q0231,2,4|q0232,1,4|q0233,1,4|q0234,3,4|q0235,3,4|q0236,1,4|q0237,0,4|q0238,1,4|q0239,3,4|q0240,2,4|" +
+  "q0241,2,4|q0242,2,4|q0243,3,4|q0244,3,4|q0245,1,4|q0246,0,4|q0247,1,4|q0248,3,4|q0249,1,4|q0250,1,4|q0251,3,4|q0252,0,4|" +
+  "q0253,0,4|q0254,1,4|q0255,2,4|q0256,3,4|q0257,2,4|q0258,0,4|q0259,2,4|q0260,1,4|q0261,2,4|q0262,2,4|q0263,1,4|q0264,0,4|" +
+  "q0265,1,4|q0266,0,4|q0267,0,4|q0268,1,4|q0269,3,4|q0270,1,4|q0271,2,3|q0272,3,4|q0273,3,4|q0274,1,3|q0275,2,3|q0276,2,4|" +
+  "q0277,1,4|q0278,0,4|q0279,2,4|q0280,2,4|q0281,2,4|q0282,3,4|q0283,1,4|q0284,2,4|q0285,2,4|q0286,1,4|q0287,1,4|q0288,2,4|" +
+  "q0289,0,4|q0290,0,4|q0291,1,4|q0292,2,4|q0293,3,4|q0294,1,4|q0295,0,4|q0296,2,4|q0297,0,4|q0298,3,4|q0299,1,4|q0300,0,4|" +
+  "q0301,2,4|q0302,1,4|q0303,2,4|q0304,0,4|q0305,0,4|q0306,0,4|q0307,1,4|q0308,3,4|q0309,0,4|q0310,0,4|q0311,3,4|q0312,1,4|" +
+  "q0313,1,4|q0314,1,4|q0315,3,4|q0316,1,4|q0317,0,4|q0318,2,4|q0319,0,4|q0320,3,4|q0321,1,4|q0322,2,4|q0323,1,4|q0324,3,4|" +
+  "q0325,3,4|q0326,2,4|q0327,1,4|q0328,0,4|q0329,3,4|q0330,0,4|q0331,0,4|q0332,1,4|q0333,2,4|q0334,2,4|q0335,0,4|q0336,3,4|" +
+  "q0337,0,4|q0338,3,4|q0339,2,4|q0340,2,3|q0341,1,4|q0342,1,4|q0343,2,4|q0344,2,4|q0345,0,4|q0346,3,4|q0347,3,4|q0348,0,4|" +
+  "q0349,2,3|q0350,0,4|q0351,1,4|q0352,1,4|q0353,2,4|q0354,3,4|q0355,1,4|q0356,3,4|q0357,2,4|q0358,0,4|q0359,2,4|q0360,2,3|" +
+  "q0361,2,4|q0362,1,4|q0363,0,4|q0364,1,4|q0365,0,4|q0366,1,4|q0367,2,4|q0368,3,4|q0369,0,4|q0370,2,4|q0371,3,4|q0372,1,4|" +
+  "q0373,0,4|q0374,0,4|q0375,3,4|q0376,2,4|q0377,3,4|q0378,3,4|q0379,3,4|q0380,1,4|q0381,1,4|q0382,2,4|q0383,1,4|q0384,1,4|" +
+  "q0385,1,4|q0386,2,4|q0387,3,4|q0388,2,4|q0389,2,4|q0390,1,3|q0391,2,4|q0392,0,4|q0393,3,4|q0394,1,4|q0395,3,4|q0396,3,4|" +
+  "q0397,3,4|q0398,1,4|q0399,3,4|q0400,2,4|q0401,1,4|q0402,0,4|q0403,3,4|q0404,3,4|q0405,2,4|q0406,2,3|q0407,1,4|q0408,0,4|" +
+  "q0409,1,4|q0410,0,4|q0411,2,4|q0412,1,3|q0413,3,4|q0414,3,4|q0415,2,4|q0416,0,4|q0417,1,4|q0418,0,4|q0419,1,4|q0420,1,4|" +
+  "q0421,0,4|q0422,2,4|q0423,1,4|q0424,1,4|q0425,2,4|q0426,2,4|q0427,3,4|q0428,0,4|q0429,0,4|q0430,2,4|q0431,1,4|q0432,1,4|" +
+  "q0433,2,4|q0434,3,4|q0435,3,4|q0436,2,4|q0437,2,4|q0438,3,4|q0439,0,3|q0440,1,3|q0441,3,4|q0442,1,4|q0443,0,4|q0444,3,4|" +
+  "q0445,0,4|q0446,0,4|q0447,2,4|q0448,1,4|q0449,0,4|q0450,2,4|q0451,1,4|q0452,0,4|q0453,0,3|q0454,1,4|q0455,2,4|q0456,2,4|" +
+  "q0457,0,4|q0458,2,4|q0459,3,4|q0460,3,4|q0461,3,4|q0462,3,4|q0463,1,4|q0464,2,4|q0465,3,4|q0466,3,4|q0467,1,4|q0468,3,4|" +
+  "q0469,0,4|q0470,1,4|q0471,1,4|q0472,1,3|q0473,1,3|q0474,0,4|q0475,1,4|q0476,0,4|q0477,1,4|q0478,1,4|q0479,3,4|q0480,2,4|" +
+  "q0481,2,4|q0482,3,4|q0483,2,4|q0484,1,4|q0485,0,4|q0486,0,4|q0487,3,4|q0488,0,4|q0489,0,4|q0490,3,4|q0491,3,4|q0492,3,4|" +
+  "q0493,0,4|q0494,2,4|q0495,1,4|q0496,2,4|q0497,1,4|q0498,1,4|q0499,0,4|q0500,2,4|q0501,3,4|q0502,2,4|q0503,3,4|q0504,0,4|" +
+  "q0505,3,4|q0506,1,4|q0507,0,4|q0508,1,4|q0509,2,4|q0510,1,4|q0511,2,4|q0512,2,4|q0513,3,4|q0514,2,4|q0515,1,3|q0516,1,4|" +
+  "q0517,0,4|q0518,3,4|q0519,0,4|q0520,1,4|q0521,0,4|q0522,3,4|q0523,2,4|q0524,3,4|q0525,2,4|q0526,3,4|q0527,3,4|q0528,2,4|" +
+  "q0529,0,4|q0530,0,2|q0531,2,4|q0532,3,4|q0533,3,4|q0534,3,4|q0535,0,2|q0536,1,4|q0537,0,4|q0538,1,4|q0539,0,4|q0540,2,3|" +
+  "q0541,1,4|q0542,0,4|q0543,3,4|q0544,0,4|q0545,1,3|q0546,1,4|q0547,0,4|q0548,2,4|q0549,0,4|q0550,2,4|q0551,3,4|q0552,2,4|" +
+  "q0553,1,4|q0554,1,4|q0555,2,4|q0556,2,4|q0557,0,4|q0558,1,4|q0559,0,4|q0560,0,4|q0561,0,4|q0562,2,3|q0563,1,4|q0564,0,4|" +
+  "q0565,1,4|q0566,3,4|q0567,3,4|q0568,1,4|q0569,3,4|q0570,3,4|q0571,3,4|q0572,3,4|q0573,0,4|q0574,1,3|q0575,2,3|q0576,0,4|" +
+  "q0577,2,4|q0578,1,4|q0579,1,4|q0580,2,4|q0581,3,4|q0582,3,4|q0583,0,4|q0584,0,4|q0585,0,4|q0586,0,4|q0587,1,4|q0588,2,4|" +
+  "q0589,2,4|q0590,3,4|q0591,0,4|q0592,1,4|q0593,0,2|q0594,2,4|q0595,2,4|q0596,2,4|q0597,1,4|q0598,3,4|q0599,2,4|q0600,2,4|" +
+  "q0601,1,4|q0602,3,4|q0603,0,2|q0604,0,4|q0605,1,4|q0606,2,4|q0607,2,4|q0608,1,4|q0609,1,4|q0610,3,4|q0611,3,4|q0612,1,4|" +
+  "q0613,1,4|q0614,3,4|q0615,0,4|q0616,3,4|q0617,0,3|q0618,2,4|q0619,1,4|q0620,2,4|q0621,1,4|q0622,1,4|q0623,0,4|q0624,0,4|" +
+  "q0625,0,4|q0626,0,4|q0627,3,4|q0628,1,4|q0629,0,2|q0630,0,4|q0631,2,4|q0632,0,4|q0633,1,4|q0634,1,4|q0635,2,4|q0636,1,2|" +
+  "q0637,1,4|q0638,2,4|q0639,0,4|q0640,1,4|q0641,1,4|q0642,0,4|q0643,0,4|q0644,3,4|q0645,0,4|q0646,0,4|q0647,0,4|q0648,2,4|" +
+  "q0649,3,4|q0650,0,4|q0651,1,4|q0652,1,4|q0653,2,4|q0654,0,4|q0655,2,4|q0656,2,4|q0657,0,4|q0658,1,4|q0659,1,4|q0660,1,4|" +
+  "q0661,1,4|q0662,1,4|q0663,0,4|q0664,2,4|q0665,3,4|q0666,0,4|q0667,3,4|q0668,3,4|q0669,0,4|q0670,2,4|q0671,0,4|q0672,0,4|" +
+  "q0673,0,4|q0674,3,4|q0675,3,4|q0676,0,4|q0677,3,4|q0678,0,3|q0679,0,4|q0680,3,4|q0681,0,4|q0682,0,4|q0683,0,4|q0684,1,3|" +
+  "q0685,3,4|q0686,1,4|q0687,3,4|q0688,0,4|q0689,3,4|q0690,1,3|q0691,1,4|q0692,0,4|q0693,1,4|q0694,1,4|q0695,0,4|q0696,2,4|" +
+  "q0697,3,4|q0698,1,4|q0699,2,4|q0700,0,2|q0701,3,4|q0702,1,4|q0703,0,4|q0704,1,4|q0705,2,4|q0706,2,4|q0707,0,4|q0708,1,4|" +
+  "q0709,1,4|q0710,3,4|q0711,2,4|q0712,0,4|q0713,1,4|q0714,1,4|q0715,2,4|q0716,1,4|q0717,1,4|q0718,3,4|q0719,2,4|q0720,1,4|" +
+  "q0721,3,4|q0722,2,4|q0723,2,4|q0724,0,4|q0725,1,4|q0726,1,4|q0727,2,4|q0728,3,4|q0729,0,4|q0730,2,4|q0731,1,4|q0732,3,4|" +
+  "q0733,3,4|q0734,2,4|q0735,0,4|q0736,1,4|q0737,2,4|q0738,1,4|q0739,1,4|q0740,3,4|q0741,3,4|q0742,3,4|q0743,0,4|q0744,2,4|" +
+  "q0745,2,4|q0746,2,4|q0747,0,4|q0748,2,4|q0749,0,4|q0750,2,4|q0751,1,4|q0752,2,3|q0753,2,3|q0754,2,4|q0755,2,3|q0756,1,4|" +
+  "q0757,0,4|q0758,2,4|q0759,3,4|q0760,0,4|q0761,0,2|q0762,0,4|q0763,0,4|q0764,2,4|q0765,0,4|q0766,1,4|q0767,2,4|q0768,3,4|" +
+  "q0769,2,4|q0770,1,4|q0771,0,4|q0772,0,4|q0773,1,4|q0774,1,4|q0775,3,4|q0776,2,4|q0777,2,4|q0778,1,4|q0779,0,4|q0780,2,4|" +
+  "q0781,0,2|q0782,3,4|q0783,1,4|q0784,3,4|q0785,1,4|q0786,2,4|q0787,2,4|q0788,0,4|q0789,0,4|q0790,2,4|q0791,3,4|q0792,1,4|" +
+  "q0793,1,4|q0794,3,4|q0795,1,4|q0796,1,4|q0797,3,4|q0798,2,4|q0799,0,4|q0800,0,4|q0801,0,4|q0802,3,4|q0803,1,4|q0804,2,4|" +
+  "q0805,1,4|q0806,1,4|q0807,0,4|q0808,1,4|q0809,0,4|q0810,1,4|q0811,0,4|q0812,0,4|q0813,0,4|q0814,0,4|q0815,0,4|q0816,1,4|" +
+  "q0817,0,4|q0818,0,4|q0819,1,4|q0820,3,4|q0821,1,4|q0822,0,4|q0823,1,4|q0824,1,4|q0825,0,4|q0826,1,4|q0827,0,4|q0828,1,4|" +
+  "q0829,1,4|q0830,1,4|q0831,1,4|q0832,0,4|q0833,2,4|q0834,2,4|q0835,1,4|q0836,0,4|q0837,0,4|q0838,1,4|q0839,0,4|q0840,1,4|" +
+  "q0841,1,2|q0842,3,4|q0843,3,4|q0844,3,4|q0845,0,4|q0846,0,4|q0847,0,4|q0848,0,3|q0849,2,4|q0850,3,4|q0851,0,4|q0852,2,4|" +
+  "q0853,3,4|q0854,3,4|q0855,3,4|q0856,2,4|q0857,1,4|q0858,0,4|q0859,1,4|q0860,0,4|q0861,3,4|q0862,3,4|q0863,2,4|q0864,2,4|" +
+  "q0865,3,4|q0866,2,4|q0867,0,4|q0868,2,4|q0869,2,4|q0870,1,4|q0871,1,4|q0872,1,4|q0873,0,2|q0874,3,4|q0875,3,4|q0876,3,4|" +
+  "q0877,2,4|q0878,0,2|q0879,1,4|q0880,2,4|q0881,2,4|q0882,0,4|q0883,0,2|q0884,2,4|q0885,1,4|q0886,0,4|q0887,1,4|q0888,1,4|" +
+  "q0889,0,4|q0890,1,4|q0891,1,4|q0892,3,4|q0893,0,4|q0894,1,4|q0895,0,2|q0896,2,4|q0897,1,4|q0898,3,4|q0899,2,4|q0900,2,4|" +
+  "q0901,0,4|q0902,2,4|q0903,3,4|q0904,2,4|q0905,0,2|q0906,0,4|q0907,0,4|q0908,2,4|q0909,3,4|q0910,0,2|q0911,0,4|q0912,2,4|" +
+  "q0913,0,4|q0914,0,4|q0915,3,4|q0916,1,4|q0917,0,2|q0918,3,4|q0919,3,4|q0920,2,4|q0921,1,4|q0922,0,4|q0923,1,4|q0924,1,4|" +
+  "q0925,3,4|q0926,2,4|q0927,0,4|q0928,0,4|q0929,2,4|q0930,0,4|q0931,2,4|q0932,3,4|q0933,2,4|q0934,3,4|q0935,1,4|q0936,1,4|" +
+  "q0937,0,4|q0938,3,4|q0939,0,4|q0940,0,4|q0941,0,4|q0942,2,4|q0943,0,4|q0944,0,4|q0945,2,4|q0946,3,4|q0947,2,4|q0948,1,4|" +
+  "q0949,1,4|q0950,3,4|q0951,0,4|q0952,2,4|q0953,1,4|q0954,2,4|q0955,2,4|q0956,1,4|q0957,3,4|q0958,0,4|q0959,0,4|q0960,0,4|" +
+  "q0961,1,3|q0962,2,3|q0963,0,3|q0964,0,4|q0965,3,4|q0966,3,4|q0967,0,4|q0968,0,4|q0969,1,4|q0970,1,4|q0971,3,4|q0972,2,4|" +
+  "q0973,2,4|q0974,1,4|q0975,0,4|q0976,1,4|q0977,0,2|q0978,3,4|q0979,0,4|q0980,3,4|q0981,0,4|q0982,0,2|q0983,2,4|q0984,0,4|" +
+  "q0985,1,4|q0986,0,4|q0987,1,4|q0988,2,4|q0989,0,2|q0990,1,2|q0991,0,2|q0992,1,4|q0993,1,4|q0994,1,4|q0995,1,4|q0996,0,2|" +
+  "q0997,0,2|q0998,1,2|q0999,1,4|q1000,1,4|q1001,2,4|q1002,1,4|q1003,0,2|q1004,1,2|q1005,1,4|q1006,1,4|q1007,1,4|q1008,3,4|" +
+  "q1009,0,2|q1010,1,2|q1011,0,2|q1012,0,4|q1013,0,4|q1014,0,4|q1015,1,4|q1016,0,2|q1017,0,2|q1018,0,2|q1019,1,4|q1020,2,4|" +
+  "q1021,1,4|q1022,0,2|q1023,0,2|q1024,1,2|q1025,2,4|q1026,2,4|q1027,1,4|q1028,0,2|q1029,1,2|q1030,0,2|q1031,1,4|q1032,1,4|" +
+  "q1033,2,4|q1034,1,4|q1035,0,2|q1036,1,2|q1037,0,2|q1038,1,4|q1039,0,2|q1040,0,2|q1041,0,2|q1042,1,4|q1043,1,4|q1044,1,4|" +
+  "q1045,2,4|q1046,1,2|q1047,0,2|q1048,1,4|q1049,0,4|q1050,1,4|q1051,1,4|q1052,0,2|q1053,0,2|q1054,1,2|q1055,1,4|q1056,1,4|" +
+  "q1057,1,2|q1058,0,2|q1059,0,2|q1060,1,4|q1061,1,4|q1062,1,4|q1063,1,4|q1064,0,2|q1065,1,2|q1066,0,2|q1067,1,4|q1068,2,4|" +
+  "q1069,0,4|q1070,0,4|q1071,0,2|q1072,2,4|q1073,0,4|q1074,1,4|q1075,2,4|q1076,0,2|q1077,0,2|q1078,1,4|q1079,1,4|q1080,1,4|" +
+  "q1081,2,4|q1082,1,2|q1083,0,2|q1084,0,2|q1085,1,4|q1086,0,4|q1087,1,4|q1088,1,4|q1089,0,2|q1090,0,2|q1091,0,2|q1092,1,4|" +
+  "q1093,1,4|q1094,1,4|q1095,1,4|q1096,0,2|q1097,0,2|q1098,0,2|q1099,0,4|q1100,1,4|q1101,1,4|q1102,1,4|q1103,0,2|q1104,1,2|" +
+  "q1105,2,4|q1106,1,4|q1107,1,4|q1108,0,2|q1109,0,2|q1110,1,4|q1111,2,4|q1112,0,4|q1113,1,4|q1114,0,2|q1115,0,2|q1116,1,2|" +
+  "q1117,1,4|q1118,1,4|q1119,0,4|q1120,1,4|q1121,0,2|q1122,1,2|q1123,0,2|q1124,1,4|q1125,1,4|q1126,1,4|q1127,1,4|q1128,0,2|" +
+  "q1129,1,2|q1130,1,4|q1131,1,4|q1132,1,4|q1133,1,4|q1134,0,2|q1135,0,2|q1136,0,2|q1137,1,4|q1138,1,4|q1139,1,4|q1140,1,4|" +
+  "q1141,0,2|q1142,0,2|q1143,1,2|q1144,1,4|q1145,1,4|q1146,0,4|q1147,2,4|q1148,0,2|q1149,0,2|q1150,0,4|q1151,2,4|q1152,2,4|" +
+  "q1153,1,4|q1154,0,2|q1155,1,2|q1156,0,2|q1157,1,4|q1158,1,4|q1159,0,4|q1160,1,4|q1161,0,2|q1162,1,2|q1163,0,2|q1164,1,4|" +
+  "q1165,1,4|q1166,0,4|q1167,1,4|q1168,0,2|q1169,0,2|q1170,0,2|q1171,1,4|q1172,1,4|q1173,1,4|q1174,3,4|q1175,0,2|q1176,1,2|" +
+  "q1177,0,2|q1178,0,4|q1179,2,4|q1180,1,4|q1181,1,4|q1182,0,2|q1183,0,2|q1184,1,2|q1185,1,4|q1186,0,4|q1187,1,4|q1188,1,4|" +
+  "q1189,0,2|q1190,0,2|q1191,1,2|q1192,0,4|q1193,1,4|q1194,1,4|q1195,0,4|q1196,0,2|q1197,1,2|q1198,1,2|q1199,1,4|q1200,1,4|" +
+  "q1201,1,4|q1202,1,4|q1203,0,2|q1204,1,2|q1205,0,2|q1206,1,4|q1207,0,4|q1208,1,4|q1209,0,4|q1210,0,2|q1211,1,2|q1212,0,2|" +
+  "q1213,0,4|q1214,2,4|q1215,1,4|q1216,0,4|q1217,1,2|q1218,0,2|q1219,0,2|q1220,1,4|q1221,2,4|q1222,2,4|q1223,1,4|q1224,1,2|" +
+  "q1225,0,2|q1226,1,2|q1227,1,4|q1228,1,4|q1229,1,4|q1230,1,4|q1231,0,2|q1232,1,2|q1233,0,2|q1234,2,4|q1235,1,4|q1236,1,4|" +
+  "q1237,1,4|q1238,1,2|q1239,0,2|q1240,0,2|q1241,1,4|q1242,1,4|q1243,1,4|q1244,0,2|q1245,1,2|q1246,0,2|q1247,1,4|q1248,2,4|" +
+  "q1249,1,4|q1250,1,4|q1251,0,2|q1252,1,2|q1253,0,2|q1254,1,4|q1255,2,4|q1256,1,4|q1257,1,4|q1258,0,2|q1259,1,2|q1260,0,2|" +
+  "q1261,1,4|q1262,0,4|q1263,0,4|q1264,0,4|q1265,0,2|q1266,1,2|q1267,0,2|q1268,1,4|q1269,2,4|q1270,1,4|q1271,0,4|q1272,0,2|" +
+  "q1273,1,2|q1274,0,2|q1275,1,4|q1276,0,4|q1277,1,4|q1278,0,4|q1279,0,2|q1280,1,2|q1281,0,2|q1282,1,4|q1283,1,4|q1284,0,4|" +
+  "q1285,1,4|q1286,0,2|q1287,1,2|q1288,0,2|q1289,0,4|q1290,1,4|q1291,0,4|q1292,1,4|q1293,0,2|q1294,1,2|q1295,0,2|q1296,0,2|" +
+  "q1297,0,2|q1298,0,4|q1299,2,4|q1300,0,4|q1301,1,4|q1302,0,2|q1303,0,2|q1304,1,2|q1305,0,4|q1306,1,4|q1307,0,4|q1308,0,4|" +
+  "q1309,0,2|q1310,0,2|q1311,1,2|q1312,0,4|q1313,1,4|q1314,2,4|q1315,1,4|q1316,0,2|q1317,1,2|q1318,0,2|q1319,0,4|q1320,1,4|" +
+  "q1321,0,4|q1322,0,2|q1323,1,2|q1324,0,2";
+let ANSWER_KEY_CACHE = null;
+function answerKey_() {
+  if (ANSWER_KEY_CACHE) return ANSWER_KEY_CACHE;
+  const map = {};
+  ANSWER_KEY_TEXT.split("|").forEach(function (entry) {
+    const p = entry.split(",");
+    if (p.length === 3) {
+      map[p[0]] = { correct: Number(p[1]), options: Number(p[2]) };
+    }
+  });
+  ANSWER_KEY_CACHE = map;
+  return map;
+}
+
+// ============================================================================
+//  Sheet helpers
+// ============================================================================
 
 function getSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -90,38 +254,176 @@ function json_(obj) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-function doPost(e) {
-  let r = {};
-  try {
-    r = JSON.parse((e && e.postData && e.postData.contents) || "{}");
-  } catch (err) {
-    r = {};
+function reject_(code) {
+  return json_({ ok: false, error: code });
+}
+
+// ============================================================================
+//  Clean-up helpers - everything below comes from the browser, so nothing is
+//  taken at face value.
+// ============================================================================
+
+// Trim, cap the length, and defuse spreadsheet formulas ("=...", "+...", ...).
+function cleanText_(value, maxLen) {
+  let s = String(value === null || value === undefined ? "" : value);
+  s = s.replace(/[\u0000-\u001f\u007f]/g, " ").trim();
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  if (s.length > maxLen) s = s.slice(0, maxLen);
+  return s;
+}
+
+// A number inside a range, or the fallback when it is not a number.
+function cleanNumber_(value, min, max, fallback) {
+  const n = Number(value);
+  if (!isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, Math.round(n)));
+}
+
+// One plain address, or "" when it is not one.
+function cleanEmail_(value) {
+  let e = String(value === null || value === undefined ? "" : value).trim().toLowerCase();
+  e = e.replace(/^</, "").replace(/>$/, "").trim();
+  if (!e || e.length > 254) return "";
+  if (/[\s,;<>()"']/.test(e)) return "";
+  if (e.indexOf("@") !== e.lastIndexOf("@")) return "";
+  if (!/^[a-z0-9._%+\-]+@[a-z0-9]([a-z0-9\-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9\-]*[a-z0-9])?)+$/.test(e)) return "";
+  if (!/\.[a-z]{2,}$/.test(e)) return "";
+  return e;
+}
+
+// Keep the activity logs small and plain: numbers only, capped count.
+function cleanEvents_(list, maxCount) {
+  if (!Array.isArray(list)) return [];
+  const out = [];
+  for (let i = 0; i < list.length && out.length < maxCount; i++) {
+    const ev = list[i] || {};
+    out.push({
+      out: cleanNumber_(ev.out, 0, 1e10, 0),
+      in: cleanNumber_(ev.in, 0, 1e10, 0),
+      from: cleanNumber_(ev.from, 0, 1e10, 0),
+      to: cleanNumber_(ev.to, 0, 1e10, 0),
+      secs: cleanNumber_(ev.secs, 0, 1e7, 0)
+    });
   }
+  return out;
+}
+
+function isoOrBlank_(value) {
+  const s = String(value === null || value === undefined ? "" : value);
+  if (!s || s.length > 40) return "";
+  const d = new Date(s);
+  if (isNaN(d.getTime())) return "";
+  return d.toISOString();
+}
+
+// ============================================================================
+//  Scoring - done here, from the answers, never taken from the page.
+//  Each item is { id, order, choice }:
+//    order  - the original option indexes in the order the student saw them
+//             (the page shuffles the options), e.g. [2,0,1,3]
+//    choice - the position the student picked in that shuffled list, or null
+//  The correct position is order.indexOf(correct_index from ANSWER_KEY).
+// ============================================================================
+
+function scoreItems_(items) {
+  const key = answerKey_();
+  const seen = {};
+  let score = 0;
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i] || {};
+    const id = String(it.id || "");
+    const k = key[id];
+    if (!k || seen[id]) return { error: "bad_answers" };
+    seen[id] = true;
+
+    const order = it.order;
+    if (!Array.isArray(order) || order.length !== k.options) return { error: "bad_answers" };
+    const used = {};
+    for (let j = 0; j < order.length; j++) {
+      const v = Number(order[j]);
+      if (!isFinite(v) || v % 1 !== 0 || v < 0 || v >= k.options || used[v]) {
+        return { error: "bad_answers" };
+      }
+      used[v] = true;
+    }
+
+    const raw = it.choice;
+    if (raw === null || raw === undefined || raw === "") continue;
+    const choice = Number(raw);
+    if (!isFinite(choice) || choice % 1 !== 0 || choice < 0 || choice >= k.options) {
+      return { error: "bad_answers" };
+    }
+    if (order.indexOf(k.correct) === choice) score++;
+  }
+  return { score: score, total: items.length };
+}
+
+// ============================================================================
+//  doPost - one finished exam
+// ============================================================================
+
+function doPost(e) {
+  let r = null;
+  try {
+    r = JSON.parse((e && e.postData && e.postData.contents) || "");
+  } catch (err) {
+    r = null;
+  }
+  if (!r || typeof r !== "object" || Object.prototype.toString.call(r) === "[object Array]") {
+    return reject_("bad_json");
+  }
+
+  // 1) must come from the exam page
+  if (!SUBMIT_TOKEN || SUBMIT_TOKEN === "PUT-YOUR-OWN-SUBMIT-TOKEN-HERE") {
+    return reject_("token_not_set");
+  }
+  if (String(r.token || "") !== SUBMIT_TOKEN) {
+    return reject_("bad_token");
+  }
+
+  // 2) the answers decide the score
+  const items = r.items;
+  if (!Array.isArray(items) || items.length !== EXPECTED_QUESTIONS) {
+    return reject_("bad_count");
+  }
+  const graded = scoreItems_(items);
+  if (graded.error) return reject_(graded.error);
+
+  const name = cleanText_(r.name, 80);
+  if (!name) return reject_("bad_name");
+
+  const email = cleanEmail_(r.email);
+  const sid = cleanText_(r.sid, 60).replace(/[^A-Za-z0-9_\-]/g, "");
+  const start = isoOrBlank_(r.start);
+  const end = isoOrBlank_(r.end);
 
   const sh = getSheet_();
   const map = columnMap_(sh);
-  const email = String(r.email || "").trim();
+  const width = Math.max(sh.getLastColumn(), 1);
 
   const values = {
     receivedAt: new Date(),
-    name: r.name || "",
-    sid: r.sid || "",
+    name: name,
+    sid: sid,
     email: email,
-    start: r.start || "",
-    end: r.end || "",
-    score: r.score,
-    totalQuestions: r.totalQuestions,
-    leaves: r.leaves,
-    awaySeconds: r.awaySeconds,
-    idleStretches: r.idleStretches,
-    idleSeconds: r.idleSeconds,
-    leaveEvents: JSON.stringify(r.leaveEvents || []),
-    idleEvents: JSON.stringify(r.idleEvents || []),
+    start: start,
+    end: end,
+    score: graded.score,
+    totalQuestions: graded.total,
+    clientScore: cleanNumber_(r.score, 0, 1000, ""),
+    leaves: cleanNumber_(r.leaves, 0, 10000, 0),
+    awaySeconds: cleanNumber_(r.awaySeconds, 0, 1000000, 0),
+    idleStretches: cleanNumber_(r.idleStretches, 0, 10000, 0),
+    idleSeconds: cleanNumber_(r.idleSeconds, 0, 1000000, 0),
+    leaveEvents: JSON.stringify(cleanEvents_(r.leaveEvents, 200)),
+    idleEvents: JSON.stringify(cleanEvents_(r.idleEvents, 200)),
     emailStatus: "",
     emailError: ""
   };
 
-  const width = Math.max(sh.getLastColumn(), 1);
+  // 3) one row per submission: a retry with the same student id updates the
+  //    row it already has instead of adding a second copy
+  const existing = sid ? findRowBySid_(sh, map, sid) : 0;
   const row = new Array(width);
   for (let i = 0; i < width; i++) row[i] = "";
   COLUMNS.forEach(function (c) {
@@ -129,12 +431,35 @@ function doPost(e) {
     if (idx !== undefined && idx < width) row[idx] = values[c.key];
   });
 
-  // 1) save first, so nothing about the email can lose the result
-  sh.appendRow(row);
-  const rowIndex = sh.getLastRow();
+  let rowIndex, alreadyEmailed = false;
+  if (existing > 0) {
+    const prev = String(sh.getRange(existing, (map["email status"] || 0) + 1).getValue() || "");
+    alreadyEmailed = prev === "sent";
+    sh.getRange(existing, 1, 1, width).setValues([row]);
+    rowIndex = existing;
+  } else {
+    sh.appendRow(row);
+    rowIndex = sh.getLastRow();
+  }
 
-  // 2) exactly one email attempt, errors caught, never retried
-  const result = sendScoreEmailOnce_(email, r);
+  // 4) exactly one email attempt, errors caught, never retried
+  let result;
+  if (alreadyEmailed) {
+    result = { status: "sent", error: "" };
+  } else if (!email) {
+    result = { status: "skipped: no valid email", error: "" };
+  } else if (countRecentByEmail_(sh, map, email) > MAX_EMAILS_PER_DAY) {
+    result = { status: "skipped: too many submissions for this address", error: "" };
+  } else {
+    result = sendScoreEmailOnce_(email, {
+      name: name,
+      score: graded.score,
+      totalQuestions: graded.total,
+      start: start,
+      end: end
+    });
+  }
+
   const setCell = function (header, value) {
     const idx = map[header.toLowerCase()];
     if (idx !== undefined) sh.getRange(rowIndex, idx + 1).setValue(value);
@@ -142,15 +467,48 @@ function doPost(e) {
   setCell("Email Status", result.status);
   if (result.error) setCell("Email Error", result.error);
 
-  return ContentService
-    .createTextOutput(JSON.stringify({ ok: true, emailStatus: result.status }))
-    .setMimeType(ContentService.MimeType.JSON);
+  return json_({
+    ok: true,
+    score: graded.score,
+    totalQuestions: graded.total,
+    emailStatus: result.status,
+    duplicate: existing > 0
+  });
+}
+
+// 0-based-free row number of the row whose "Student ID" matches, or 0.
+function findRowBySid_(sh, map, sid) {
+  const idx = map["student id"];
+  if (idx === undefined || !sid) return 0;
+  const lastRow = sh.getLastRow();
+  if (lastRow < 2) return 0;
+  const values = sh.getRange(2, idx + 1, lastRow - 1, 1).getValues();
+  for (let i = 0; i < values.length; i++) {
+    if (String(values[i][0] || "").trim() === sid) return i + 2;
+  }
+  return 0;
+}
+
+// How many rows already carry this address and arrived in the last 24 hours.
+function countRecentByEmail_(sh, map, email) {
+  const idxEmail = map["email"], idxAt = map["received at"];
+  if (idxEmail === undefined || idxAt === undefined || !email) return 0;
+  const lastRow = sh.getLastRow();
+  if (lastRow < 2) return 0;
+  const values = sh.getRange(2, 1, lastRow - 1, Math.max(idxEmail, idxAt) + 1).getValues();
+  const since = new Date().getTime() - 24 * 60 * 60 * 1000;
+  let n = 0;
+  for (let i = 0; i < values.length; i++) {
+    const rowEmail = String(values[i][idxEmail] || "").trim().toLowerCase();
+    if (rowEmail !== email) continue;
+    const at = values[i][idxAt];
+    const t = at instanceof Date ? at.getTime() : new Date(at).getTime();
+    if (isNaN(t) || t >= since) n++;
+  }
+  return n;
 }
 
 function sendScoreEmailOnce_(email, r) {
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    return { status: "skipped: no valid email", error: "" };
-  }
   try {
     if (MailApp.getRemainingDailyQuota() < 1) {
       return { status: "skipped: daily quota used up", error: "" };
@@ -222,6 +580,7 @@ function doGet(e) {
         end: g("End"),
         score: g("Score"),
         totalQuestions: g("Total Questions"),
+        clientScore: g("Client Score"),
         leaves: g("Leaves"),
         awaySeconds: g("Away Seconds"),
         idleStretches: g("Idle Stretches"),
