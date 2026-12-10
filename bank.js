@@ -22913,7 +22913,7 @@ const PLAYLIST_BANK = [
   "id": "q1294",
   "video_number": 101,
   "video_title": "#101 - Regular Expressions Part 7 Re Module Split & Sub",
-  "question": "re.sub() does not change the original string in place. It returns a new string.",
+  "question": "re.sub() modifies the original string in place instead of returning a new string.",
   "code": "import re\norig = \"a b\"\nnew_s = re.sub(r\"\\s\", \"-\", orig)\nprint(orig == \"a b\")",
   "type": "true_false",
   "options": [
