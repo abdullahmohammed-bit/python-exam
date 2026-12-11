@@ -200,6 +200,341 @@ const ANSWER_KEY_TEXT =
   "q1297,0,2|q1298,0,4|q1299,2,4|q1300,0,4|q1301,1,4|q1302,0,2|q1303,0,2|q1304,1,2|q1305,0,4|q1306,1,4|q1307,0,4|q1308,0,4|" +
   "q1309,0,2|q1310,0,2|q1311,1,2|q1312,0,4|q1313,1,4|q1314,2,4|q1315,1,4|q1316,0,2|q1317,1,2|q1318,0,2|q1319,0,4|q1320,1,4|" +
   "q1321,0,4|q1322,0,2|q1323,1,2|q1324,0,2";
+let ANSWER_KEY_CACHE = null;
+function answerKey_() {
+  if (ANSWER_KEY_CACHE) return ANSWER_KEY_CACHE;
+  const map = {};
+  ANSWER_KEY_TEXT.split("|").forEach(function (entry) {
+    const p = entry.split(",");
+    if (p.length === 3) {
+      map[p[0]] = { correct: Number(p[1]), options: Number(p[2]) };
+    }
+  });
+  ANSWER_KEY_CACHE = map;
+  return map;
+}
+
+// ============================================================================
+//  Sheet helpers
+// ============================================================================
+
+function getSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) sh = ss.insertSheet(SHEET_NAME);
+  return sh;
+}
+
+// header (lower case) -> 0-based column index, adding any missing header
+function columnMap_(sh) {
+  const lastRow = sh.getLastRow();
+  const lastCol = Math.max(sh.getLastColumn(), 1);
+  const headers = lastRow === 0 ? [] : sh.getRange(1, 1, 1, lastCol).getValues()[0];
+  const map = {};
+  headers.forEach(function (h, i) {
+    const k = String(h).trim().toLowerCase();
+    if (k) map[k] = i;
+  });
+  const missing = COLUMNS.filter(function (c) {
+    return !(c.header.toLowerCase() in map);
+  });
+  if (missing.length) {
+    const startCol = headers.length + 1;
+    sh.getRange(1, startCol, 1, missing.length)
+      .setValues([missing.map(function (c) { return c.header; })]);
+    missing.forEach(function (c, i) { map[c.header.toLowerCase()] = startCol - 1 + i; });
+    if (lastRow === 0) sh.setFrozenRows(1);
+  }
+  return map;
+}
+
+function json_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function reject_(code) {
+  return json_({ ok: false, error: code });
+}
+
+// ============================================================================
+//  Clean-up helpers - everything below comes from the browser, so nothing is
+//  taken at face value.
+// ============================================================================
+
+// Trim, cap the length, and defuse spreadsheet formulas ("=...", "+...", ...).
+function cleanText_(value, maxLen) {
+  let s = String(value === null || value === undefined ? "" : value);
+  s = s.replace(/[\u0000-\u001f\u007f]/g, " ").trim();
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  if (s.length > maxLen) s = s.slice(0, maxLen);
+  return s;
+}
+
+// A number inside a range, or the fallback when it is not a number.
+function cleanNumber_(value, min, max, fallback) {
+  const n = Number(value);
+  if (!isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, Math.round(n)));
+}
+
+// One plain address, or "" when it is not one.
+function cleanEmail_(value) {
+  let e = String(value === null || value === undefined ? "" : value).trim().toLowerCase();
+  e = e.replace(/^</, "").replace(/>$/, "").trim();
+  if (!e || e.length > 254) return "";
+  if (/[\s,;<>()"']/.test(e)) return "";
+  if (e.indexOf("@") !== e.lastIndexOf("@")) return "";
+  if (!/^[a-z0-9._%+\-]+@[a-z0-9]([a-z0-9\-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9\-]*[a-z0-9])?)+$/.test(e)) return "";
+  if (!/\.[a-z]{2,}$/.test(e)) return "";
+  return e;
+}
+
+// Keep the activity logs small and plain: numbers only, capped count.
+function cleanEvents_(list, maxCount) {
+  if (!Array.isArray(list)) return [];
+  const out = [];
+  for (let i = 0; i < list.length && out.length < maxCount; i++) {
+    const ev = list[i] || {};
+    out.push({
+      out: cleanNumber_(ev.out, 0, 1e10, 0),
+      in: cleanNumber_(ev.in, 0, 1e10, 0),
+      from: cleanNumber_(ev.from, 0, 1e10, 0),
+      to: cleanNumber_(ev.to, 0, 1e10, 0),
+      secs: cleanNumber_(ev.secs, 0, 1e7, 0)
+    });
+  }
+  return out;
+}
+
+function isoOrBlank_(value) {
+  const s = String(value === null || value === undefined ? "" : value);
+  if (!s || s.length > 40) return "";
+  const d = new Date(s);
+  if (isNaN(d.getTime())) return "";
+  return d.toISOString();
+}
+
+// ============================================================================
+//  Scoring - done here, from the answers, never taken from the page.
+//  Each item is { id, order, choice }:
+//    order  - the original option indexes in the order the student saw them
+//             (the page shuffles the options), e.g. [2,0,1,3]
+//    choice - the position the student picked in that shuffled list, or null
+//  The correct position is order.indexOf(correct_index from ANSWER_KEY).
+// ============================================================================
+
+function scoreItems_(items) {
+  const key = answerKey_();
+  const seen = {};
+  let score = 0;
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i] || {};
+    const id = String(it.id || "");
+    const k = key[id];
+    if (!k || seen[id]) return { error: "bad_answers" };
+    seen[id] = true;
+
+    const order = it.order;
+    if (!Array.isArray(order) || order.length !== k.options) return { error: "bad_answers" };
+    const used = {};
+    for (let j = 0; j < order.length; j++) {
+      const v = Number(order[j]);
+      if (!isFinite(v) || v % 1 !== 0 || v < 0 || v >= k.options || used[v]) {
+        return { error: "bad_answers" };
+      }
+      used[v] = true;
+    }
+
+    const raw = it.choice;
+    if (raw === null || raw === undefined || raw === "") continue;
+    const choice = Number(raw);
+    if (!isFinite(choice) || choice % 1 !== 0 || choice < 0 || choice >= k.options) {
+      return { error: "bad_answers" };
+    }
+    if (order.indexOf(k.correct) === choice) score++;
+  }
+  return { score: score, total: items.length };
+}
+
+// ============================================================================
+//  doPost - one finished exam
+// ============================================================================
+
+function doPost(e) {
+  let r = null;
+  try {
+    r = JSON.parse((e && e.postData && e.postData.contents) || "");
+  } catch (err) {
+    r = null;
+  }
+  if (!r || typeof r !== "object" || Object.prototype.toString.call(r) === "[object Array]") {
+    return reject_("bad_json");
+  }
+
+  // 1) must come from the exam page
+  if (!SUBMIT_TOKEN || SUBMIT_TOKEN === "PUT-YOUR-OWN-SUBMIT-TOKEN-HERE") {
+    return reject_("token_not_set");
+  }
+  if (String(r.token || "") !== SUBMIT_TOKEN) {
+    return reject_("bad_token");
+  }
+
+  // 2) the answers decide the score
+  const items = r.items;
+  if (!Array.isArray(items) || items.length !== EXPECTED_QUESTIONS) {
+    return reject_("bad_count");
+  }
+  const graded = scoreItems_(items);
+  if (graded.error) return reject_(graded.error);
+
+  const name = cleanText_(r.name, 80);
+  if (!name) return reject_("bad_name");
+
+  const email = cleanEmail_(r.email);
+  const sid = cleanText_(r.sid, 60).replace(/[^A-Za-z0-9_\-]/g, "");
+  const start = isoOrBlank_(r.start);
+  const end = isoOrBlank_(r.end);
+
+  const sh = getSheet_();
+  const map = columnMap_(sh);
+  const width = Math.max(sh.getLastColumn(), 1);
+
+  const values = {
+    receivedAt: new Date(),
+    name: name,
+    sid: sid,
+    email: email,
+    start: start,
+    end: end,
+    score: graded.score,
+    totalQuestions: graded.total,
+    clientScore: cleanNumber_(r.score, 0, 1000, ""),
+    leaves: cleanNumber_(r.leaves, 0, 10000, 0),
+    awaySeconds: cleanNumber_(r.awaySeconds, 0, 1000000, 0),
+    idleStretches: cleanNumber_(r.idleStretches, 0, 10000, 0),
+    idleSeconds: cleanNumber_(r.idleSeconds, 0, 1000000, 0),
+    leaveEvents: JSON.stringify(cleanEvents_(r.leaveEvents, 200)),
+    idleEvents: JSON.stringify(cleanEvents_(r.idleEvents, 200)),
+    emailStatus: "",
+    emailError: ""
+  };
+
+  // 3) one row per submission: a retry with the same student id updates the
+  //    row it already has instead of adding a second copy
+  const existing = sid ? findRowBySid_(sh, map, sid) : 0;
+  const row = new Array(width);
+  for (let i = 0; i < width; i++) row[i] = "";
+  COLUMNS.forEach(function (c) {
+    const idx = map[c.header.toLowerCase()];
+    if (idx !== undefined && idx < width) row[idx] = values[c.key];
+  });
+
+  let rowIndex, alreadyEmailed = false;
+  if (existing > 0) {
+    const prev = String(sh.getRange(existing, (map["email status"] || 0) + 1).getValue() || "");
+    alreadyEmailed = prev === "sent";
+    sh.getRange(existing, 1, 1, width).setValues([row]);
+    rowIndex = existing;
+  } else {
+    sh.appendRow(row);
+    rowIndex = sh.getLastRow();
+  }
+
+  // 4) exactly one email attempt, errors caught, never retried
+  let result;
+  if (alreadyEmailed) {
+    result = { status: "sent", error: "" };
+  } else if (!email) {
+    result = { status: "skipped: no valid email", error: "" };
+  } else if (countRecentByEmail_(sh, map, email) > MAX_EMAILS_PER_DAY) {
+    result = { status: "skipped: too many submissions for this address", error: "" };
+  } else {
+    result = sendScoreEmailOnce_(email, {
+      name: name,
+      score: graded.score,
+      totalQuestions: graded.total,
+      start: start,
+      end: end
+    });
+  }
+
+  const setCell = function (header, value) {
+    const idx = map[header.toLowerCase()];
+    if (idx !== undefined) sh.getRange(rowIndex, idx + 1).setValue(value);
+  };
+  setCell("Email Status", result.status);
+  if (result.error) setCell("Email Error", result.error);
+
+  return json_({
+    ok: true,
+    score: graded.score,
+    totalQuestions: graded.total,
+    emailStatus: result.status,
+    duplicate: existing > 0
+  });
+}
+
+// 0-based-free row number of the row whose "Student ID" matches, or 0.
+function findRowBySid_(sh, map, sid) {
+  const idx = map["student id"];
+  if (idx === undefined || !sid) return 0;
+  const lastRow = sh.getLastRow();
+  if (lastRow < 2) return 0;
+  const values = sh.getRange(2, idx + 1, lastRow - 1, 1).getValues();
+  for (let i = 0; i < values.length; i++) {
+    if (String(values[i][0] || "").trim() === sid) return i + 2;
+  }
+  return 0;
+}
+
+// How many rows already carry this address and arrived in the last 24 hours.
+function countRecentByEmail_(sh, map, email) {
+  const idxEmail = map["email"], idxAt = map["received at"];
+  if (idxEmail === undefined || idxAt === undefined || !email) return 0;
+  const lastRow = sh.getLastRow();
+  if (lastRow < 2) return 0;
+  const values = sh.getRange(2, 1, lastRow - 1, Math.max(idxEmail, idxAt) + 1).getValues();
+  const since = new Date().getTime() - 24 * 60 * 60 * 1000;
+  let n = 0;
+  for (let i = 0; i < values.length; i++) {
+    const rowEmail = String(values[i][idxEmail] || "").trim().toLowerCase();
+    if (rowEmail !== email) continue;
+    const at = values[i][idxAt];
+    const t = at instanceof Date ? at.getTime() : new Date(at).getTime();
+    if (isNaN(t) || t >= since) n++;
+  }
+  return n;
+}
+
+function sendScoreEmailOnce_(email, r) {
+  try {
+    if (MailApp.getRemainingDailyQuota() < 1) {
+      return { status: "skipped: daily quota used up", error: "" };
+    }
+    MailApp.sendEmail({
+      to: email,
+      subject: "درجتك في امتحان بايثون: " + r.score + "/" + r.totalQuestions,
+      body: scoreEmailBody_(r),
+      name: SENDER_NAME
+    });
+    return { status: "sent", error: "" };
+  } catch (err) {
+    const msg = String((err && err.message) || err || "");
+    return { status: "failed", error: msg.slice(0, 250) };
+  }
+}
+
+function scoreEmailBody_(r) {
+  const total = Number(r.totalQuestions) || 0;
+  const score = Number(r.score) || 0;
+  const pct = total ? Math.round((score / total) * 1000) / 10 : 0;
+  const when = function (iso) {
+    try {
+      return Utilities.formatDate(new Date(iso), TIME_ZONE, "dd/MM/yyyy HH:mm");
+    } catch (e) {
+      return "";
     }
   };
   const lines = [
