@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exam</title>
+<title>امتحان بايثون · Python Exam</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -16,6 +16,9 @@
     background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.08);
     width: 100%; max-width: 720px; padding: 24px; margin-top: 16px;
   }
+  /* the start and done cards sit in the middle of the screen; the exam card
+     stays at the top because it is longer than the viewport */
+  #startCard, #doneCard { margin-top: auto; margin-bottom: auto; }
   h1 { font-size: 1.35rem; margin-bottom: 6px; }
   .sub { color: #65676b; font-size: .9rem; margin-bottom: 18px; }
   label { display: block; font-size: .9rem; margin: 12px 0 4px; font-weight: 600; }
@@ -120,7 +123,7 @@
   <input type="text" id="nameInput" autocomplete="name">
   <label id="lblEmail" for="emailInput"></label>
   <input type="email" id="emailInput" autocomplete="email" inputmode="email" dir="ltr" style="text-align:left">
-  <div class="sub" id="rulesNote" style="margin-top:16px"></div>
+  <div class="sub" id="rulesNote" style="margin-top:16px;line-height:1.7;text-align:start"></div>
   <button id="startBtn" onclick="startExam()"></button>
 </div>
 
@@ -213,7 +216,8 @@ const STR = {
     keyLabel: "المفتاح",
     keyBtn: "اعرض النتائج",
     keyWrong: "المفتاح غلط. جرب تاني.",
-    keyMissing: "اكتب المفتاح الأول."
+    keyMissing: "اكتب المفتاح الأول.",
+    teacherLoadFailed: "تعذر تحميل النتائج من السيرفر. اللي ظاهر تحت هو اللي محفوظ على الجهاز ده بس."
   },
   en: {
     name: "Full name",
@@ -252,7 +256,8 @@ const STR = {
     keyLabel: "Key",
     keyBtn: "Show results",
     keyWrong: "Wrong key. Try again.",
-    keyMissing: "Enter the key first."
+    keyMissing: "Enter the key first.",
+    teacherLoadFailed: "Could not load the results from the server. What you see below is only what this device saved."
   }
 };
 let lang = "ar";
@@ -532,7 +537,7 @@ function renderQuestions() {
     div.className = "q" + (S.showUn && S.answers[i] === undefined ? " unans" : "");
     div.id = "q" + i;
     let html = (S.showUn && S.answers[i] === undefined ? `<div class="unmark">&#9888; ${t().unansweredTitle}</div>` : "") + `<h3>${i + 1}. ${esc(q.text)}</h3>` +
-      `<div class="qmeta">${esc(q.title)} · #${q.video}</div>`;
+      `<div class="qmeta">${esc(String(q.title).replace(/^#\d+\s*-\s*/, ""))} · #${q.video}</div>`;
     if (q.code) html += `<pre class="code">${esc(q.code)}</pre>`;
     html += q.options.map((c, j) =>
       `<label class="opt ${S.answers[i] === j ? "sel" : ""}">
@@ -684,7 +689,8 @@ function setSendState(state, detail) {
 async function retrySend() {
   if (!S.record || S.sendState === "pending") return;
   setSendState("pending");
-  setSendState((await sendRecord(S.record)).state);
+  const out = await sendRecord(S.record);
+  setSendState(out.state, out.detail);
 }
 
 function renderReview(auto) {
@@ -791,6 +797,7 @@ function saveKey() {
 async function loadTeacher() {
   const s = t();
   let rows = [];
+  let loadFailed = false;
   const key = teacherKey();
   if (EXAM_CONFIG.endpointUrl && key) {
     try {
@@ -803,7 +810,7 @@ async function loadTeacher() {
         return;
       }
       rows = data;
-    } catch (e) { rows = []; }
+    } catch (e) { rows = []; loadFailed = true; }
   }
   const local = JSON.parse(localStorage.getItem("examResults") || "[]");
   const demo = JSON.parse(sessionStorage.getItem("demoResults") || "[]");
@@ -819,10 +826,10 @@ async function loadTeacher() {
   const tbl = document.getElementById("resultsTable");
   if (!rows.length) {
     tbl.innerHTML = `<tr class="empty"><td>${s.noData}</td></tr>`;
-    document.getElementById("teacherSub").textContent = "";
+    document.getElementById("teacherSub").textContent = loadFailed ? s.teacherLoadFailed : "";
     return;
   }
-  document.getElementById("teacherSub").textContent = rows.length + " " + (lang === "ar" ? "طالب" : "students");
+  document.getElementById("teacherSub").textContent = rows.length + " " + (lang === "ar" ? "طالب" : "students") + (loadFailed ? " · " + s.teacherLoadFailed : "");
   // data-label is what the phone layout prints next to each value
   const cell = (i, inner) => `<td data-label="${esc(s.cols[i])}">${inner}</td>`;
   tbl.innerHTML = '<tr class="hdr">' + s.cols.map(c => `<th>${esc(c)}</th>`).join("") + "</tr>" +
